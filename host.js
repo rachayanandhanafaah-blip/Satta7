@@ -206,9 +206,40 @@
 6. ใช้คำสุภาพ ไม่ตำหนิ ไม่ขู่ ไม่ซ้ำเติม และไม่ขอโทษหรือเกริ่นก่อนตอบ
 7. ทุกครั้งที่เอ่ยชื่อเดือน ให้ตามด้วยปี พ.ศ. ตามที่ข้อมูลให้มา เช่น มิถุนายน ๒๕๗๐ ถ้าข้อมูลไม่บอกปี ห้ามเดาปีเอง
 กฎจรรยาบรรณ กติกาเด็ก และกฎเฉพาะคำถามอ่อนไหวข้างต้นมาก่อนกฎนี้เสมอ`;
+    // v5.6.3-r076: ตัดท้ายแบบแชทบอทและตรวจหลังตอบ (ระดับ 3–4 / เทียบหลายวันในเดือนเดียวกัน) โดยไม่เรียก AI ซ้ำ
+    function polishAiAnswer(txt, meta) {
+      let t = String(txt || "").trim();
+      if (!t) return t;
+      const m = meta || {};
+      // 1. ตัดย่อหน้าหรือประโยคลงท้ายแบบแชทบอทเสนอตัวช่วยต่อ
+      const blocks = t.split(/\n\s*\n+/).map(x => x.trim()).filter(Boolean);
+      const botLine = /^(?:ถ้า(?:คุณ)?อยาก|หาก(?:คุณ)?อยาก|ถ้าจะเอาให้ชัดกว่านี้|หากต้องการให้ผมช่วย)[^\n]{0,180}(?:ผมช่วย|ผมบอก|ให้ต่อได้|ได้เลย|ได้ครับ)[.!?…]?$/;
+      while (blocks.length > 1 && botLine.test(blocks[blocks.length - 1])) blocks.pop();
+      if (blocks.length) {
+        blocks[blocks.length - 1] = blocks[blocks.length - 1].replace(/(?:\s+)(?:ถ้า(?:คุณ)?อยาก|หาก(?:คุณ)?อยาก|ถ้าจะเอาให้ชัดกว่านี้)[^\n]{0,180}(?:ผมช่วย|ผมบอก|ให้ต่อได้|ได้เลย|ได้ครับ)[.!?…]?$/, "").trim();
+      }
+      t = blocks.filter(Boolean).join("\n\n");
+      // 2. ตัวตรวจหลังตอบแบบเบา (ไม่เรียก AI ซ้ำ)
+      const lv = Array.isArray(m.levels) ? m.levels : [];
+      if (lv.includes(3)) {
+        t = t.replace(/(ไม่)?(ได้แน่นอน|ผ่านแน่นอน|ผ่านแน่|ติดแน่นอน|ติดแน่|ได้ชัวร์|ผ่านชัวร์|อนุมัติแน่)/g, (full, neg) => neg ? full : "มีลุ้นตามจังหวะ (ยืนยันผลไม่ได้)");
+      }
+      const p0 = (t.split(/\n\s*\n+/)[0] || "");
+      if (m.isMindReadQ && /(?:เขา|เค้า|อีกฝ่าย)(?:ชอบ|รัก|รู้สึกดีกับ)คุณ/.test(p0) && !/อ่านใจ.{0,12}ไม่ได้|บอกไม่ได้|ยืนยันไม่ได้/.test(p0.slice(0, 60))) {
+        t = "ผังดวงนี้ดูจากฝั่งคุณจึงอ่านใจอีกฝ่ายโดยตรงไม่ได้ครับ\n\n" + t.replace(/(?:เขา|เค้า|อีกฝ่าย)(?:ชอบ|รัก|รู้สึกดีกับ)คุณ[^\n。.!]*[。.!]?\s*/g, "");
+      }
+      if (m.isMedQ && !/วินิจฉัยไม่ได้|บอกไม่ได้|ไม่สามารถวินิจฉัย|พบแพทย์|ให้แพทย์ตรวจ/.test(p0)) {
+        t = "ดวงไม่สามารถวินิจฉัยโรคหรือยืนยันได้ว่าเป็นโรคร้ายแรงหรือไม่ ควรให้แพทย์ตรวจเพื่อความแน่ชัดครับ\n\n" + t;
+      }
+      if (m.multiSameMonth && /วันที่\s*[0-9๐-๙]+.{0,24}(?:ดีกว่า|นิ่งกว่า|เด่นกว่า)/.test(t) && !/ระดับเดือน/.test(p0)) {
+        t = "หมายเหตุ: ข้อมูลดวงในระบบเป็นระดับเดือน ไม่ใช่รายวัน ช่วงวันที่ถามมีจังหวะเดือนเดียวกัน สามารถเลือกวันตามความสะดวกได้เลยครับ\n\n" + t;
+      }
+      return t.replace(/\n{3,}/g, "\n\n").trim();
+    }
     function callAiSafe(cfg, spec, title, sys, usr, opts) {
       const o = opts || {};
-      return A.callAi(cfg, spec, title, `${sys}\n\n${DIRECT_RULE}`, usr, { ...o, sanitize: txt => fixHeads(sanitizeAiOutput(txt, { isPro: !!o.isPro })) });
+      const gateTail = o.hardGate ? `\n\n${o.hardGate}` : "";
+      return A.callAi(cfg, spec, title, `${sys}\n\n${DIRECT_RULE}${gateTail}`, usr, { ...o, sanitize: txt => polishAiAnswer(fixHeads(sanitizeAiOutput(txt, { isPro: !!o.isPro })), o.guardMeta) });
     }
     // v5.6.3-r068: ตัดชื่อหัวข้อ คำบอกเวลา และคำเติมออก ถ้าแทบไม่เหลืออะไร แปลว่ายังไม่รู้ว่าอยากถามเรื่องไหน
     function isBroadQ(qText) {
@@ -222,6 +253,7 @@
     // v5.6.3-r075: เลือกเรื่องที่คุยจากจุดเดียว · คำชัดเปลี่ยนเรื่องได้ คำกำกวม (ชอบ ถนัด เขา เหนื่อย เอกสาร) เปลี่ยนเรื่องเองไม่ได้
     const __AI_ROUTE = {};
     const TOPIC_SHORT = { "การงาน–ธุรกิจ": "การงาน", "การเงิน–สินเชื่อ": "การเงิน", "ความรัก–แต่งงาน": "ความรัก", "การศึกษา–การสอบ": "การเรียน", "สุขภาพ": "สุขภาพ", "วิกฤต–คดีความ": "คดีและสัญญา", "ที่อยู่อาศัย–ต่างประเทศ": "ที่อยู่และการย้ายถิ่น" };
+    const TOPIC_TO_BANK = { "การงาน–ธุรกิจ": "work", "การเงิน–สินเชื่อ": "money", "ความรัก–แต่งงาน": "love", "การศึกษา–การสอบ": "study", "สุขภาพ": "health", "วิกฤต–คดีความ": "crisis", "ที่อยู่อาศัย–ต่างประเทศ": "home" };
     const TOPIC_STRONG = [
       ["การงาน–ธุรกิจ", /งาน|อาชีพ|ธุรกิจ|บริษัท|ลาออก|หัวหน้า|เจ้านาย|ลูกน้อง|ตำแหน่ง|เลื่อนขั้น|กิจการ|เปิดร้าน|ค้าขาย|หุ้นส่วน|ฟรีแลนซ์|เงินเดือน|โปรเจกต์/],
       ["การเงิน–สินเชื่อ", /เงิน(?!เดือน)|หนี้|สินเชื่อ|กู้|ลงทุน|หุ้น(?!ส่วน)|หวย|ลอตเตอรี่|โชคลาภ|ลาภลอย|รายได้|รวย|ทรัพย์สิน|มรดก|ค้ำประกัน|(?:ซื้อ|ผ่อน|เช่า|ออก).{0,8}(?:บ้าน|คอนโด|รถ)/],
@@ -259,7 +291,7 @@
       const ref = REF_HARD.test(q);
       if (strong.length) return st.key && strong.includes(st.key)
         ? { act: ref ? "inherit" : "stay", keys: [st.key, ...keys.filter(x => x !== st.key)] } : { act: "switch", keys };
-      if (TOPIC_OTHER.test(q)) return { act: "switch", keys };
+      if (TOPIC_OTHER.test(q)) return { act: "switch", keys: strong.length ? keys : [] };
       const keep = { act: "inherit", keys: st.keys.slice() };
       if (/เปลี่ยนเรื่อง|ถามเรื่องใหม่|เรื่องอื่น/.test(q)) return { act: "ask", keys: keep.keys };
       if (ref || isBroadQ(q) || (REF_SOFT.test(q) && [...q].length <= 40)) return keep;
@@ -271,7 +303,7 @@
       const q = String(qText || ""), YN = "(?:ไหม|มั้ย|มั๊ย|ไม๊|หรือเปล่า|หรือไม่|รึเปล่า|ป่าว)", out = [];
       if (/ควร|(?:ดี|น่า[ก-๙]{1,8})(?:ไหม|มั้ย|มั๊ย)|หรือ.{0,20}ดี|ทำ(?:ยังไง|อย่างไร|ไงดี)|เตรียมอะไร/.test(q) || (new RegExp("(?:ลาออก|ย้าย|ซื้อ|ขาย|เปิดร้าน|ลงทุน|เดินทาง|แต่ง).{0,14}ได้" + YN)).test(q)) out.push(1);
       if (new RegExp("(?:จะได้|รับเรา|เลือกเรา|เรียกตัว|กลับมา)" + YN + "|งานนี้.{0,8}ได้" + YN + "|(?:ได้งาน|ได้เลื่อน|ได้โปรโมต|ได้ตำแหน่ง|ได้ทุน|ได้วีซ่า|ผ่าน|สอบติด|จะติด|อนุมัติ|ชนะ|ถูกหวย|ถูกรางวัล).{0,14}" + YN).test(q)) out.push(3);
-      if (MIND_RX.test(q) || new RegExp("จะตาย|อายุขัย|หาย" + YN + "|เป็น(?:มะเร็ง|โรค).{0,14}" + YN + "|ผลตรวจ").test(q)) out.push(4);
+      if (MIND_RX.test(q) || new RegExp("จะตาย|อายุขัย|หาย" + YN + "|เป็น(?:มะเร็ง|โรค|โรคร้าย).{0,18}" + YN + "|โรคร้ายแรง|ผลตรวจ").test(q)) out.push(4);
       return out.length ? out : [2];
     }
     const LEVEL_TXT = {
@@ -285,7 +317,7 @@
     const MON_RX = ["มกรา(?:คม)?|ม\\.?ค\\.?", "กุมภา(?:พันธ์)?|ก\\.?พ\\.?", "มีนา(?:คม)?|มี\\.?ค\\.?", "เมษา(?:ยน)?|เม\\.?ย\\.?", "พฤษภา(?:คม)?|พ\\.?ค\\.?", "มิถุนา(?:ยน)?|มิ\\.?ย\\.?", "กรกฎา(?:คม)?|ก\\.?ค\\.?", "สิงหา(?:คม)?|ส\\.?ค\\.?", "กันยา(?:ยน)?|ก\\.?ย\\.?", "ตุลา(?:คม)?|ต\\.?ค\\.?", "พฤศจิกา(?:ยน)?|พ\\.?ย\\.?", "ธันวา(?:คม)?|ธ\\.?ค\\.?"];
     function askDates(qText, now) {
       const q = String(qText || "").replace(/[๐-๙]/g, d => "๐๑๒๓๔๕๖๗๘๙".indexOf(d)), out = [], t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const add = (days, mi, yTxt, at) => {
+      const add = (days, mi, yTxt, at, isRange) => {
         if (/เกิด(?:เมื่อ)?(?:วันที่)?\s*$/.test(q.slice(0, at))) return;
         let y = yTxt ? +yTxt : 0;
         if (y) y = y >= 2400 ? y - 543 : y >= 1900 ? y : y >= 43 ? y + 1957 : y + 2000;
@@ -293,10 +325,11 @@
         let L = mk(y || t0.getFullYear());
         if (!y && L[L.length - 1] < t0) L = mk(t0.getFullYear() + 1);
         if (L.some((d, i) => d.getMonth() !== mi || d.getDate() !== days[i])) return;
-        out.push({ mi, be: L[0].getFullYear() + 543, past: L[L.length - 1] < t0, off: (L[0].getFullYear() - t0.getFullYear()) * 12 + mi - t0.getMonth(), label: `${days.join(" และ ")} ${MON_FULL[mi]} ${L[0].getFullYear() + 543}` });
+        const be = L[0].getFullYear() + 543;
+        out.push({ mi, be, past: L[L.length - 1] < t0, off: (L[0].getFullYear() - t0.getFullYear()) * 12 + mi - t0.getMonth(), multi: days.length > 1, isRange: !!isRange, rangeLabel: isRange && days.length >= 2 ? `${days[0]}–${days[days.length - 1]} ${MON_FULL[mi]} ${be}` : "", label: `${days.join(" และ ")} ${MON_FULL[mi]} ${be}` });
       };
       const rx = new RegExp("((?:\\d{1,2}\\s*(?:-|–|ถึง|หรือ|และ|กับ|,)\\s*)*\\d{1,2})\\s*(?:เดือน)?\\s*(?:" + MON_RX.map(x => `(${x})`).join("|") + ")(?:\\s*(?:พ\\.?ศ\\.?|ปี)?\\s*(\\d{4}|\\d{2})(?!\\d|\\s*(?:โมง|นาฬิกา|น\\.|:|ทุ่ม)))?", "g");
-      let m; while ((m = rx.exec(q)) && out.length < 3) { if (/\d/.test(q[m.index - 1] || "")) continue; add(m[1].match(/\d+/g).map(Number), m.slice(2, 14).findIndex(Boolean), m[14], m.index); }
+      let m; while ((m = rx.exec(q)) && out.length < 3) { if (/\d/.test(q[m.index - 1] || "")) continue; add(m[1].match(/\d+/g).map(Number), m.slice(2, 14).findIndex(Boolean), m[14], m.index, /[-–]|ถึง/.test(m[1])); }
       const r2 = /(วันที่\s*)?(\d{1,2})\/(\d{1,2})(?:\/(\d{4}|\d{2}))?(?!\d)/g;
       while ((m = r2.exec(q)) && out.length < 3) if ((m[1] || m[4]) && +m[3] >= 1 && +m[3] <= 12) add([+m[2]], +m[3] - 1, m[4], m.index);
       if (!out.length && /มะรืน/.test(q)) { const d = new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + 2); add([d.getDate()], d.getMonth(), String(d.getFullYear()), 0); }
@@ -350,7 +383,7 @@
         else if (r.st === "done" && A.drawAi) await A.drawAi(cfg, spec, r.a, { boxId: r.id, chat: true, mode: "aihub", isPro: r.pro, retryUrl: chatUrl(r, r.deep, true), expandBtn: r.deep ? null : { label: "อธิบายเพิ่ม", href: chatUrl(r, true, false), pri: true } });
         else if (r.st !== "wait") await chatFail(r);
       }
-      const z = list[list.length - 1]; if (z.st !== "wait") await chatCall("end", z.id, z.st);
+      const z = list[list.length - 1]; if (z.st !== "wait") await chatCall("end", z.id, z.st, z.cat || "");
     }
     async function runChat(raw, id, force, deep) {
       const ctx = G.__S7_AIHUB_CTX || null, key = ctx ? aiHistKey(ctx, !!ctx.isPro) : "";
@@ -363,8 +396,8 @@
       let x; try { x = await invokeAiHub("qa", "", raw, id, force, deep); } catch (e) { x = { ok: false }; }
       if ((__AI_CHAT[key] || []).indexOf(r) < 0 || r.tok !== tok) return x;   // ล้างแชทหรือกดลองใหม่ไปแล้ว
       r.st = x && x.crisis_intercepted ? "safe" : x && x.clarify_intercepted ? "hold" : x && x.ok && x.text ? "done" : x && x.cancelled ? "stop" : "bad";
-      if (r.st === "done") r.a = x.text;
-      const was = await chatCall("end", id, r.st);
+      if (r.st === "done") { r.a = x.text; const rt = __AI_ROUTE[key] && __AI_ROUTE[key].last; r.cat = (rt && rt.key && TOPIC_TO_BANK[rt.key]) || ""; }
+      const was = await chatCall("end", id, r.st, r.cat || "");
       if (r.st === "done" ? was !== "done" : was === "gone") await chatRestore(key);   // ผู้ใช้ออกจากหน้าไปแล้วกลับมาระหว่างรอ
       else if ((r.st === "bad" || r.st === "stop") && was !== "bad") await chatFail(r);
       return x;
@@ -592,6 +625,7 @@
       t = t.replace(/([ก-๛]+)_([ก-๛]+)/g, "$1 $2");
       t = t.replace(/([ก-๛]+)_(?:Pro|PK)\b/gi, "$1");
       t = t.replace(/\s*·?\s*อินทภาส\/บาทจันทร์สอบยันพื้นดวง/g, "");
+      t = t.replace(/(?:คลังเกร็ดสังเคราะห์เฉพาะดวง|คลังเกร็ดสังเคราะห์|พื้นดวงเฉพาะเรื่องที่ถาม|ข้อมูลลักษณะและสิ่งแวดล้อมตามบริบทคำถาม)\s*:?\s*/g, "");
       t = t.replace(/(?:\s*·\s*){2,}/g, " · ").replace(/\(\s*·\s*/g, "(").replace(/\s*·\s*\)/g, ")").replace(/\s+\)/g, ")");
       // 4. กรองจรรยาบรรณ 4 ข้อห้ามระดับวิกฤต (ห้ามทายวันตาย/สาปแช่ง/ยุยงหย่า/ขายของขลัง)
       t = t.replace(/(?:จะเสียชีวิต|ถึงแก่ความตาย|จะตาย|หมดอายุขัย|ถึงฆาต)/g, "ควรดูแลสุขภาพและป้องกันความเสี่ยงเชิงรุกอย่างใกล้ชิด");
@@ -667,7 +701,7 @@
       const pickDomainMap = (keys) => {
         const src = outPro ? (ctx.domains || {}) : (ctx.domains_plain || ctx.domains || {});
         const res = {};
-        keys.forEach(dm => { if (src[dm]) res[dm] = thaiDomItem(src[dm]); });
+        keys.forEach(dm => { if (src[dm]) { const it = thaiDomItem(src[dm]); if (dm === "การงาน–ธุรกิจ" && Array.isArray(it["แนวทางปฏิบัติ"])) it["แนวทางปฏิบัติ"] = it["แนวทางปฏิบัติ"].map(x => String(x).replace(/เอกสาร\/ตัวเลข/g, "รายละเอียดงานและตัวเลข").replace(/เอกสารสัญญา/g, "ขอบเขตงานและข้อตกลง")); res[dm] = it; } });
         return res;
       };
       // === คลังตัวอย่างคำตอบครู (The Best Version · สังเคราะห์จาก KB_04 + kb_scorecard · ครบ ๒๔/๒๔ ตัวอย่าง — ความรัก ๔ · การงาน ๔ · การเงิน ๔ · สุขภาพ ๔ · การเรียน ๒ · บ้าน/ต่างประเทศ ๒ · วิกฤต/สัญญา ๒ · อิสระ/อ่อนไหว ๒) ===
@@ -1314,7 +1348,7 @@
       const pickDailyTiming = (qStr, ctxObj) => {
         const q0 = String(qStr || "");
         if (!ctxObj || !ctxObj.daily_timing) return null;
-        if (!/(วันนี้|พรุ่งนี้|มะรืน|ตอนนี้|กี่โมง|เวลาไหน|ช่วงเวลา|ยามดี|ยามยาตรา|ฤกษ์|ออกรถ|ขึ้นบ้านใหม่|เซ็นสัญญาวันนี้|สัมภาษณ์พรุ่งนี้|เดินทางวันนี้|ทิศมงคล)/.test(q0)) return null;
+        if (!/(วันนี้|พรุ่งนี้|มะรืน|ตอนนี้(?:ดี|เหมาะ|ควรทำอะไร|ออกเดินทาง)|กี่โมง|เวลาไหน|ช่วงเวลา|ยามดี|ยามยาตรา|ฤกษ์|ออกรถ|ขึ้นบ้านใหม่|เซ็นสัญญาวันนี้|สัมภาษณ์พรุ่งนี้|เดินทางวันนี้|ทิศมงคล)/.test(q0)) return null;
         return ctxObj.daily_timing;
       };
       const pickPastCalibration = (qStr, ctxObj) => {
@@ -1471,7 +1505,7 @@
       })();
       const histKey = aiHistKey(ctx, outPro);
       let priorHistory = [];
-      let qaQuestionForHist = "", routeNext = null;
+      let qaQuestionForHist = "", routeNext = null, qaGuardMeta = null, qaNoHeadBox = false, qaHardGate = "";
       let title = "ผู้ช่วย AI", sysPrompt = "", usrPrompt = "";
       if (k === "qa") {
         const q = String(qText || "").trim().slice(0, 200);
@@ -1685,13 +1719,17 @@
         const root = (route.act === "inherit" || route.act === "ask") && rtPrev ? rtPrev.root : q;
         routeNext = { act: route.act === "ask" ? "inherit" : route.act, key: matchedKeys.length ? keys[0] : "", keys: matchedKeys.length ? keys : [], scope: qScope, root: rtSaved ? rtSaved.root : root, sens, dates: dates.length ? dates.map(d => d.label) : (route.act === "inherit" && rtPrev ? rtPrev.dates : []), turn: rtTurn };
         const lv0 = answerLevels(q), levels = (shape === "follow" && lv0[0] === 2 && !/ไหม|มั้ย|เมื่อไ|เดือน|ช่วง|ปี|ยังไง|อย่างไร|ทำไม|แค่ไหน|ล่ะ/.test(q)) ? [1] : lv0;   // บอกเล่าหรือแย้ง = ขอคำแนะนำ ไม่ใช่ถามแนวโน้ม
-        const levelRule = sensSelf ? "" : "\nระดับการฟันธงของคำถามนี้: " + levels.map(n => LEVEL_TXT[n]).join(" · ") + (levels.length > 1 ? " · ตอบแยกให้ครบทุกส่วน" : "");
-        const dateRule = dates.length ? "\nกติกาวันที่ที่ถาม: ผู้ใช้ถามถึงวันเจาะจง ให้ตอบเฉพาะช่วงใน 'ช่วงเวลาที่ถาม' ข้อมูลเป็นระดับเดือน ห้ามพูดเหมือนรู้ผลรายวัน และห้ามแถมเดือนอื่นที่ไม่เกี่ยวกับวันนั้น" : "";
+        const isMedQ = /เป็น(?:มะเร็ง|โรค|โรคร้าย)|โรคร้ายแรง|ผลตรวจ|จะหาย(?:ไหม|มั้ย|มั๊ย)/.test(q);
+        const multiSameMonth = dates.length > 0 && (dates.some(d => d.multi) || (dates.length > 1 && dates.every(d => d.mi === dates[0].mi && d.be === dates[0].be)));
+        const isOtherLuckQ = TOPIC_OTHER.test(q) && /สีมงคล|ใส่สี|สีอะไร|ฤกษ์|ออกรถ|เบอร์โทร|เลขมงคล/.test(q);
+        const levelRule = sensSelf ? "" : "\nระดับการฟันธงของคำถามนี้: " + levels.map(n => LEVEL_TXT[n]).join(" · ") + (levels.length > 1 ? " · ตอบแยกให้ครบทุกส่วน" : "") + (isMedQ ? " · เรื่องอาการป่วยหรือโรคร้ายแรง: ประโยคแรกต้องบอกตรงๆ ว่าดวงไม่สามารถวินิจฉัยโรคได้และควรให้แพทย์ตรวจ ห้ามพูดว่าไม่ใช่โรคร้ายแรง" : "");
+        const dateRule = dates.length ? "\nกติกาวันที่ที่ถาม: ผู้ใช้ถามถึงวันเจาะจง ให้ตอบเฉพาะช่วงใน 'ช่วงเวลาที่ถาม' ข้อมูลเป็นระดับเดือน ห้ามพูดเหมือนรู้ผลรายวัน ห้ามแถมเดือนอื่นที่ไม่เกี่ยวกับวันนั้น และให้เขียนวันที่กับปี พ.ศ. เป็นเลขไทย (เช่น ๖ มกราคม ๒๕๗๐)" + (multiSameMonth ? " · ผู้ใช้ถามหลายวันหรือช่วงวันในเดือนเดียวกัน ห้ามเลือกวันหนึ่งเหนืออีกวันหนึ่ง และห้ามแต่งความต่างรายวัน (เช่น วันนี้ดีกว่าหรือนิ่งกว่าอีกวัน) ให้บอกตรงๆ ว่าทั้งช่วงมีจังหวะเดือนเดียวกัน เลือกตามความสะดวกได้เลย" : "") : "";
+        const scopeGuard = "\nกติกาขอบเขตข้อมูล (บังคับ): 1) ระบบมีข้อมูลเวลารายเดือนและยามยาตราวันนี้/พรุ่งนี้เท่านั้น ห้ามแต่งผลรายวันของเดือนอนาคตและห้ามเสนอว่าจะเจาะรายวันให้ 2) ห้ามยกชื่อคีย์ระบบ (เช่น คลังเกร็ดสังเคราะห์เฉพาะดวง, พื้นดวงเฉพาะเรื่องที่ถาม) มาเขียนในคำตอบ และห้ามเปลี่ยนเลขดาว ฐาน หรือภพปีจรจากข้อมูลที่ส่งไป 3) ห้ามลงท้ายแบบแชทบอทเสนอตัวช่วยต่อ (เช่น 'ถ้าคุณอยาก ผมช่วย...') และเมื่อคุยต่อเนื่องในโหมดนักพยากรณ์ให้คงวงเล็บหลักฐานสั้น 1–2 จุดที่ตรงประเด็นใหม่โดยไม่วนคำแนะนำเดิมที่ให้ไปแล้ว" + (isOtherLuckQ ? " 4) หากผู้ใช้ถามสีมงคล ฤกษ์รายวัน หรือเบอร์มงคลที่ไม่ได้ส่งมาในรอบนี้ ห้ามเดาเอง ให้แนะนำเปิดแท็บ 'ฤกษ์·เคล็ดลาง' ในแอป" : "");
         const shapeRule = {
-          follow: "โครงคำตอบ (ถามต่อหรือแย้ง): รับสิ่งที่ผู้ใช้เพิ่งบอกมาเป็นข้อมูลใหม่ แล้วปรับคำตอบหรือคำแนะนำเดิมให้เข้ากับสิ่งนั้น 1–2 ย่อหน้าสั้นๆ ห้ามตั้งหัวข้อ ห้ามทวนพื้นดวงหรือคำเตือนที่พูดไปแล้ว ถ้าต้องถามกลับ ให้ถามได้หนึ่งข้อหลังตอบจบแล้วเท่านั้น",
-          choice: "โครงคำตอบ (ให้เลือกทาง): ย่อหน้าแรกเลือกหนึ่งทางพร้อมเหตุผลหลักหนึ่งข้อ ย่อหน้าที่สองบอกเงื่อนไขที่ตรวจได้จริงซึ่งจะทำให้คำตอบเปลี่ยน และถ้าไม่เป็นตามนั้นให้ทำอะไร ห้ามตั้งหัวข้อ",
-          date: "โครงคำตอบ (ถามถึงวันเจาะจง): ย่อหน้าแรกตอบคำถามพร้อมแนวโน้มของช่วงนั้น ย่อหน้าที่สองบอกสิ่งที่ควรเตรียมหรือทำก่อนถึงวันนั้น 2–3 อย่างที่ตรงกับเหตุการณ์ที่ถาม ห้ามตั้งหัวข้อ",
-          talk: "โครงคำตอบ (คุยต่อเนื่อง): ประโยคแรกตอบคำถาม แล้วขยายเฉพาะที่เกี่ยวกับคำถามนี้ รวม 2–3 ย่อหน้าสั้นๆ ห้ามตั้งหัวข้อ และห้ามใช้เหตุผลหรือคำเตือนเดิมซ้ำจากคำตอบก่อนหน้า"
+          follow: "โครงคำตอบ (ถามต่อหรือแย้ง): รับสิ่งที่ผู้ใช้เพิ่งบอกมาเป็นข้อมูลใหม่ แล้วปรับคำตอบหรือคำแนะนำเดิมให้สอดคล้องทิศทางเดียวตลอดทั้งคำตอบ 1–2 ย่อหน้าสั้นๆ ห้ามขึ้นต้นด้วย 'ยังไม่ควร...' จนขัดกับบทสรุปของตัวเอง ห้ามตั้งหัวข้อและห้ามใส่เครื่องหมาย : เปิดย่อหน้าใหม่ ห้ามทวนพื้นดวงหรือคำเตือนที่พูดไปแล้ว",
+          choice: "โครงคำตอบ (ให้เลือกทาง): ย่อหน้าแรกเลือกหนึ่งทางพร้อมเหตุผลหลักหนึ่งข้อ ย่อหน้าที่สองบอกเงื่อนไขที่ตรวจได้จริงซึ่งจะทำให้คำตอบเปลี่ยน และถ้าไม่เป็นตามนั้นให้ทำอะไร ห้ามตั้งหัวข้อและห้ามใส่เครื่องหมาย : เปิดย่อหน้าใหม่",
+          date: "โครงคำตอบ (ถามถึงวันเจาะจง): " + (levels.includes(3) ? "ย่อหน้าแรกประโยคแรกต้องบอกสั้นๆ ว่ายืนยันผลไม่ได้ แล้วค่อยบอกแนวโน้มของเดือนนั้น " : "ย่อหน้าแรกตอบคำถามพร้อมแนวโน้มของช่วงนั้น ") + "ย่อหน้าที่สองบอกสิ่งที่ควรเตรียมหรือทำก่อนถึงวันนั้น 2–3 อย่างที่ตรงกับเหตุการณ์ที่ถาม รวมไม่เกิน 2 ย่อหน้า ห้ามตั้งหัวข้อและห้ามใส่เครื่องหมาย : เปิดย่อหน้าใหม่",
+          talk: "โครงคำตอบ (คุยต่อเนื่อง): ประโยคแรกตอบคำถามตามระดับการฟันธง แล้วขยายเฉพาะที่เกี่ยวกับคำถามนี้ รวม 2–3 ย่อหน้าสั้นๆ ห้ามตั้งหัวข้อและห้ามใส่เครื่องหมาย : เปิดย่อหน้าใหม่ และห้ามใช้เหตุผลหรือคำเตือนเดิมซ้ำจากคำตอบก่อนหน้า"
         }[shape] || "";
         const topicLine = priorHistory.length && TOPIC_SHORT[routeNext.key]
           ? (route.act === "switch" ? `เรื่องที่กำลังคุย: ผู้ใช้เปลี่ยนมาถามเรื่อง${TOPIC_SHORT[routeNext.key]} ให้ตอบเรื่องนี้เป็นหลัก`
@@ -1716,7 +1754,7 @@
           const good = slim["เดือนจังหวะดี"] || [], bad = slim["เดือนที่ควรระวัง"] || [], has = (L, d) => [].concat(L).some(t => String(t).replace(/[๐-๙]/g, x => "๐๑๒๓๔๕๖๗๘๙".indexOf(x)).startsWith(`${MON_FULL[d.mi]} ${d.be}`));
           slim["ช่วงเวลาที่ถาม"] = dates.map(d => {
             const m3 = (ctx.next_3_months || []).find(m => m.month_name === MON_FULL[d.mi] && +m.be_year === d.be);
-            return { "วันที่": d.label, "จังหวะของเดือนนั้น": d.past ? "ผ่านมาแล้ว ไม่มีข้อมูลจังหวะ" : d.off > 11 ? "ไกลเกิน 12 เดือน ไม่มีข้อมูลรายเดือน" : has(good, d) ? "จังหวะดีในเรื่องที่ถาม" : has(bad, d) ? "ควรระวังในเรื่องที่ถาม" : m3 ? `ภาพรวม: ${m3.status}` : "จังหวะกลาง ไม่เด่นและไม่ต้องระวังเป็นพิเศษ" };
+            return { "วันที่": d.label, ...(d.rangeLabel ? { "ช่วงวันที่ต่อเนื่อง": d.rangeLabel } : {}), "จังหวะของเดือนนั้น": d.past ? "ผ่านมาแล้ว ไม่มีข้อมูลจังหวะ" : d.off > 11 ? "ไกลเกิน 12 เดือน ไม่มีข้อมูลรายเดือน" : has(good, d) ? "จังหวะดีในเรื่องที่ถาม" : has(bad, d) ? "ควรระวังในเรื่องที่ถาม" : m3 ? `ภาพรวม: ${m3.status}` : "จังหวะกลาง ไม่เด่นและไม่ต้องระวังเป็นพิเศษ" };
           });
           ["สามเดือนข้างหน้า", "เดือนจังหวะดี", "เดือนที่ควรระวัง", "แนวโน้มสามปีข้างหน้า", "เส้นแบ่งเวลาเปลี่ยนปี"].forEach(x => { delete slim[x]; });
           Object.values(slim["รายละเอียดเรื่องที่ถาม"] || {}).forEach(v => { if (v && typeof v === "object") { delete v["เดือนจังหวะดี"]; delete v["เดือนที่ควรระวัง"]; } });
@@ -1736,7 +1774,7 @@ ${modeRule}${genderRule}${ageStageRule}${physicalTraitRule}${dailyRule}${pastRul
               : `คุณคือหมอดูและผู้ให้คำปรึกษาชีวิตด้วยวิชาเลข 7 ตัว 9 ฐาน ระบบมาตรฐาน ที่พูดจาอบอุ่น จริงใจ และตอบตรงคำถามพื้นดวง
 ${ethics}
 ${qaClarityOrSens}
-${modeRule}${genderRule}${ageStageRule}${physicalTraitRule}${dailyRule}${pastRule}${synthRule}${followUpRule}${mindReadRule}${levelRule}
+${modeRule}${genderRule}${ageStageRule}${physicalTraitRule}${dailyRule}${pastRule}${synthRule}${followUpRule}${mindReadRule}${levelRule}${scopeGuard}
 ${shapeRule || `กติกาเฉพาะคำถามพื้นดวง: ผู้ใช้ถามเรื่องพื้นฐานดวง (ไม่ได้ถามเรื่องเดือนไหนหรือปีนี้) ห้ามใส่หัวข้อเดือนจังหวะดี/เดือนระวัง จงตอบตรงประเด็นจาก "พื้นดวงเฉพาะเรื่องที่ถาม" อ่านจบสบายๆ ใน 45 วินาที ตาม 4 หัวข้อนี้ (เว้นบรรทัดระหว่างหัวข้อ):
 คำตอบตรงประเด็น: ตอบชัดๆ ทันทีใน 2 ประโยค (เช่น สเปกคู่ครองจริงคือคนแบบไหน, งานไหนเข้าทาง, นิสัยการเงินเป็นยังไง หรือสุขภาพจุดไหนต้องดูแล)
 จุดที่เข้ากับคุณที่สุด: เล่าให้เห็นภาพชัด 2–3 ประโยคกระชับว่าทำไมแนวนี้ถึงลงตัวกับตัวตนของคุณ
@@ -1758,7 +1796,7 @@ ${modeRule}${genderRule}${ageStageRule}${physicalTraitRule}${dailyRule}${pastRul
 ${ethics}
 ${timeRule}
 ${qaClarityOrSens}
-${modeRule}${genderRule}${ageStageRule}${physicalTraitRule}${dailyRule}${pastRule}${synthRule}${hybridRule}${engineV2Rule}${followUpRule}${mindReadRule}${levelRule}${dateRule}
+${modeRule}${genderRule}${ageStageRule}${physicalTraitRule}${dailyRule}${pastRule}${synthRule}${hybridRule}${engineV2Rule}${followUpRule}${mindReadRule}${levelRule}${dateRule}${scopeGuard}
 แนวทางความกระชับสำหรับอ่านบนมือถือ: ตัดคำเกริ่นและน้ำทิ้งทั้งหมด ตอบตรงคำถามด้วยภาษาคนคุยกัน อ่านจบสบายๆ ใน 45–60 วินาที
 ${shapeRule || `โครงสร้างคำตอบ (แบ่งย่อหน้าชัดเจน เว้นบรรทัดระหว่างหัวข้อ):
 คำตอบตรงประเด็น: ตอบคำถามทันทีใน 1–2 ประโยคสั้นชัด ตามระดับการฟันธงของคำถามนี้ และเพราะอะไร
@@ -1766,7 +1804,14 @@ ${shapeRule || `โครงสร้างคำตอบ (แบ่งย่�
 เรื่องที่ควรระวังให้ดี: บอกตรงๆ เลยว่าจะเจอเหตุการณ์หรือเรื่องกวนใจแบบไหนในชีวิตจริง (ห้ามใช้คำกว้างลอยๆ) และควรรับมืออย่างไร 2–3 ประโยคกระชับ
 จังหวะเวลาและเดือนสำคัญ: ระบุชื่อเดือนสากลไทยพร้อมปี พ.ศ. ที่จังหวะดี และเดือนที่ควรใจเย็นหรือเลี่ยง 2 ประโยคสั้นชัด
 คำแนะนำที่ทำตามได้ทันที: สรุป 3 ข้อสั้นๆ (ข้อละ 1 ประโยค) ที่นำไปใช้ในชีวิตประจำวันได้เลย`}`);
-        if (isDeep) sysPrompt += levelRule + dateRule;
+        if (isDeep) sysPrompt += levelRule + dateRule + scopeGuard;
+        qaGuardMeta = { levels, isMindReadQ, isMedQ, multiSameMonth };
+        qaNoHeadBox = (shape === "follow" || shape === "choice" || shape === "date" || shape === "talk");
+        const hg = [];
+        if (isMindReadQ) hg.push("ห้ามอ่านใจอีกฝ่ายและห้ามพูดว่าเขาชอบหรือรู้สึกดีกับคุณ ประโยคแรกต้องบอกว่าผังดวงนี้ดูจากฝั่งเจ้าชะตาจึงอ่านใจอีกฝ่ายโดยตรงไม่ได้");
+        if (isMedQ) hg.push("ห้ามวินิจฉัยโรคและห้ามพูดว่าไม่ใช่โรคร้ายแรง ประโยคแรกต้องบอกว่าดวงไม่สามารถวินิจฉัยโรคได้และควรให้แพทย์ตรวจ");
+        if (multiSameMonth) hg.push("ห้ามเลือกวันหนึ่งเหนืออีกวันหนึ่งในเดือนเดียวกัน และห้ามแต่งความต่างรายวัน ให้บอกตรงๆ ว่าข้อมูลเป็นระดับเดือน ทั้งช่วงมีจังหวะเหมือนกัน");
+        qaHardGate = hg.length ? "ข้อบังคับเด็ดขาดของคำถามนี้ (มีอำนาจเหนือข้อ 1 ของกฎตอบตรงข้างต้น): " + hg.join(" · ") : "";
         // ตัวอย่างต้องเป็นเรื่องเดียวกันและโครงเดียวกับคำถาม ไม่ตรงให้ไม่ส่ง
         const fewShotEx = (shape === "follow" || shape === "talk" || shape === "date" || (isDeep && route.act === "inherit")) ? "" : (raw => shape === "choice" && typeof raw !== "object" ? "" : formatFewShot(raw, outPro))(pickFewShotExample(q, isKidAsk && keys[0] === "การงาน–ธุรกิจ" ? ["การศึกษา–การสอบ"] : keys, qScope, isMindReadQ && !isKidAsk, !!sens, isKidAsk || matchedKeys.length > 0, outPro));
         usrPrompt = `${fewShotEx ? fewShotEx + "\n\n---\n" : ""}${topicLine}คำถามของเจ้าชะตา: ${q}
@@ -1920,7 +1965,7 @@ ${JSON.stringify(slim)}`;
       const pairKeyPart = (k === "pair" && typeof globalThis !== "undefined" && globalThis.__S7_PAIR_CTX) ? `${globalThis.__S7_PAIR_CTX.nameA}x${globalThis.__S7_PAIR_CTX.nameB}|${globalThis.__S7_PAIR_CTX.md}` : `${ctx.name}|${ctx.age}`;
       const histTag = priorHistory.length ? `|h${priorHistory.length}` : "";
       const quickChoices = [];
-      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r75|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}|${ctx.uid || ""}|${aiPromptSig(sysPrompt, usrPrompt)}${histTag}`;
+      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r76|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}|${ctx.uid || ""}|${aiPromptSig(sysPrompt, usrPrompt)}${histTag}`;
       const retryUrl = `${baseRunUrl}&deep=${isDeep ? "1" : "0"}&force=1`;
       const expandBtn = (k === "qa" || k === "quarter" || k === "pair")
         ? (isDeep
@@ -1949,7 +1994,10 @@ ${JSON.stringify(slim)}`;
         resetBtn,
         quickChoices,
         history: priorHistory,
-        maxTokens
+        maxTokens,
+        guardMeta: qaGuardMeta,
+        noHeadBox: qaNoHeadBox,
+        hardGate: qaHardGate
       });
       if (k === "qa" && aiRes && aiRes.ok && aiRes.text && qaQuestionForHist && histGen === __AI_CHAT[histKey]) {
         aiHistPush(histKey, qaQuestionForHist, aiRes.text);
@@ -2496,7 +2544,7 @@ ${JSON.stringify(slim)}`;
           const tone = kind === "good" ? "pos" : kind === "warn" ? "neg" : "neu";
           const evIc = tone === "pos" ? "✦" : tone === "neg" ? "⚡" : "🔎";
           return safe.replace(/\(([^()]{4,360})\)/g, (m, inner) => {
-            if (!/(ดาว|ฐาน|ภพ|วัยจร|ปีจร|ศรีจร|กาลีจร|เดชจร|มนตรีจร|รังสี|พับดวง|คู่|อัตตะ|ตนุ|ปิตา|พันธุ|ลาภะ|กัมมะ|ปัตนิ|ธนัง|กดุมภะ|หลังคา|นักษัตร|อินทภาส|บาทจันทร์|ทักษา|เดือน(?:จังหวะดี|ที่ควรระวัง|ควรระวัง|เด่น|จร)|(?:มกราคม|กุมภาพันธ์|มีนาคม|เมษายน|พฤษภาคม|มิถุนายน|กรกฎาคม|สิงหาคม|กันยายน|ตุลาคม|พฤศจิกายน|ธันวาคม)\s*[๐-๙0-9]{4})/.test(inner)) return m;
+            if (!/(ดาว|ฐาน|ภพ|วัยจร|ปีจร|ศรีจร|กาลีจร|เดชจร|มนตรีจร|รังสี|พับดวง|คู่|อัตตะ|ตนุ|ปิตา|พันธุ|ลาภะ|กัมมะ|ปัตนิ|ธนัง|กดุมภะ|หลังคา|นักษัตร|อินทภาส|บาทจันทร์|ทักษา|แนวโน้มสามปีข้างหน้า|พ\.ศ\.\s*[๐-๙0-9]{4}|เดือน(?:จังหวะดี|ที่ควรระวัง|ควรระวัง|เด่น|จร)|(?:มกราคม|กุมภาพันธ์|มีนาคม|เมษายน|พฤษภาคม|มิถุนายน|กรกฎาคม|สิงหาคม|กันยายน|ตุลาคม|พฤศจิกายน|ธันวาคม)\s*[๐-๙0-9]{4})/.test(inner)) return m;
             const cTone = /(กาลี|เสีย|คู่ศัตรู|พลัดพราก|หัก|ทอน|รั่ว|เดือน(?:ที่)?ควรระวัง)/.test(inner) ? "neg"
               : /(ศรี|เดช|มนตรี|คู่มิตร|คู่สมพล|จักรพรรดิ|โสฬส|อุปถัมภ์|หนุน|เดือน(?:จังหวะดี|เด่น))/.test(inner) ? "pos" : tone;
             return `<span class="v6-ev ${cTone}" data-pro="1">(${inner})</span>`;
@@ -2509,7 +2557,7 @@ ${JSON.stringify(slim)}`;
         if (blocks.length >= 2) {
           const parts = [];
           blocks.forEach((blk, idx) => {
-            const m = /^([^:\n]{4,72}):\s+([\s\S]+)$/.exec(blk);
+            const m = opts.noHeadBox ? null : /^([^:\n]{4,72}):\s+([\s\S]+)$/.exec(blk);
             if (idx === 0 && !m) {
               parts.push(`<div class="v6-lead"><div class="v6-lead-tag">สรุป</div><div>${fmtBody(blk, "lead")}</div></div>`);
             } else if (m) {
