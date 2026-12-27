@@ -1491,11 +1491,33 @@
         const pastList = o.pastList || null;
         const synthObj = o.synthObj || null;
         const inthaShaped = shapeIntha(ctx.intha_cross_check, o.matchedKeys, natalOnly);
+        const shapeThaiAstroProPaid = (raw, matchedKeys, isNatal) => {
+          if (!outPro || isFreeTier || !raw || typeof raw !== "object") return null;
+          const out = {};
+          const l4 = raw["เจ้าเรือน๔ภพ"] || {};
+          const mk = Array.isArray(matchedKeys) ? matchedKeys : [];
+          const pickKeys = ["tanu"];
+          if (!mk.length || mk.some(k => /งาน|ธุรกิจ|เรียน|สอบ/.test(k))) pickKeys.push("kamma");
+          if (!mk.length || mk.some(k => /เงิน|สินเชื่อ|โชค|บ้าน/.test(k))) pickKeys.push("kadumpha");
+          if (!mk.length || mk.some(k => /รัก|แต่งงาน|คู่/.test(k))) pickKeys.push("patni");
+          const pickedL4 = {};
+          for (const pk of [...new Set(pickKeys)]) if (l4[pk]) pickedL4[pk] = l4[pk];
+          if (Object.keys(pickedL4).length) out["เจ้าเรือนตรงเรื่อง"] = pickedL4;
+          if (raw["เปลือกนอก_เนื้อใน"]) out["เปลือกนอก_เนื้อใน"] = raw["เปลือกนอก_เนื้อใน"];
+          if (raw["ตรียางค์ลูกพิษ"]) out["ตรียางค์ลูกพิษ"] = raw["ตรียางค์ลูกพิษ"];
+          if (raw["เกณฑ์มาตรฐานเสริม"]) out["เกณฑ์มาตรฐานเสริม"] = raw["เกณฑ์มาตรฐานเสริม"];
+          if (!isNatal && raw["ดาวใหญ่จรปัจจุบัน"]) out["ดาวใหญ่จรปัจจุบัน"] = raw["ดาวใหญ่จรปัจจุบัน"];
+          if (!isNatal && raw["ดาวย้ายครั้งถัดไป"]) out["ดาวย้ายครั้งถัดไป"] = raw["ดาวย้ายครั้งถัดไป"];
+          return Object.keys(out).length ? out : null;
+        };
+        const thaiAstroShaped = shapeThaiAstroProPaid(ctx.thai_astro_pro_paid, o.matchedKeys, natalOnly);
+
         const isKarmaQ = /(กรรม|แก้เคล็ด|อดีตชาติ|บุญ|เวร|ขอขมา|เจ้ากรรม|พยากรณ์กรรม|สะเดาะ|ทำบุญ)/.test(String(qText || "").replace(/(?:พฤติ|อุตสาห|กิจ|เกษตร|วิศว|สถาปัตย|นวัต|ศิลป|พาณิชย|หัตถ|วรรณ|ทันต|เภสัช|ศัลย|นิติ|ธุร|จิตร|ประติมา|คห|อาชญา|โจร|อายุร|เวช)กรรม|กรรม(?:การ|กร|สิทธิ์|สิทธิ|วิธี|พันธุ์|พันธ์|าธิการ)|เวร(?:ดึก|เช้า|บ่าย)|เข้าเวร/g, ""));
         if (natalOnly) {
           const baseNatal = {
             "ชื่อเจ้าชะตา": ctx.name,
             ...(inthaShaped ? { "ข้อมูลสอบยันเวลาเกิด": inthaShaped } : {}),
+            ...(thaiAstroShaped ? { "โหราศาสตร์ไทยเสริม_สายจัดเต็ม": thaiAstroShaped } : {}),
             ...(ctx.deep_star_mechanics ? { "กลไกคู่ดาวและฐานกำลัง": ctx.deep_star_mechanics } : {}),
             "อายุย่าง": ctx.age,
             ...(ctx.gender_profile ? { "เพศและบุคลิกตามพื้นดวง": ctx.gender_profile } : {}),
@@ -1563,6 +1585,7 @@
         const baseObj = {
           "ชื่อเจ้าชะตา": ctx.name,
           ...(inthaShaped ? { "ข้อมูลสอบยันเวลาเกิด": inthaShaped } : {}),
+          ...(thaiAstroShaped ? { "โหราศาสตร์ไทยเสริม_สายจัดเต็ม": thaiAstroShaped } : {}),
             ...(ctx.deep_star_mechanics ? { "กลไกคู่ดาวและฐานกำลัง": ctx.deep_star_mechanics } : {}),
             ...(ctx.engine_v2 ? { "สายชิ่งและผลปลายทางฐาน๔": ctx.engine_v2 } : {}),
           "อายุย่าง": ctx.age,
@@ -1891,7 +1914,14 @@
           + (outPro ? "\nกติกา Playbook นักพยากรณ์: ยึดหลัก 'ทักษากำเนิด คือ เจตนาและแรงขับภายใน, คู่ดาวกับฐาน ๔ คือ การตอบรับของโลกและผลลัพธ์จริง' ให้ตรวจ 'คู่แนวดิ่งปีจร' และ 'ข้อมูลสายชิ่งเฉพาะเรื่องที่ถาม' ควบคู่เสมอ (สำหรับความรักต้องแยก 'คู่แท้ (ปัตนิ)' ออกจาก 'คู่ผ่าน (ภริยัง/มหาโจร/มหาอุบาทว์)' ชัดเจน) และหากอายุย่าง ๓๕ ปีขึ้นไปให้นำ 'ไส้ชะตาฐาน๕ถึง๗_เกร็ดเสริม' มาเสริมมิติโดยคง ปาก–ใจ–ที่นั่ง ฐาน ๑–๓ เป็นแกนหลัก" : "")
           + inthaRule;
         const isMindReadQ = (keys[0] === "ความรัก–แต่งงาน" || !matchedKeys.length) && /((เค้า|เขา|เธอ|อีกฝ่าย|คนคุย|แฟน|คนที่ชอบ).*(ชอบ|รู้สึก|คิดยังไง|คิดกับ|คิดถึง|รัก|สนใจ|จริงจัง|เบื่อ|โกรธ|หึง|นอกใจ)|(ชอบเรา|รู้สึกกับเรา|คิดยังไงกับเรา|คิดกับเรา|แอบชอบเรา|ใจเขา|ใจเค้า))/.test(q);
-        const mindReadRule = isMindReadQ ? "\nกติกาเหล็กเรื่องขอบเขตผังดวง (สำคัญมาก): ผังดวงนี้เป็นผังของเจ้าชะตาคนเดียว ไม่สามารถชี้ขาดความคิดหรือความรู้สึกในใจของอีกคนหนึ่งได้ ห้ามฟันธงหรือแกล้งอ่านใจอีกฝ่ายเด็ดขาด (ห้ามพูดว่า 'เขาชอบคุณ', 'เขารู้สึกดีกับคุณ', 'เขากำลังคิดถึงคุณ') ต้องเปิดประโยคแรกด้วยการบอกอย่างอบอุ่นและตรงไปตรงมาว่าผังดวงนี้ดูจากฝั่งเจ้าชะตาจึงไม่ได้อ่านใจอีกฝ่ายโดยตรง แล้วค่อยวิเคราะห์เฉพาะสิ่งที่ผังเจ้าชะตาบอกได้จริง ได้แก่ ๑) กระแสเสน่ห์และจังหวะความรักฝั่งเจ้าชะตาในช่วงนี้ ๒) นิสัยการสื่อสารหรือจุดที่เจ้าชะตามักเผลอคิดไปเอง ๓) วิธีสังเกตจากพฤติกรรมจริงและจังหวะเดือนที่เหมาะชวนคุยให้ชัดเจน พร้อมแนะนำสั้นๆ ว่าหากมีวันเดือนปีเกิดของอีกฝ่าย สามารถเปิดหน้า 'เทียบดวงคู่' เพื่อดูความเข้ากันของทั้งสองคนได้ตรงจุดกว่า" : "";
+        const thaiAstroProPaidRule = (!isMicroQ && outPro && !isFreeTier && ctx.thai_astro_pro_paid)
+          ? "\nกติกาใช้โหราศาสตร์ไทยเสริม (เฉพาะโหมด Pro + สายจัดเต็ม): ใช้ก้อน 'โหราศาสตร์ไทยเสริม_สายจัดเต็ม' (เจ้าเรือนตรงเรื่อง, เปลือกนอก–เนื้อใน, ตรียางค์ลูกพิษ, เกณฑ์มาตรฐาน, ดาวใหญ่จร ๕/๗/๘ และดาวย้ายครั้งถัดไป) เสริมมิติการวิเคราะห์ให้คมขึ้น โดยแยกป้าย 'โหราไทย: ...' ชัดเจน ห้ามนำภพ ๑๒ ราศีมาปนกับดาวเลข ๗ ตัวเด็ดขาด"
+          : "";
+        const isOutcomeQ = !isMicroQ && !isNatalQ && !isMindReadQ && !isMedQ && /(สัมภาษณ์|จะได้งาน|ได้งานมั้ย|ได้งานไหม|สอบติด|สอบผ่าน|ผ่านมั้ย|ผ่านไหม|ปิดดีล|กู้ผ่าน|อนุมัติมั้ย|อนุมัติไหม|จะสำเร็จ|สำเร็จมั้ย|สำเร็จไหม|มีโอกาสได้|จะชนะ|จะได้มั้ย|จะได้ไหม|จะกลับมามั้ย|จะกลับมาไหม)/.test(q);
+        const outcomeRule = isOutcomeQ
+          ? "\nกติกาตอบคำถามลุ้นผล (สำคัญมาก): ผู้ใช้ต้องการทราบแนวโน้มและวิธีปิดเกมจากดวง ห้ามขึ้นต้นคำตอบด้วยคำปฏิเสธหรือประโยคกั๊กว่า 'ขึ้นอยู่กับปัจจัยภายนอก' หรือ 'ไม่สามารถฟันธงได้' เด็ดขาด — ให้ตอบเรียง ๔ ขั้นดังนี้: (๑) เปิดประโยคแรกด้วยการฟันธงแนวโน้ม ๑ ใน ๔ ระดับตามฐานดวงจริง (เกณฑ์เปิดสูงมีโอกาสผ่านเด่น / จังหวะกึ่งกลางลุ้นได้สูสีต้องปิดจุดอ่อน / จังหวะยังตึงคู่แข่งสูงต้องออกแรงเพิ่ม / เกณฑ์ชะลอหรือเลื่อนกำหนดควรเผื่อแผนสำรอง) (๒) อธิบายเหตุผลจากจังหวะดวงเรื่องที่ถาม + เวลาเกิดให้เห็นภาพชัด (๓) เปลี่ยนปัจจัยภายนอกให้เป็น 'จุดชี้ขาดหน้างาน' ที่เจ้าชะตาเตรียมและลงมือทำได้ทันที (๔) วางหมายเหตุสั้นเพียง ๑ บรรทัดไว้ตอนท้ายสุดของคำตอบเท่านั้น (เช่น 'หมายเหตุ: เป็นการประเมินแนวโน้มตามจังหวะดวงเพื่อช่วยเตรียมตัว ผลจริงยังขึ้นอยู่กับความพร้อมหน้างานและเงื่อนไขรอบนั้น')"
+          : "";
+        const mindReadRule = isMindReadQ ? "\nกติกาเหล็กเรื่องขอบเขตผังดวง (สำคัญมาก): ผังดวงนี้เป็นผังของเจ้าชะตาคนเดียว ไม่สามารถชี้ขาดความคิดหรือความรู้สึกในใจของอีกคนหนึ่งได้ ห้ามฟันธงหรือแกล้งอ่านใจอีกฝ่ายเด็ดขาด (ห้ามพูดว่า 'เขาชอบคุณ', 'เขารู้สึกดีกับคุณ', 'เขากำลังคิดถึงคุณ') ต้องเปิดประโยคแรกด้วยการบอกอย่างอบอุ่นและตรงไปตรงมาว่าผังดวงนี้ดูจากฝั่งเจ้าชะตาจึงไม่ได้อ่านใจอีกฝ่ายโดยตรง แล้วค่อยวิเคราะห์เฉพาะสิ่งที่ผังเจ้าชะตาบอกได้จริง ได้แก่ ๑) กระแสเสน่ห์และจังหวะความรักฝั่งเจ้าชะตาในช่วงนี้ ๒) นิสัยการสื่อสารหรือจุดที่เจ้าชะตามักเผลอคิดไปเอง ๓) วิธีสังเกตจากพฤติกรรมจริงและจังหวะเดือนที่เหมาะชวนคุยให้ชัดเจน พร้อมแนะนำสั้นๆ ว่าหากมีวันเดือนปีเกิดของอีกฝ่าย สามารถเปิดหน้า 'เทียบดวงคู่' เพื่อดูความเข้ากันของทั้งสองคนได้ตรงจุดกว่า" : "" + thaiAstroProPaidRule + outcomeRule;
         const slim = isMicroQ
           ? { "ชื่อเจ้าชะตา": ctx.name, "อายุย่าง": ctx.age, "ขอบเขตคำถาม": "คำถามตัดสินใจย่อยประจำวัน (ไม่ต้องโยงเรื่องงาน เงิน ลงทุน หรือดวงจรรายเดือน)", ...(ctx.star_sign_bank && ctx.star_sign_bank.self ? { "บุคลิกและโทนสีเจ้าชะตา": { "บุคลิก": ctx.star_sign_bank.self.appearance, "โทนสีเสริม": ctx.star_sign_bank.self.color } } : {}) }
           : buildSlim(isNatalQ ? null : { relevant_domains: pickDomainMap(keys) }, null, { natalOnly: isNatalQ, matchedKeys: keys, ctxAttrs, dailyObj, pastList, synthObj });
@@ -2112,7 +2142,7 @@ ${JSON.stringify(slimMo)}`
             };
           }))
         ];
-        const qBaseKey = `${cfg.provider}|${cfg.tier || "free"}|${cfg.model}|aihub563r84|quarter|${isDeep ? "deep" : "std"}|${pro ? "pro" : "user"}|${ctx.uid || ""}|${m1}-${m3}`;
+        const qBaseKey = `${cfg.provider}|${cfg.tier || "free"}|${cfg.model}|aihub563r85|quarter|${isDeep ? "deep" : "std"}|${pro ? "pro" : "user"}|${ctx.uid || ""}|${m1}-${m3}`;
         const renderProgress = async (doneCount, curLabel, partialTexts, isErr) => {
           if (!boxId || !A.evalPage) return;
           const pct = Math.round((doneCount / stages.length) * 100);
@@ -2185,7 +2215,7 @@ ${JSON.stringify(slim)}`;
       const pairKeyPart = (k === "pair" && typeof globalThis !== "undefined" && globalThis.__S7_PAIR_CTX) ? `${globalThis.__S7_PAIR_CTX.nameA}x${globalThis.__S7_PAIR_CTX.nameB}|${globalThis.__S7_PAIR_CTX.md}` : `${ctx.name}|${ctx.age}`;
       const histTag = priorHistory.length ? `|h${priorHistory.length}` : "";
       const quickChoices = [];
-      const cacheKey = `${cfg.provider}|${cfg.tier || "free"}|${cfg.model}|aihub563r84|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}|${ctx.uid || ""}|${aiPromptSig(sysPrompt, usrPrompt)}${histTag}`;
+      const cacheKey = `${cfg.provider}|${cfg.tier || "free"}|${cfg.model}|aihub563r85|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}|${ctx.uid || ""}|${aiPromptSig(sysPrompt, usrPrompt)}${histTag}`;
       const retryUrl = `${baseRunUrl}&deep=${isDeep ? "1" : "0"}&force=1`;
       const expandBtn = (k === "qa" || k === "quarter" || k === "pair")
         ? (isDeep
