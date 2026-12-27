@@ -654,6 +654,8 @@
       t = t.replace(/([ก-๛]+)_(?:Pro|PK)\b/gi, "$1");
       t = t.replace(/\s*·?\s*อินทภาส\/บาทจันทร์สอบยันพื้นดวง/g, "");
       t = t.replace(/(?:คลังเกร็ดสังเคราะห์เฉพาะดวง|คลังเกร็ดสังเคราะห์|พื้นดวงเฉพาะเรื่องที่ถาม|ข้อมูลลักษณะและสิ่งแวดล้อมตามบริบทคำถาม)\s*:?\s*/g, "");
+      // v5.6.3-r086: แก้คำสะกดเพี้ยนจาก AI (ปัดนิ -> ปัตนิ)
+      t = t.replace(/ปัดนิ/g, "ปัตนิ");
       // v5.6.3-r083: ลบคำซ้ำ "ปี ๒๕๖๙ พ.ศ. ๒๕๖๙" -> "พ.ศ. ๒๕๖๙"
       t = t.replace(/ปี\s*([๐-๙0-9]{4})\s*พ\.ศ\.\s*\1/g, "พ.ศ. $1");
       // v5.6.3-r079/r080/r081: ตัดแท็กบริบทซ่อน [S7TAG:...] ตัดวงเล็บชื่อคีย์เปล่าหรือแบบมี : ล้างคำติดชื่อคีย์ และล้างเครื่องหมาย =
@@ -1915,7 +1917,7 @@
           + inthaRule;
         const isMindReadQ = (keys[0] === "ความรัก–แต่งงาน" || !matchedKeys.length) && /((เค้า|เขา|เธอ|อีกฝ่าย|คนคุย|แฟน|คนที่ชอบ).*(ชอบ|รู้สึก|คิดยังไง|คิดกับ|คิดถึง|รัก|สนใจ|จริงจัง|เบื่อ|โกรธ|หึง|นอกใจ)|(ชอบเรา|รู้สึกกับเรา|คิดยังไงกับเรา|คิดกับเรา|แอบชอบเรา|ใจเขา|ใจเค้า))/.test(q);
         const thaiAstroProPaidRule = (!isMicroQ && outPro && !isFreeTier && ctx.thai_astro_pro_paid)
-          ? "\nกติกาใช้โหราศาสตร์ไทยเสริม (เฉพาะโหมด Pro + สายจัดเต็ม): ใช้ก้อน 'โหราศาสตร์ไทยเสริม_สายจัดเต็ม' (เจ้าเรือนตรงเรื่อง, เปลือกนอก–เนื้อใน, ตรียางค์ลูกพิษ, เกณฑ์มาตรฐาน, ดาวใหญ่จร ๕/๗/๘ และดาวย้ายครั้งถัดไป) เสริมมิติการวิเคราะห์ให้คมขึ้น โดยแยกป้าย 'โหราไทย: ...' ชัดเจน ห้ามนำภพ ๑๒ ราศีมาปนกับดาวเลข ๗ ตัวเด็ดขาด"
+          ? "\nกติกาใช้โหราศาสตร์ไทยเสริม (บังคับสำหรับโหมด Pro + สายจัดเต็ม): ระบบแนบก้อน 'โหราศาสตร์ไทยเสริม_สายจัดเต็ม' มาให้แล้ว บังคับหยิบหลักฐานที่ตรงกับคำถามอย่างน้อย ๑–๒ จุด (เช่น เจ้าเรือนตรงเรื่อง + ดาวใหญ่จร ๕/๗/๘ หรือ ดาวย้ายครั้งถัดไป หรือ เปลือกนอก–เนื้อใน/ลูกพิษ) มาช่วยสอบยันและขยายความให้คมขึ้นทุกคำตอบ โดยบังคับติดป้ายนำหน้า 'โหราไทย: ...' แยกจากเลข ๗ ตัวและอินทภาสชัดเจน ห้ามนำภพ ๑๒ ราศีมาปนกับดาวเลข ๗ ตัวเด็ดขาด"
           : "";
         const isOutcomeQ = !isMicroQ && !isNatalQ && !isMindReadQ && !isMedQ && /(สัมภาษณ์|จะได้งาน|ได้งานมั้ย|ได้งานไหม|สอบติด|สอบผ่าน|ผ่านมั้ย|ผ่านไหม|ปิดดีล|กู้ผ่าน|อนุมัติมั้ย|อนุมัติไหม|จะสำเร็จ|สำเร็จมั้ย|สำเร็จไหม|มีโอกาสได้|จะชนะ|จะได้มั้ย|จะได้ไหม|จะกลับมามั้ย|จะกลับมาไหม)/.test(q);
         const outcomeRule = isOutcomeQ
@@ -2142,7 +2144,7 @@ ${JSON.stringify(slimMo)}`
             };
           }))
         ];
-        const qBaseKey = `${cfg.provider}|${cfg.tier || "free"}|${cfg.model}|aihub563r85|quarter|${isDeep ? "deep" : "std"}|${pro ? "pro" : "user"}|${ctx.uid || ""}|${m1}-${m3}`;
+        const qBaseKey = `${cfg.provider}|${cfg.tier || "free"}|${cfg.model}|aihub563r86|quarter|${isDeep ? "deep" : "std"}|${pro ? "pro" : "user"}|${ctx.uid || ""}|${m1}-${m3}`;
         const renderProgress = async (doneCount, curLabel, partialTexts, isErr) => {
           if (!boxId || !A.evalPage) return;
           const pct = Math.round((doneCount / stages.length) * 100);
@@ -2215,7 +2217,7 @@ ${JSON.stringify(slim)}`;
       const pairKeyPart = (k === "pair" && typeof globalThis !== "undefined" && globalThis.__S7_PAIR_CTX) ? `${globalThis.__S7_PAIR_CTX.nameA}x${globalThis.__S7_PAIR_CTX.nameB}|${globalThis.__S7_PAIR_CTX.md}` : `${ctx.name}|${ctx.age}`;
       const histTag = priorHistory.length ? `|h${priorHistory.length}` : "";
       const quickChoices = [];
-      const cacheKey = `${cfg.provider}|${cfg.tier || "free"}|${cfg.model}|aihub563r85|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}|${ctx.uid || ""}|${aiPromptSig(sysPrompt, usrPrompt)}${histTag}`;
+      const cacheKey = `${cfg.provider}|${cfg.tier || "free"}|${cfg.model}|aihub563r86|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}|${ctx.uid || ""}|${aiPromptSig(sysPrompt, usrPrompt)}${histTag}`;
       const retryUrl = `${baseRunUrl}&deep=${isDeep ? "1" : "0"}&force=1`;
       const expandBtn = (k === "qa" || k === "quarter" || k === "pair")
         ? (isDeep
