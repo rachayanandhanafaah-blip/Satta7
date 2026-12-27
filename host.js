@@ -2112,7 +2112,7 @@ ${JSON.stringify(slimMo)}`
             };
           }))
         ];
-        const qBaseKey = `${cfg.provider}|${cfg.tier || "free"}|${cfg.model}|aihub563r83|quarter|${isDeep ? "deep" : "std"}|${pro ? "pro" : "user"}|${ctx.uid || ""}|${m1}-${m3}`;
+        const qBaseKey = `${cfg.provider}|${cfg.tier || "free"}|${cfg.model}|aihub563r84|quarter|${isDeep ? "deep" : "std"}|${pro ? "pro" : "user"}|${ctx.uid || ""}|${m1}-${m3}`;
         const renderProgress = async (doneCount, curLabel, partialTexts, isErr) => {
           if (!boxId || !A.evalPage) return;
           const pct = Math.round((doneCount / stages.length) * 100);
@@ -2185,7 +2185,7 @@ ${JSON.stringify(slim)}`;
       const pairKeyPart = (k === "pair" && typeof globalThis !== "undefined" && globalThis.__S7_PAIR_CTX) ? `${globalThis.__S7_PAIR_CTX.nameA}x${globalThis.__S7_PAIR_CTX.nameB}|${globalThis.__S7_PAIR_CTX.md}` : `${ctx.name}|${ctx.age}`;
       const histTag = priorHistory.length ? `|h${priorHistory.length}` : "";
       const quickChoices = [];
-      const cacheKey = `${cfg.provider}|${cfg.tier || "free"}|${cfg.model}|aihub563r83|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}|${ctx.uid || ""}|${aiPromptSig(sysPrompt, usrPrompt)}${histTag}`;
+      const cacheKey = `${cfg.provider}|${cfg.tier || "free"}|${cfg.model}|aihub563r84|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}|${ctx.uid || ""}|${aiPromptSig(sysPrompt, usrPrompt)}${histTag}`;
       const retryUrl = `${baseRunUrl}&deep=${isDeep ? "1" : "0"}&force=1`;
       const expandBtn = (k === "qa" || k === "quarter" || k === "pair")
         ? (isDeep
