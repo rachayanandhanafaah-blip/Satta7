@@ -654,6 +654,8 @@
       t = t.replace(/([ก-๛]+)_(?:Pro|PK)\b/gi, "$1");
       t = t.replace(/\s*·?\s*อินทภาส\/บาทจันทร์สอบยันพื้นดวง/g, "");
       t = t.replace(/(?:คลังเกร็ดสังเคราะห์เฉพาะดวง|คลังเกร็ดสังเคราะห์|พื้นดวงเฉพาะเรื่องที่ถาม|ข้อมูลลักษณะและสิ่งแวดล้อมตามบริบทคำถาม)\s*:?\s*/g, "");
+      // v5.6.3-r083: ลบคำซ้ำ "ปี ๒๕๖๙ พ.ศ. ๒๕๖๙" -> "พ.ศ. ๒๕๖๙"
+      t = t.replace(/ปี\s*([๐-๙0-9]{4})\s*พ\.ศ\.\s*\1/g, "พ.ศ. $1");
       // v5.6.3-r079/r080/r081: ตัดแท็กบริบทซ่อน [S7TAG:...] ตัดวงเล็บชื่อคีย์เปล่าหรือแบบมี : ล้างคำติดชื่อคีย์ และล้างเครื่องหมาย =
       t = t.replace(/\s*\[S7TAG:[^\]]*\]\s*/gi, "");
       t = t.replace(/\s*\(\s*(?:เดือนจังหวะดี(?:เฉพาะเรื่อง)?|เดือนที่ควรระวัง(?:เฉพาะเรื่อง)?)(?:\s*[:：][^)]*)?\s*\)/g, "");
@@ -1534,8 +1536,17 @@
         const useDm0 = !!(dmHit0 && (dmHit0["เดือนจังหวะดีเฉพาะเรื่อง"].length || dmHit0["เดือนที่ควรระวังเฉพาะเรื่อง"].length));
         const rawGood0 = useDm0 ? dmHit0["เดือนจังหวะดีเฉพาะเรื่อง"] : (outPro ? (ctx.golden_months_pro || ctx.golden_months) : ctx.golden_months) || [];
         const rawAvoid0 = useDm0 ? dmHit0["เดือนที่ควรระวังเฉพาะเรื่อง"] : (outPro ? (ctx.avoid_months_pro || ctx.avoid_months) : ctx.avoid_months) || [];
+        // v5.6.3-r083: กันเดือนขัดแย้งข้ามหมวด — ถ้าเป็นคำถามภาพรวม (!useDm0) ห้ามเดือนที่ติดเดือนระวังเฉพาะเรื่องใน domain_months พลิกกลับมาเป็นเดือนจังหวะดี
+        const dmAvoidAll = new Set();
+        if (!useDm0 && dmAll0 && typeof dmAll0 === "object") {
+          Object.values(dmAll0).forEach(dv => {
+            if (dv && Array.isArray(dv["เดือนที่ควรระวังเฉพาะเรื่อง"])) {
+              dv["เดือนที่ควรระวังเฉพาะเรื่อง"].forEach(x => { const k = mNorm(x); if (k) dmAvoidAll.add(k); });
+            }
+          });
+        }
         const avoidSet0 = new Set([].concat(rawAvoid0).map(mNorm).filter(Boolean));
-        const cleanGood0 = [].concat(rawGood0).filter(x => !avoidSet0.has(mNorm(x))).slice(0, 3);
+        const cleanGood0 = [].concat(rawGood0).filter(x => { const k = mNorm(x); return k && !avoidSet0.has(k) && !dmAvoidAll.has(k); }).slice(0, 3);
         const goodSet0 = new Set(cleanGood0.map(mNorm).filter(Boolean));
         const cleanAvoid0 = [].concat(rawAvoid0).slice(0, 3);
         const m3 = (ctx.next_3_months || []).map(m => {
@@ -2041,7 +2052,27 @@ ${JSON.stringify(slim)}`;
         title = `✨ AI วิเคราะห์คู่ ${pWrap.nameA} × ${pWrap.nameB}`;
         sysPrompt = `${ethics}\n${pairEthics}\n${clarityRule}\n${modeRule}${pWrap.kid ? "\nกติกาเด็ก (สำคัญมาก): มีเด็กอายุต่ำกว่า ๑๒ ปีในการเทียบนี้ อ่านเฉพาะความสัมพันธ์ในครอบครัว การดูแล และการสื่อสาร ห้ามพูดเรื่องความรัก คู่ครอง หรือทายร้าย" : ""}`;
         usrPrompt = `คำถามเกี่ยวกับคู่นี้: "${pairQuestion}"\n\nข้อมูลผังเทียบดวงคู่จริง:\n${JSON.stringify(pWrap.data, null, 2)}\n\n${isDeep ? "กรุณาตอบอย่างละเอียดเป็น ๓ ย่อหน้าชัดเจน: ๑) ภาพรวมเคมีและจุดเข้าขากัน ๒) จุดที่มักสะดุดพร้อมระบุว่าฝั่งไหนมีผลต่ออีกฝั่งอย่างไร ๓) แนวทางปรับตัวระยะยาวที่ทำได้จริง" : "กรุณาตอบกระชับ อบอุ่น อ่านจบใน ๓๐ วินาที (๓–๔ ประโยคหลัก + ๑–๒ คำแนะนำปฏิบัติจริงที่ทำได้ทันที)"}`;
+      } else if (k === "calibrate") {
+        title = "🧭 บทสอบทานอดีตและชี้ขาดรหัสซ้ำ (Pro)";
+        const slimCal = buildSlim(null, {
+          ...(ctx.past_calibration ? { "ข้อมูลสอบทานเหตุการณ์อดีต_๒_ปีก่อน": ctx.past_calibration } : {}),
+          ...(ctx.outlook_3y ? { "แนวโน้มสามปีข้างหน้า": ctx.outlook_3y } : {})
+        }, { pastList: ctx.past_calibration || null });
+        const calSciRule = "\nกติกาแยกระบบศาสตร์ (บังคับ): แยกป้าย 'เลข ๗ ตัว: ...' และ 'เวลาเกิด (อินทภาส–บาทจันทร์): ...' ชัดเจนทุกจุด ห้ามนำชื่อภพ ๑๒ ราศีอย่างภพวินาศมาปนกับดาวเลข ๗ ตัว";
+        sysPrompt = `คุณคืออาจารย์โหราศาสตร์เลข 7 ตัว 9 ฐาน ที่ช่วยนักพยากรณ์เตรียมบทสอบทานดวงและชี้ขาดดวงรหัสซ้ำก่อนให้คำปรึกษา
+${ethics}
+${clarityRule}
+${modeRule}${ageStageRule}${calSciRule}
+โครงสร้างคำตอบ (แบ่งย่อหน้าชัดเจน เว้นบรรทัดระหว่างหัวข้อ):
+คำตอบตรงประเด็น: สรุปสถานะชี้ขาดของดวงนี้ใน 2 ประโยค (เลข ๗ ตัว vs เวลาเกิด พ้องหนุน/สวนทาง/พ้องเตือน)
+คำถามสอบทานอดีต ๒ ปีก่อน: ตั้ง 2–3 คำถามสั้นตรงจุดให้หมอดูใช้ถามลูกดวงเพื่อเช็กความแม่นยำของเวลาเกิดและพื้นดวง
+จุดชี้ขาดรหัสซ้ำในปีนี้: เทียบน้ำหนักเลข ๗ ตัว กับ อินทภาส–บาทจันทร์ ลัคนาจรนวางค์ และเกณฑ์โชคฆาตที่ทำงานจริง (หากไม่มีเวลาเกิดให้ระบุชัดเจนว่าต้องขอเวลาเกิดเพิ่ม)
+เรื่องที่ควรระวังให้ดี: ชี้จุดเปราะบางสำคัญของปีนี้ที่หมอดูต้องเตือนลูกดวงเป็นพิเศษ
+แนวทางวางแผน ๓ ปีข้างหน้า: ชี้ปี พ.ศ. ที่เปิดเด่นและจุดเปลี่ยนไทม์ไลน์ถัดไป`;
+        usrPrompt = `ข้อมูลดวงสำหรับสอบทานและชี้ขาดรหัสซ้ำ (Compact JSON):
+${JSON.stringify(slimCal)}`;
       } else if (k === "quarter") {
+        // v5.6.3-r083: แผน 3 เดือนแบบยิงทีละชุดเบื้องหลัง + แถบความสมบูรณ์ (4 ชุด: ภาพรวม + เดือน 1 + เดือน 2 + เดือน 3) พร้อมแคชทีละชุด
         const m3List = ctx.next_3_months || [];
         const m1 = m3List[0] ? m3List[0].label : "เดือนที่ 1";
         const m2 = m3List[1] ? m3List[1].label : "เดือนที่ 2";
@@ -2050,33 +2081,87 @@ ${JSON.stringify(slim)}`;
         const allKeys = Object.keys(ctx.domains || {});
         const slim = buildSlim({ domains: pickDomainMap(allKeys) });
         const quarterSciRule = outPro ? "\nกติกาแยกระบบศาสตร์ (บังคับ): ยึดเลข ๗ ตัว ๙ ฐานเป็นแกนหลัก ห้ามนำชื่อภพ ๑๒ ราศี (เช่น ภพวินาศ, มหาจักร, ทับจร) มาแปะปนกับดาวเลข ๗ ตัว หากจะอ้าง 'ข้อมูลสอบยันเวลาเกิด' ให้ระบุชื่อศาสตร์นำหน้าชัดเจนเสมอ (เช่น อินทภาส ภพวัฒนะ / บาทจันทร์ ภพเสื่อม)" : "";
-        sysPrompt = isDeep
-          ? `คุณคือหมอดูและผู้ให้คำปรึกษาชีวิตด้วยวิชาเลข 7 ตัว 9 ฐาน ระบบมาตรฐาน ในโหมด "อ่านดวงเจาะลึก 3 เดือนข้างหน้า"
+        const qBaseSys = `คุณคือหมอดูและผู้ให้คำปรึกษาชีวิตด้วยวิชาเลข 7 ตัว 9 ฐาน ระบบมาตรฐาน ที่เล่าดวงอย่างละเอียด อบอุ่น จริงใจ และเห็นภาพชีวิตจริง
 ${ethics}
 ${timeRule}
 ${clarityRule}
-${modeRule}${ageStageRule}${quarterSciRule}
-กติกาโหมดเจาะลึก: ผู้ใช้อ่านสรุปแบบสั้นไปแล้ว ห้ามเขียนย่อแบบ 2 ประโยค จงเล่าขยายความดวงชะตาสำหรับ 3 เดือนข้างหน้า (${m1}, ${m2}, ${m3}) ให้เห็นภาพชีวิตจริงอย่างอบอุ่นและตรงจุดตาม 5 หัวข้อนี้:
-ภาพใหญ่และอารมณ์ชีวิตตลอด ๓ เดือนนี้: เล่า 4–5 ประโยคว่า 3 เดือนนี้ชีวิตจะหมุนไปทางไหน เรื่องไหนเด่นที่สุดและเรื่องไหนต้องดูแลเป็นพิเศษ เชื่อมโยงกับนิสัยของเจ้าชะตา
-เจาะลึกเดือน ${m1}: เล่า 4–5 ประโยค ครอบคลุมงาน เงิน ความรัก สุขภาพ สิ่งดีๆ ที่อาจเกิดขึ้น และเรื่องจริงที่ควรระวัง
-เจาะลึกเดือน ${m2}: เล่า 4–5 ประโยค ครอบคลุมงาน เงิน ความรัก สุขภาพ โอกาสที่เข้ามา และจุดที่อาจทำให้เหนื่อยหรือกังวลใจ
-เจาะลึกเดือน ${m3}: เล่า 4–5 ประโยค ครอบคลุมงาน เงิน ความรัก สุขภาพ จังหวะคลี่คลายหรือสิ่งที่ควรเก็บงานให้เรียบร้อย และข้อควรระวัง
-สรุปสิ่งที่ควรทำและสิ่งที่ไม่ควรฝืนใน ๓ เดือนนี้: แยกให้ชัดว่าเรื่องไหนทำได้เลยจะเห็นผลดี เรื่องไหนควรปล่อยวางหรือรอไปก่อน พร้อมคำแนะนำที่ทำได้จริง 4–5 ข้อ`
-          : `คุณคือหมอดูและผู้ให้คำปรึกษาชีวิตด้วยวิชาเลข 7 ตัว 9 ฐาน ระบบมาตรฐาน ที่เล่าดวงอย่างอบอุ่น จริงใจ และเห็นภาพชีวิตจริง
-${ethics}
-${timeRule}
-${clarityRule}
-${modeRule}${ageStageRule}${quarterSciRule}
-โจทย์เฉพาะรอบนี้: ทำนายเฉพาะ 3 เดือนข้างหน้านับจากวันทำนาย (${m1}, ${m2}, ${m3}) เท่านั้น ห้ามพูดกว้างทั้งปี จงครอบคลุมงาน เงิน ความรัก สุขภาพ โดยเน้น "เรื่องที่ดีที่สุด" และ "เรื่องที่ต้องดูแลเป็นพิเศษ" ให้ชัดตามโครงสร้างนี้:
-ภาพรวม ๓ เดือนข้างหน้า: ประโยคแรกบอกทิศทางภาพรวมให้ชัดทันที พร้อมชี้เรื่องที่เด่นสุดและเรื่องที่ต้องระวังสุด (2–3 ประโยคกระชับ)
-เรื่องที่ดีที่สุดและโอกาสที่เข้ามา: เล่าชัดๆ ว่าด้านไหนเปิดทางที่สุดใน 3 เดือนนี้ จะเจอเรื่องดีแบบไหน และควรคว้าโอกาสอย่างไร (2–3 ประโยคกระชับ)
-เรื่องที่ต้องระวังเป็นพิเศษ: บอกตรงๆ เลยว่าจะเจอเหตุการณ์หรือปัญหาเรื่องอะไรจริง (ห้ามใช้คำกว้างลอยๆ) และดูแลตัวเองอย่างไรไม่ให้บานปลาย (2–3 ประโยคกระชับ)
-${m1}: สรุปสั้น 2 ประโยค รูปแบบ "จังหวะดี: ... ระวัง: ..."
-${m2}: สรุปสั้น 2 ประโยค รูปแบบ "จังหวะดี: ... ระวัง: ..."
-${m3}: สรุปสั้น 2 ประโยค รูปแบบ "จังหวะดี: ... ระวัง: ..."
-คำแนะนำ ๓ ข้อสำหรับ ๓ เดือนนี้: สรุปเป็นข้อ 1–3 (ข้อละ 1 ประโยคสั้น) ที่ทำได้จริงในชีวิตประจำวัน`;
-        usrPrompt = `ข้อมูลดวงสำหรับทำนาย 3 เดือนข้างหน้า (${m1} – ${m3}) (Compact JSON):
-${JSON.stringify(slim)}`;
+${modeRule}${ageStageRule}${quarterSciRule}`;
+        const stages = [
+          {
+            id: "ov", label: "ภาพรวม ๙๐ วัน",
+            sys: `${qBaseSys}
+โจทย์รอบที่ 1/4: สรุปภาพรวม 3 เดือนข้างหน้า (${m1}, ${m2}, ${m3}) แบบเจาะลึกชัดเจนตาม 3 หัวข้อนี้:
+ภาพรวม ๓ เดือนข้างหน้า: บอกทิศทางหลักของ 90 วันนี้ พร้อมฟันธงเรื่องที่เด่นที่สุดและเรื่องที่ต้องประคองที่สุด (3–4 ประโยค)
+เรื่องที่ดีที่สุดและโอกาสที่เข้ามา: เล่าชัดๆ ว่าด้านไหนเปิดทางที่สุด จะเจอโอกาสแบบไหน และควรคว้าอย่างไร (3 ประโยค)
+เรื่องที่ต้องระวังเป็นพิเศษ: ชี้เหตุการณ์หรือปัญหาที่ต้องระวังจริงใน 90 วันนี้ พร้อมวิธีกันพลาด (3 ประโยค)`,
+            usr: `ข้อมูลดวงสำหรับภาพรวม 3 เดือนข้างหน้า (${m1} – ${m3}) (Compact JSON):
+${JSON.stringify(slim)}`
+          },
+          ...([0, 1, 2].map(idx => {
+            const mo = m3List[idx] || { label: `เดือนที่ ${idx + 1}`, status: "จังหวะกลาง" };
+            const slimMo = Object.assign({}, slim, { "เดือนเป้าหมายรอบนี้": mo });
+            return {
+              id: "m" + (idx + 1), label: `เจาะลึกเดือน ${mo.label}`,
+              sys: `${qBaseSys}
+โจทย์รอบที่ ${idx + 2}/4: เจาะลึกเฉพาะเดือน ${mo.label} (${mo.status || ""}) ให้ละเอียดครบทุกมิติตามโครงสร้างนี้ (ห้ามตอบกว้าง):
+เจาะลึกเดือน ${mo.label}: สรุปจังหวะหลักของเดือนนี้ พร้อมแยกให้ครบทั้ง ๔ ด้าน — การงาน, การเงิน, ความรัก/คนรอบข้าง, และสุขภาพ/อารมณ์ (4–5 ประโยคเห็นภาพจริง)
+เรื่องที่ควรระวังในเดือน ${mo.label}: ระบุจุดเสี่ยงหรือเรื่องกวนใจที่เกิดได้จริงในเดือนนี้และวิธีรับมือ (2 ประโยค)
+คำแนะนำที่ทำตามได้ทันทีในเดือน ${mo.label}: 2 ข้อสั้นๆ ที่ลงมือทำได้เลยในเดือนนี้`,
+              usr: `ข้อมูลดวงสำหรับเจาะลึกเดือน ${mo.label} (Compact JSON):
+${JSON.stringify(slimMo)}`
+            };
+          }))
+        ];
+        const qBaseKey = `${cfg.provider}|${cfg.tier || "free"}|${cfg.model}|aihub563r83|quarter|${isDeep ? "deep" : "std"}|${pro ? "pro" : "user"}|${ctx.uid || ""}|${m1}-${m3}`;
+        const renderProgress = async (doneCount, curLabel, partialTexts, isErr) => {
+          if (!boxId || !A.evalPage) return;
+          const pct = Math.round((doneCount / stages.length) * 100);
+          const progHtml = `<div class="aih-prog"><div class="aih-prog-top"><span>${isErr ? "⚠️ หยุดชั่วคราว (เก็บส่วนที่เสร็จไว้แล้ว)" : doneCount < stages.length ? "⏳ กำลังสร้าง: " + curLabel : "✓ สร้างแผน ๓ เดือนครบทุกส่วนแล้ว"}</span><span>${doneCount}/${stages.length} (${pct}%)</span></div><div class="aih-prog-bar"><div class="aih-prog-fill" style="width:${pct}%"></div></div></div>`;
+          const bodyTxt = partialTexts.filter(Boolean).join("\n\n");
+          try {
+            await A.evalPage(`(function(id,hd,pg,bd){var el=document.getElementById(id);if(!el)return;el.classList.add("show");el.innerHTML='<div class="v6-ai-hd"><span>'+hd+'</span></div>'+pg+(bd?'<div style="white-space:pre-wrap;line-height:1.7;margin-top:8px">'+bd.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</div>':'');})(${JSON.stringify(boxId)},${JSON.stringify(title)},${JSON.stringify(progHtml)},${JSON.stringify(bodyTxt)})`);
+          } catch (_) {}
+        };
+        const partTexts = [];
+        const qMaxTok = isFreeTier ? 1400 : 2000;
+        let lastOk = true;
+        for (let si = 0; si < stages.length; si++) {
+          const stg = stages[si];
+          const pKey = `${qBaseKey}|s${si}`;
+          if (!force && __AI_CACHE[pKey]) {
+            partTexts.push(__AI_CACHE[pKey]);
+            await renderProgress(si + 1, stg.label, partTexts, false);
+            continue;
+          }
+          await renderProgress(si, stg.label, partTexts, false);
+          const rPart = await callAiSafe(cfg, spec, `${title} · ${stg.label}`, stg.sys, stg.usr, {
+            boxId: "",
+            force: true,
+            mode: "aihub",
+            isPro: outPro,
+            maxTokens: qMaxTok
+          });
+          if (rPart && rPart.ok && rPart.text) {
+            const cleanPart = sanitizeAiOutput(rPart.text, outPro);
+            __AI_CACHE[pKey] = cleanPart;
+            partTexts.push(cleanPart);
+            await renderProgress(si + 1, stg.label, partTexts, false);
+            // สายฟรีเว้นจังหวะสั้นๆ ระหว่างชุดเพื่อลดโอกาสติดลิมิต 429 RPM/TPM
+            if (isFreeTier && si < stages.length - 1) {
+              await new Promise(r => setTimeout(r, 1200));
+            }
+          } else {
+            lastOk = false;
+            await renderProgress(si, stg.label, partTexts, true);
+            break;
+          }
+        }
+        const combined = partTexts.join("\n\n").trim();
+        if (combined && boxId && A.drawAi) {
+          const retryUrlQ = `satta7://aihubrun?kind=quarter&box=${encodeURIComponent(boxId || "")}&deep=${isDeep ? "1" : "0"}&force=0`;
+          await A.drawAi(cfg, spec, combined, { boxId, mode: "aihub", isPro: outPro, retryUrl: retryUrlQ });
+        }
+        return { ok: lastOk, text: combined, phased: true, completed: partTexts.length, total: stages.length };
       } else {
         const tp = String(topic || "ภาพรวมปีนี้");
         if (ctx.life_stage && ctx.life_stage.code === "child" && tp !== "ภาพรวมปีนี้" && !(ctx.domains || {})[tp] && !(ctx.natal_profiles || {})[tp]) { await A.dialog({ title: "🌱 ดวงเด็กอายุต่ำกว่า ๑๒ ปี", message: "หัวข้อนี้ไม่อ่านในดวงเด็กอายุต่ำกว่า ๑๒ ปี แนะนำให้เลือกเรื่องการเรียน สุขภาพ หรือภาพรวมแทน", actions: ["ตกลง"], cancel: null }); return { ok: false, reason: "kid_topic" }; }
@@ -2100,7 +2185,7 @@ ${JSON.stringify(slim)}`;
       const pairKeyPart = (k === "pair" && typeof globalThis !== "undefined" && globalThis.__S7_PAIR_CTX) ? `${globalThis.__S7_PAIR_CTX.nameA}x${globalThis.__S7_PAIR_CTX.nameB}|${globalThis.__S7_PAIR_CTX.md}` : `${ctx.name}|${ctx.age}`;
       const histTag = priorHistory.length ? `|h${priorHistory.length}` : "";
       const quickChoices = [];
-      const cacheKey = `${cfg.provider}|${cfg.tier || "free"}|${cfg.model}|aihub563r82|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}|${ctx.uid || ""}|${aiPromptSig(sysPrompt, usrPrompt)}${histTag}`;
+      const cacheKey = `${cfg.provider}|${cfg.tier || "free"}|${cfg.model}|aihub563r83|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}|${ctx.uid || ""}|${aiPromptSig(sysPrompt, usrPrompt)}${histTag}`;
       const retryUrl = `${baseRunUrl}&deep=${isDeep ? "1" : "0"}&force=1`;
       const expandBtn = (k === "qa" || k === "quarter" || k === "pair")
         ? (isDeep
@@ -2699,6 +2784,12 @@ ${JSON.stringify(slim)}`;
               const hTxt = m[1].trim(), b2 = m[2].trim();
               if (/^(กติกาสั้น|หลักคิดสั้น|วิธีรับมือ|สรุปกติกา|ตัวอย่างประโยค|วิธีสื่อสาร)/.test(hTxt)) {
                 parts.push(`<div class="v6-rule"><div class="v6-pt-h"><span>📌</span><span>${escH(hTxt)}</span></div><div class="v6-pt-b">${fmtBody(b2, "rule")}</div></div>`);
+              } else if (/(จังหวะเวลา|เดือนสำคัญ|เดือนที่ควรจับตา)/.test(hTxt)) {
+                const onlyWarnM = /(เดือนจังหวะดี\s*[:คือ]*\s*ไม่มี|ไม่มีเดือนเด่น|ไม่มีเดือนจังหวะดี)/.test(b2) || (!/(เดือนจังหวะดี|เดือนเด่น|ช่วงที่ดี)/.test(b2) && /(เดือนที่ควรระวัง|เดือนที่ควรใจเย็น|เดือนต้องระวัง|ควรหลีกเลี่ยง)/.test(b2));
+                const bodyM = fmtBody(b2, onlyWarnM ? "warn" : "info")
+                  .replace(/(เดือนจังหวะดี\s*[:คือ]?)/g, '<span class="v6-m-g">$1</span>')
+                  .replace(/(เดือนที่ควรระวัง\s*[:คือ]?|เดือนที่ควรใจเย็น\s*[:คือ]?|เดือนต้องระวัง\s*[:คือ]?)/g, '<span class="v6-m-w">$1</span>');
+                parts.push(`<div class="v6-pt${onlyWarnM ? " warn" : ""}"><div class="v6-pt-h"><span>${onlyWarnM ? "⚠️" : "🗓️"}</span><span>${escH(hTxt)}</span></div><div class="v6-pt-b">${bodyM}</div></div>`);
               } else if (/(ระวัง|เสี่ยง|ข้อเสีย|ย้อนแย้ง|ติดขัด|จุดอ่อน|กดดัน|ปะทะ|รั่ว)/.test(hTxt)) {
                 parts.push(`<div class="v6-pt warn"><div class="v6-pt-h"><span>⚠️</span><span>${escH(hTxt)}</span></div><div class="v6-pt-b">${fmtBody(b2, "warn")}</div></div>`);
               } else {
