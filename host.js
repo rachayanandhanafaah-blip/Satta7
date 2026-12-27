@@ -239,7 +239,17 @@
     function callAiSafe(cfg, spec, title, sys, usr, opts) {
       const o = opts || {};
       const gateTail = o.hardGate ? `\n\n${o.hardGate}` : "";
-      return A.callAi(cfg, spec, title, `${sys}\n\n${DIRECT_RULE}${gateTail}`, usr, { ...o, sanitize: txt => polishAiAnswer(fixHeads(sanitizeAiOutput(txt, { isPro: !!o.isPro })), o.guardMeta) });
+      let aiTag = null;
+      const parseTag = txt => {
+        const m = /\[S7TAG:([^\]]+)\]/i.exec(String(txt || ""));
+        if (m) {
+          const obj = {};
+          m[1].split("|").forEach(kv => { const [k0, v0] = kv.split("="); if (k0 && v0) obj[k0.trim().toLowerCase()] = v0.trim().toLowerCase(); });
+          aiTag = obj;
+        }
+      };
+      return Promise.resolve(A.callAi(cfg, spec, title, `${sys}\n\n${DIRECT_RULE}${gateTail}`, usr, { ...o, sanitize: txt => { parseTag(txt); return polishAiAnswer(fixHeads(sanitizeAiOutput(txt, { isPro: !!o.isPro })), o.guardMeta); } }))
+        .then(res => (res && aiTag ? Object.assign({}, res, { aiTag }) : res));
     }
     // v5.6.3-r068: ตัดชื่อหัวข้อ คำบอกเวลา และคำเติมออก ถ้าแทบไม่เหลืออะไร แปลว่ายังไม่รู้ว่าอยากถามเรื่องไหน
     function isBroadQ(qText) {
@@ -369,9 +379,11 @@
     const chatLabel = (q, deep, force) => (deep ? "อธิบายเพิ่ม: " : force ? "ขอคำตอบใหม่: " : "") + String(q).replace(/\s*\(บริบทของฉัน: ([\s\S]*)\)\s*$/, " · $1");
     const chatUrl = (r, deep, force) => `satta7://aihubrun?kind=qa&box=${encodeURIComponent(r.id)}&topic=&q=${encodeURIComponent(r.raw)}&deep=${deep ? 1 : 0}&force=${force ? 1 : 0}`;
     const chatCall = (fn, ...a) => pgEval(`window.S7CHAT?window.S7CHAT.${fn}(${a.map(x => JSON.stringify(x)).join(",")}):"gone"`);
-    const loveFollowOpts = (list, cat) => {
+    const VALID_AI_CATS = new Set(["love", "work", "money", "luck", "study", "health", "home", "timing"]);
+    const loveFollowOpts = (list, cat, stageTag) => {
       const txt = (list || []).map(x => `${x && x.raw || ""} ${x && x.q || ""}`).join(" ");
-      return (cat === "love" || /รัก|แฟน|คู่|คนคุย|แอบชอบ|รู้สึกชอบ|แค่สนใจ|ยังไม่คบ/.test(txt)) && /(คนคุย|แค่สนใจ|แอบชอบ|รู้สึกชอบ|ยังไม่คบ)/.test(txt)
+      const isTalking = stageTag === "talking" || ((cat === "love" || /รัก|แฟน|คู่|คนคุย|แอบชอบ|รู้สึกชอบ|แค่สนใจ|ยังไม่คบ/.test(txt)) && /(คนคุย|แค่สนใจ|แอบชอบ|รู้สึกชอบ|ยังไม่คบ)/.test(txt));
+      return isTalking
         ? { avoidRx: "แต่งงาน|หมั้นหมาย|เปิดตัวกับผู้ใหญ่|เปิดตัวผู้ใหญ่|คู่ครองในปีนี้", devQ: "ดูจังหวะพัฒนาความสัมพันธ์กับคนที่สนใจช่วงเดือนไหนดีที่สุด?" }
         : null;
     };
@@ -402,8 +414,14 @@
       let x; try { x = await invokeAiHub("qa", "", raw, id, force, deep); } catch (e) { x = { ok: false }; }
       if ((__AI_CHAT[key] || []).indexOf(r) < 0 || r.tok !== tok) return x;   // ล้างแชทหรือกดลองใหม่ไปแล้ว
       r.st = x && x.crisis_intercepted ? "safe" : x && x.clarify_intercepted ? "hold" : x && x.ok && x.text ? "done" : x && x.cancelled ? "stop" : "bad";
-      if (r.st === "done") { r.a = x.text; const rt = __AI_ROUTE[key] && __AI_ROUTE[key].last; r.cat = (rt && rt.key && TOPIC_TO_BANK[rt.key]) || ""; }
-      await chatCall("setOpts", loveFollowOpts(list, r.cat || ""));
+      if (r.st === "done") {
+        r.a = x.text;
+        const rt = __AI_ROUTE[key] && __AI_ROUTE[key].last;
+        const aiTag = x && x.aiTag ? x.aiTag : null;
+        r.cat = (aiTag && VALID_AI_CATS.has(aiTag.cat)) ? aiTag.cat : ((rt && rt.key && TOPIC_TO_BANK[rt.key]) || "");
+        r.stageTag = (aiTag && aiTag.stage) || "";
+      }
+      await chatCall("setOpts", loveFollowOpts(list, r.cat || "", r.stageTag || ""));
       const was = await chatCall("end", id, r.st, r.cat || "");
       if (r.st === "done" ? was !== "done" : was === "gone") await chatRestore(key);   // ผู้ใช้ออกจากหน้าไปแล้วกลับมาระหว่างรอ
       else if ((r.st === "bad" || r.st === "stop") && was !== "bad") await chatFail(r);
@@ -633,7 +651,8 @@
       t = t.replace(/([ก-๛]+)_(?:Pro|PK)\b/gi, "$1");
       t = t.replace(/\s*·?\s*อินทภาส\/บาทจันทร์สอบยันพื้นดวง/g, "");
       t = t.replace(/(?:คลังเกร็ดสังเคราะห์เฉพาะดวง|คลังเกร็ดสังเคราะห์|พื้นดวงเฉพาะเรื่องที่ถาม|ข้อมูลลักษณะและสิ่งแวดล้อมตามบริบทคำถาม)\s*:?\s*/g, "");
-      // v5.6.3-r079/r080: ตัดวงเล็บชื่อคีย์ (เดือนจังหวะดี: ...)/(เดือนที่ควรระวัง: ...) ล้างคำติดชื่อคีย์ และล้างเครื่องหมาย = (เช่น ศรี=๕)
+      // v5.6.3-r079/r080/r081: ตัดแท็กบริบทซ่อน [S7TAG:...] ตัดวงเล็บชื่อคีย์เปล่าหรือแบบมี : ล้างคำติดชื่อคีย์ และล้างเครื่องหมาย =
+      t = t.replace(/\s*\[S7TAG:[^\]]*\]\s*/gi, "");
       t = t.replace(/\s*\(\s*(?:เดือนจังหวะดี(?:เฉพาะเรื่อง)?|เดือนที่ควรระวัง(?:เฉพาะเรื่อง)?)(?:\s*[:：][^)]*)?\s*\)/g, "");
       t = t.replace(/คู่ครองรูปร่าง–สีผิวและบุคลิกภายนอก/g, "เกณฑ์รูปลักษณ์และบุคลิกคู่ครอง");
       t = t.replace(/เจ้าชะตารูปร่าง–สีผิวและบุคลิกภายนอก/g, "เกณฑ์รูปลักษณ์และบุคลิกเจ้าชะตา");
@@ -1545,7 +1564,11 @@
         // v5.6.3-r075: เลือกเรื่องก่อน แล้วใช้ผลเดียวกันกับข้อมูลดวง ตัวอย่าง และโครงคำตอบ · อธิบายเพิ่มใช้เรื่องของคำตอบนั้น
         const rtBox = __AI_ROUTE[histKey] || null, rtTurn = `${boxId || ""}|${q}`, rtSaved = (rtBox && (isDeep || force) && rtBox.turns[rtTurn]) || null;
         const rtPrev = (rtBox && aiHistMessages(histKey).length) ? rtBox.last : null;
-        const route = rtSaved ? { ...rtSaved } : routeQuestion(q, matchedOf(q), rtPrev);
+        const rawRoute = rtSaved ? { ...rtSaved } : routeQuestion(q, matchedOf(q), rtPrev);
+        const loveWorkCont = !rtSaved && rtPrev && rtPrev.key === "ความรัก–แต่งงาน" && /(คนในที่ทำงาน|เพื่อนร่วมงาน|ที่ทำงาน|ออฟฟิศ|บริษัทเดียวกัน|รุ่นพี่|รุ่นน้อง)/.test(q) && /(ไปต่อ|คบ|คุย|จีบ|ชอบ|พัฒนา|เป็นแฟน|ได้ไหม|ได้มั้ย|ดีไหม|ดีมั้ย)/.test(q);
+        const route = loveWorkCont
+          ? { act: "inherit", keys: ["ความรัก–แต่งงาน", ...rawRoute.keys.filter(x => x !== "ความรัก–แต่งงาน")] }
+          : rawRoute;
         const sens = sensSelf || (route.act === "inherit" && rtPrev && rtPrev.sens) || null;
         // v5.6.3-r068: ถามกลับก่อนเรียก AI เฉพาะคำถามที่กว้างหรือกำกวม (isBroadQ) · คำถามที่เจาะจงหรือถามต่อจากเรื่องเดิมตอบเลย
         const getPreAskClarify = (qStr, ageNum) => {
@@ -1733,7 +1756,8 @@
         // v5.6.3-r067: ดวงเด็กใช้เฉพาะการเรียน สุขภาพ และแววความถนัด ไม่ดึงหมวดความรัก การเงิน หรือคดีความ
         const isKidAsk = !!(ctx.life_stage && ctx.life_stage.code === "child");
         const kidKeys = isKidAsk ? matchedKeys.filter(k0 => k0 === "การศึกษา–การสอบ" || k0 === "สุขภาพ" || k0 === "การงาน–ธุรกิจ") : [];
-        const keys = isKidAsk ? (kidKeys.length ? kidKeys : ["การศึกษา–การสอบ", "สุขภาพ"]) : matchedKeys.length ? matchedKeys : ["การงาน–ธุรกิจ", "การเงิน–สินเชื่อ", "ความรัก–แต่งงาน"];
+        const prevKeyCtx = (!isKidAsk && route.act !== "switch" && rtPrev && rtPrev.key && !matchedKeys.includes(rtPrev.key)) ? [rtPrev.key] : [];
+        const keys = isKidAsk ? (kidKeys.length ? kidKeys : ["การศึกษา–การสอบ", "สุขภาพ"]) : matchedKeys.length ? [...matchedKeys, ...prevKeyCtx].slice(0, 3) : ["การงาน–ธุรกิจ", "การเงิน–สินเชื่อ", "ความรัก–แต่งงาน"];
         const qNow = (d => isNaN(d) ? new Date() : d)(new Date(String((ctx.today && ctx.today.iso) || "").slice(0, 10) + "T12:00:00"));
         const dates = askDates(q, qNow), scope0 = classifyQuestionScope(q);
         const qScope = dates.length ? (scope0 === "natal" ? "hybrid" : scope0)
@@ -1779,7 +1803,8 @@
         const pastRule = pastList ? "\nกติกาการสอบทานเหตุการณ์อดีต (๒ ปีก่อน): ระบบคำนวณปีจรย้อนหลัง ๒ ปีไว้ในคีย์ 'ข้อมูลสอบทานเหตุการณ์อดีต_๒_ปีก่อน' แล้ว ให้ทักเหตุการณ์เด่นและบททดสอบของทั้ง ๒ ปีอย่างสุภาพและเปิดพื้นที่ให้เจ้าชะตาตรวจสอบว่าตรงกับชีวิตจริงไหม" : "";
         const synthRule = synthObj ? "\nกติกาเกร็ดสังเคราะห์เฉพาะดวง (ระบบมาตรฐาน ๙ ฐาน): ระบบยุบรวมเกร็ดเฉพาะดวงจากตำรา ๙ ฐานที่ตรงกับหมวดคำถามนี้ไว้ในคีย์ 'คลังเกร็ดสังเคราะห์เฉพาะดวง' แล้ว ให้คัดประเด็นที่น้ำหนักพ้องสูงหรือเข้ากับคำถามที่สุดมาผสมผสานลงในคำทำนายอย่างเป็นธรรมชาติ เพื่อให้คำทำนายเจาะจงกับดวงนี้โดยเฉพาะ" : "";
         const physicalTraitRule = ctxAttrs ? "\nกติกาการตอบข้อมูลลักษณะและสิ่งแวดล้อมตามบริบทคำถาม (สำคัญมาก — บังคับทำตาม): ระบบคัดข้อมูลเฉพาะมิติที่ตรงคำถาม (เช่น รูปร่าง–สีผิวและบุคลิกภายนอก, สีสัน, สถานที่, อาชีพ, วรรณะ/ชาติ, ทิศ, อาหาร/อัญมณี) ส่งไว้ในคีย์ 'ข้อมูลลักษณะและสิ่งแวดล้อมตามบริบทคำถาม' แล้ว ห้ามเลี่ยงหรือข้ามข้อมูลนี้เด็ดขาด — โดยเฉพาะเมื่อมีคีย์ 'รูปร่าง–สีผิวและบุคลิกภายนอก' ส่งมา (เช่น คำถามเรื่องสเปกคู่ครอง ลักษณะเนื้อคู่ หรือบุคลิกภายนอก) ต้องระบุแนวโน้มรูปร่าง สีผิว และลักษณะภายนอกให้เห็นภาพชัดในคำตอบเสมอ ห้ามข้ามไปเล่าแค่นิสัยอย่างเดียว (แม้ตัวอย่างคำตอบครูจะไม่ได้กล่าวถึง) พร้อมย้ำสั้นๆ อย่างเป็นธรรมชาติว่าเป็นแนวโน้มตามพื้นดวงที่ใช้ประกอบกับพันธุกรรมและสภาพแวดล้อมจริง" : "";
-        const hybridRule = isHybridQ ? "\nกติกาคำถามผสม (พื้นดวง + เวลา): คำถามนี้ถามทั้งพื้นดวงและจังหวะเวลา ให้ตอบส่วนพื้นดวงให้ชัดจาก 'พื้นดวงเฉพาะเรื่องที่ถาม' ก่อน แล้วค่อยระบุเดือนจังหวะดี/เดือนระวังจากดวงจรให้ครบทั้งสองส่วน" : "";
+        const hybridRule = (isHybridQ ? "\nกติกาคำถามผสม (พื้นดวง + เวลา): คำถามนี้ถามทั้งพื้นดวงและจังหวะเวลา ให้ตอบส่วนพื้นดวงให้ชัดจาก 'พื้นดวงเฉพาะเรื่องที่ถาม' ก่อน แล้วค่อยระบุเดือนจังหวะดี/เดือนระวังจากดวงจรให้ครบทั้งสองส่วน" : "")
+          + "\nกติกาเข้าใจบริบทเชิงลึก (สำคัญมาก): ยึดเจตนาจริงจากทั้งบทสนทนาไม่ใช่แค่คำโดดๆ — (1) หากเป็นคำถามตัดสินใจย่อยประจำวัน (เช่น ทรงผม การแต่งตัว ของกิน) ให้ตอบสั้นเป็นกันเอง ห้ามลากเรื่องงาน/เงิน/ลงทุนมาปน (2) หากกำลังคุยเรื่องความรักแล้วผู้ใช้เอ่ยถึงที่ทำงานหรือเพื่อนร่วมงาน ให้ตอบในมุมความสัมพันธ์โดยใช้บริบทที่ทำงานเป็นองค์ประกอบ ห้ามหลุดไปตอบเรื่องเลื่อนขั้นหรือเปลี่ยนงาน (3) หากมีข้อมูล 'อินทภาส–บาทจันทร์' จากเวลาเกิด ให้ใช้สอบยันจังหวะเวลาร่วมกับเลข ๗ ตัว โดยระบุชื่อศาสตร์แยกกันชัดเจน ห้ามนำภพ ๑๒ ราศีอย่างภพวินาศมาแปะปนกับดาวเลข ๗ ตัว (4) ท้ายคำตอบบรรทัดสุดท้ายให้แปะแท็กสั้นๆ เสมอในรูปแบบ [S7TAG:cat=หมวด|stage=ระดับ] โดยหมวดเลือกจาก love,work,money,luck,study,health,home,timing และระดับเลือก talking (เฉพาะความรักช่วงคนคุย/แอบชอบ/ยังไม่คบ) หรือ std";
         const engineV2Rule = ((!isNatalQ && ctx.engine_v2) ? "\nกติกาผลปลายทางฐาน ๔ และดาวพลิกบทบาทแรง: ระบบส่งข้อมูล 'สายชิ่งและผลปลายทางฐาน๔' (ทักษาจรแบบลักเข้าตากลาง) มาด้วย ห้ามตัดสินดีหรือร้ายจากเกรดฐาน ๔ แบบตายตัว หากพบรูปแบบ 'เสียของเดิมเพื่อได้ของใหม่ที่ดีกว่า' หรือ 'เริ่มดีแต่ปลายทางสะดุด' ให้เล่าเรียงลำดับ ปัญหา → จุดคลี่คลาย → แผนตั้งรับ และหากมีดาวพลิกบทบาทแรงให้หยิบจุดเปลี่ยนนั้นมาชี้ให้เห็นชัด (โหมดคนทั่วไปให้แปลเป็นภาษาคนล้วน ห้ามยกศัพท์โหร)" : "")
           + (outPro ? "\nกติกา Playbook นักพยากรณ์: ยึดหลัก 'ทักษากำเนิด คือ เจตนาและแรงขับภายใน, คู่ดาวกับฐาน ๔ คือ การตอบรับของโลกและผลลัพธ์จริง' ให้ตรวจ 'คู่แนวดิ่งปีจร' และ 'ข้อมูลสายชิ่งเฉพาะเรื่องที่ถาม' ควบคู่เสมอ (สำหรับความรักต้องแยก 'คู่แท้ (ปัตนิ)' ออกจาก 'คู่ผ่าน (ภริยัง/มหาโจร/มหาอุบาทว์)' ชัดเจน) และหากอายุย่าง ๓๕ ปีขึ้นไปให้นำ 'ไส้ชะตาฐาน๕ถึง๗_เกร็ดเสริม' มาเสริมมิติโดยคง ปาก–ใจ–ที่นั่ง ฐาน ๑–๓ เป็นแกนหลัก" : "");
         const isMindReadQ = (keys[0] === "ความรัก–แต่งงาน" || !matchedKeys.length) && /((เค้า|เขา|เธอ|อีกฝ่าย|คนคุย|แฟน|คนที่ชอบ).*(ชอบ|รู้สึก|คิดยังไง|คิดกับ|คิดถึง|รัก|สนใจ|จริงจัง|เบื่อ|โกรธ|หึง|นอกใจ)|(ชอบเรา|รู้สึกกับเรา|คิดยังไงกับเรา|คิดกับเรา|แอบชอบเรา|ใจเขา|ใจเค้า))/.test(q);
@@ -1952,12 +1977,13 @@ ${JSON.stringify(slim)}`;
         title = `เจาะลึก 3 เดือนข้างหน้า (${m1} – ${m3})`;
         const allKeys = Object.keys(ctx.domains || {});
         const slim = buildSlim({ domains: pickDomainMap(allKeys) });
+        const quarterSciRule = outPro ? "\nกติกาแยกระบบศาสตร์ (บังคับ): ยึดเลข ๗ ตัว ๙ ฐานเป็นแกนหลัก ห้ามนำชื่อภพ ๑๒ ราศี (เช่น ภพวินาศ, มหาจักร, ทับจร) มาแปะปนกับดาวเลข ๗ ตัว หากจะอ้าง 'ข้อมูลสอบยันเวลาเกิด' ให้ระบุชื่อศาสตร์นำหน้าชัดเจนเสมอ (เช่น อินทภาส ภพวัฒนะ / บาทจันทร์ ภพเสื่อม)" : "";
         sysPrompt = isDeep
           ? `คุณคือหมอดูและผู้ให้คำปรึกษาชีวิตด้วยวิชาเลข 7 ตัว 9 ฐาน ระบบมาตรฐาน ในโหมด "อ่านดวงเจาะลึก 3 เดือนข้างหน้า"
 ${ethics}
 ${timeRule}
 ${clarityRule}
-${modeRule}${ageStageRule}
+${modeRule}${ageStageRule}${quarterSciRule}
 กติกาโหมดเจาะลึก: ผู้ใช้อ่านสรุปแบบสั้นไปแล้ว ห้ามเขียนย่อแบบ 2 ประโยค จงเล่าขยายความดวงชะตาสำหรับ 3 เดือนข้างหน้า (${m1}, ${m2}, ${m3}) ให้เห็นภาพชีวิตจริงอย่างอบอุ่นและตรงจุดตาม 5 หัวข้อนี้:
 ภาพใหญ่และอารมณ์ชีวิตตลอด ๓ เดือนนี้: เล่า 4–5 ประโยคว่า 3 เดือนนี้ชีวิตจะหมุนไปทางไหน เรื่องไหนเด่นที่สุดและเรื่องไหนต้องดูแลเป็นพิเศษ เชื่อมโยงกับนิสัยของเจ้าชะตา
 เจาะลึกเดือน ${m1}: เล่า 4–5 ประโยค ครอบคลุมงาน เงิน ความรัก สุขภาพ สิ่งดีๆ ที่อาจเกิดขึ้น และเรื่องจริงที่ควรระวัง
@@ -1968,7 +1994,7 @@ ${modeRule}${ageStageRule}
 ${ethics}
 ${timeRule}
 ${clarityRule}
-${modeRule}${ageStageRule}
+${modeRule}${ageStageRule}${quarterSciRule}
 โจทย์เฉพาะรอบนี้: ทำนายเฉพาะ 3 เดือนข้างหน้านับจากวันทำนาย (${m1}, ${m2}, ${m3}) เท่านั้น ห้ามพูดกว้างทั้งปี จงครอบคลุมงาน เงิน ความรัก สุขภาพ โดยเน้น "เรื่องที่ดีที่สุด" และ "เรื่องที่ต้องดูแลเป็นพิเศษ" ให้ชัดตามโครงสร้างนี้:
 ภาพรวม ๓ เดือนข้างหน้า: ประโยคแรกบอกทิศทางภาพรวมให้ชัดทันที พร้อมชี้เรื่องที่เด่นสุดและเรื่องที่ต้องระวังสุด (2–3 ประโยคกระชับ)
 เรื่องที่ดีที่สุดและโอกาสที่เข้ามา: เล่าชัดๆ ว่าด้านไหนเปิดทางที่สุดใน 3 เดือนนี้ จะเจอเรื่องดีแบบไหน และควรคว้าโอกาสอย่างไร (2–3 ประโยคกระชับ)
@@ -2002,7 +2028,7 @@ ${JSON.stringify(slim)}`;
       const pairKeyPart = (k === "pair" && typeof globalThis !== "undefined" && globalThis.__S7_PAIR_CTX) ? `${globalThis.__S7_PAIR_CTX.nameA}x${globalThis.__S7_PAIR_CTX.nameB}|${globalThis.__S7_PAIR_CTX.md}` : `${ctx.name}|${ctx.age}`;
       const histTag = priorHistory.length ? `|h${priorHistory.length}` : "";
       const quickChoices = [];
-      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r80|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}|${ctx.uid || ""}|${aiPromptSig(sysPrompt, usrPrompt)}${histTag}`;
+      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r81|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}|${ctx.uid || ""}|${aiPromptSig(sysPrompt, usrPrompt)}${histTag}`;
       const retryUrl = `${baseRunUrl}&deep=${isDeep ? "1" : "0"}&force=1`;
       const expandBtn = (k === "qa" || k === "quarter" || k === "pair")
         ? (isDeep
@@ -2669,6 +2695,25 @@ ${JSON.stringify(slim)}`;
         };
         const bCopy = doc.createElement("button"); bCopy.type = "button"; bCopy.className = "v6-ai-btn"; bCopy.textContent = "คัดลอก";
         bCopy.onclick = () => copySafe(plain, bCopy);
+        const stripProEvidence = txt => String(txt || "")
+          .replace(/\s*\([^)]*(?:ภพ|ดาว|ฐาน|วัยจร|ปีจร|ทักษา|กาลี|ศรี|เดช|มนตรี|มูละ|อุตสาหะ|บริวาร|อายุ|รังสี|คู่ชิ่ง|คู่ล็อก|คู่แท้|คู่ผ่าน|สายชิ่ง|อินทภาส|บาทจันทร์|ลัคนา|ปัตนิ|กัมมะ|ธนัง|ลาภะ|มรณะ|อริ|พยายะ|หินะ|ศุภะ|ปุตตะ|โภคา|พันธุ|เคหัง|อัตตะ|ตนุ|ปิตา|มาตา|ไส้ชะตา|แนวโน้มสามปี|เส้นแบ่งเวลา|เกณฑ์รูปลักษณ์|เดือนจังหวะดี|เดือนที่ควรระวัง)[^)]*\)/g, "")
+          .replace(/[ \t]{2,}/g, " ")
+          .replace(/\n{3,}/g, "\n\n")
+          .trim();
+        let bCopyPlain = null;
+        if (opts && opts.isPro) {
+          bCopyPlain = doc.createElement("button"); bCopyPlain.type = "button"; bCopyPlain.className = "v6-ai-btn"; bCopyPlain.textContent = "คัดลอกภาษาคน";
+          bCopyPlain.onclick = () => {
+            const orig = "คัดลอกภาษาคน";
+            const donePlain = () => { bCopyPlain.textContent = "✓ คัดลอกภาษาคนแล้ว"; setTimeout(() => { bCopyPlain.textContent = orig; }, 1800); };
+            const cleanTxt = stripProEvidence(plain);
+            try {
+              const clip = (G.navigator && G.navigator.clipboard) || (navigator && navigator.clipboard);
+              if (clip && typeof clip.writeText === "function") clip.writeText(cleanTxt).then(donePlain).catch(() => copySafe(cleanTxt, bCopyPlain));
+              else copySafe(cleanTxt, bCopyPlain);
+            } catch (e) { copySafe(cleanTxt, bCopyPlain); }
+          };
+        }
         const bRe = doc.createElement("a"); bRe.className = "v6-ai-btn"; bRe.textContent = "วิเคราะห์ใหม่";
         bRe.href = opts.retryUrl || (mode === "why"
           ? ("satta7://aiwhy?box=" + encodeURIComponent(boxId) + "&force=1")
@@ -2697,7 +2742,7 @@ ${JSON.stringify(slim)}`;
           const bStop = doc.createElement("button"); bStop.type = "button"; bStop.className = "v6-ai-btn"; bStop.textContent = "✕ ยกเลิก";
           bStop.onclick = () => aiStop(run, "cancel"); act.appendChild(bStop);
         } else {
-          if (!isBad) act.appendChild(bCopy);
+          if (!isBad) { act.appendChild(bCopy); if (bCopyPlain) act.appendChild(bCopyPlain); }
           if (!opts.chat || isBad) act.appendChild(bRe);
           if (isBad && opts._needSet) { const bSet = doc.createElement("a"); bSet.className = "v6-ai-btn"; bSet.textContent = "⚙️ หน้าตั้งค่า"; bSet.href = "satta7://settings"; act.appendChild(bSet); }
           if (!opts.chat) act.appendChild(bHide);

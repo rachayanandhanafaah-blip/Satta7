@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.3";
 const VERSION = "5.6.3";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-27T23:00:00+07:00";
+const BUILD_AT = "2026-12-27T23:59:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -13846,7 +13846,7 @@ const DOM_MONTH_SPEC = {
   "ชื่อเสียง–เลื่อนขั้น": { houses: ["ศุภะ","ปิตา","อัตตะ","กัมมะ"], roles: ["เดช","มนตรี","ศรี"], stars: [1,5], badH: ["หินะ","พยายะ","อริ"] },
   "ต่างประเทศ–วีซ่า": { houses: ["พยายะ","ศุภะ","สหัชชะ","มรณะ"], roles: ["มนตรี","ศรี","อุตสาหะ"], stars: [8,5,4], badH: ["หินะ","อริ"] }
 };
-function computeDomainMonths(chart, taksa, domKey, mt) {   // v5.6.3-r065: mt = รายการ ๑๒ เดือนข้างหน้า (มีทักษาของอายุ ณ เดือนนั้น)
+function computeDomainMonths(chart, taksa, domKey, mt, inthaByMonth) {   // v5.6.3-r065/r081: mt = รายการ ๑๒ เดือนข้างหน้า + inthaByMonth = อินทภาส–บาทจันทร์รายเดือน (เมื่อมีเวลาเกิด)
   const spec = DOM_MONTH_SPEC[domKey] || DOM_MONTH_SPEC["การงาน–ธุรกิจ"];
   const { bases } = chart;
   const rolesByStar = (taksa && taksa.roles_by_star) || {};
@@ -13871,11 +13871,13 @@ function computeDomainMonths(chart, taksa, domKey, mt) {   // v5.6.3-r065: mt = 
     else if (b4G === "bad") pt -= 2;
     // Slight tie-breaker by vertical row1/row3 star match so identical columns don't collapse blindly
     if (spec.stars.includes(bases.base1[col]) || spec.stars.includes(bases.base3[col])) pt += 0.5;
-    scored.push({ thai_month: m, col_index: col, house: hitGoodH[0] || hs[1], houses: hs, star: st, base4: bases.base4[col], base4_grade: b4G, taksa_role: role, pt });
+    const ibM = inthaByMonth && inthaByMonth[m];
+    if (ibM && typeof ibM.delta === "number") pt += ibM.delta;
+    scored.push({ thai_month: m, col_index: col, house: hitGoodH[0] || hs[1], houses: hs, star: st, base4: bases.base4[col], base4_grade: b4G, taksa_role: role, intha_tag: (ibM && ibM.tag) || "", intha_veto: !!(ibM && ibM.veto), pt });
   }
   const sorted = [...scored].sort((a, b) => b.pt - a.pt || a.thai_month - b.thai_month);
-  const golden = sorted.filter(x => x.pt >= 3).slice(0, 3);
-  const avoid = [...scored].sort((a, b) => a.pt - b.pt || a.thai_month - b.thai_month).filter(x => x.pt <= -2).slice(0, 3);
+  const golden = sorted.filter(x => x.pt >= 3 && !x.intha_veto).slice(0, 3);
+  const avoid = [...scored].sort((a, b) => a.pt - b.pt || a.thai_month - b.thai_month).filter(x => x.pt <= -2 || x.intha_veto).slice(0, 3);
   return { golden, avoid, all: scored };
 }
 
@@ -17747,12 +17749,33 @@ ${TONE_ANCHOR_USER}`;
       domain_months: (() => {
         try {
           if (typeof computeDomainMonths !== "function") return {};
+          const inthaByMonth = {};
+          try {
+            if (ch && !ch.synth && ch.hasTime && ch.born instanceof Date && typeof inthaBatjanOf === "function" && typeof inthaTransitAt === "function" && typeof ageExactY === "function") {
+              const ibM0 = inthaBatjanOf(ch);
+              if (ibM0) {
+                const exactAge0 = ageExactY(ch.born, nowD);
+                (base.month_transits || []).forEach((mtItem, idx) => {
+                  const tm = Number(mtItem.thai_month);
+                  const trIB = inthaTransitAt(ibM0, exactAge0 + idx / 12);
+                  if (!trIB) return;
+                  const iLv = (trIB.intha && trIB.intha.bhavaInfo && trIB.intha.bhavaInfo.lv) || 0;
+                  const bLv = (trIB.batjan && trIB.batjan.bhavaInfo && trIB.batjan.bhavaInfo.lv) || 0;
+                  const bad42 = (trIB.intha && trIB.intha.badType ? -1 : 0) + (trIB.batjan && trIB.batjan.badType ? -1 : 0);
+                  const sc = iLv + bLv + bad42;
+                  const delta = sc >= 2 ? 2 : sc <= -2 ? -2.5 : sc === 1 ? 0.8 : sc === -1 ? -0.8 : 0;
+                  const tag = sc >= 2 ? "อินทภาส–บาทจันทร์ วัฒนะหนุน" : sc <= -2 ? "อินทภาส–บาทจันทร์ ภพเสื่อมเตือน" : (iLv > 0 || bLv > 0) ? "อินทภาส/บาทจันทร์ วัฒนะบางส่วน" : (iLv < 0 || bLv < 0) ? "อินทภาส/บาทจันทร์ เสื่อมบางส่วน" : "";
+                  inthaByMonth[tm] = { delta, tag, veto: sc <= -3 };
+                });
+              }
+            }
+          } catch (e) {}
           const out = {};
           for (const dk of Object.keys(DOM_MONTH_SPEC)) {
-            const dm = computeDomainMonths(base.chart, base.taksa, dk, base.month_transits);
+            const dm = computeDomainMonths(base.chart, base.taksa, dk, base.month_transits, inthaByMonth);
             const qN = {}; (base.month_transits || []).forEach(m => { qN[Number(m.thai_month)] = m.quality; });
             const fmtOne = m => isPro
-              ? `${aiMonth(m.thai_month, base.month_transits, true)} (ภพ${m.house} · ${m.taksa_role || "จร"} · ฐาน ${TH(m.base4)})`
+              ? `${aiMonth(m.thai_month, base.month_transits, true)} (เลข ๗ ตัว: ภพ${m.house} · ${m.taksa_role || "จร"} · ฐาน ${TH(m.base4)}${m.intha_tag ? " · เวลาเกิด: " + m.intha_tag : ""})`
               : aiMonth(m.thai_month, base.month_transits, false);
             const monKey = m => aiMonth(m.thai_month, base.month_transits, false).replace(/\s*\([^)]*\)/g, "").trim();
             const avList = dm.avoid.filter(m => qN[Number(m.thai_month)] !== "golden");
@@ -22365,25 +22388,8 @@ function aiHubHTML(ch) {
   const catBtns = `<button type="button" class="aih-cat on" data-cat="auto">แนะนำ</button>` +
     Q_BANK.map(c => `<button type="button" class="aih-cat" data-cat="${esc(c.id)}">${c.icon} ${esc(c.label)}</button>`).join("");
 
-  const proTab = pro ? `<label for="aih-m2" class="aih-tb">ส่งลูกดวง</label>` : "";
-  const proPane = pro ? `
-    <div class="aih-p aih-p2">
-      <div class="aih-card">
-        <h2>ร่างข้อความส่งลูกดวง</h2>
-        <div class="aih-note">สรุปคำทำนายด้วยภาษาคนล้วน 100% อบอุ่น กระชับ พร้อมคัดลอกส่งทาง LINE ได้ทันที</div>
-        <div class="aih-lbl">เลือกหัวข้อที่ต้องการร่าง</div>
-        <select id="s7-ais-topic" class="aih-sel">
-          <option value="ภาพรวมปีนี้">ภาพรวมปีนี้ (ครบทุกด้าน)</option>
-          <option value="การงาน–ธุรกิจ">การงานและธุรกิจ</option>
-          <option value="การเงิน–สินเชื่อ">การเงินและสินเชื่อ</option>
-          <option value="ความรัก–แต่งงาน">ความรักและชีวิตคู่</option>
-          <option value="สุขภาพ">สุขภาพและการดูแลตัวเอง</option>
-        </select>
-        <button type="button" class="aih-go" onclick="var s=document.getElementById('s7-ais-topic');location.href='satta7://aihubrun?kind=script&box=s7-aihub-s-box&topic='+encodeURIComponent(s?s.value:'ภาพรวมปีนี้')">ร่างข้อความ</button>
-        <div class="aih-meta">ใช้ประมาณ 1,800–2,000 Token · กดซ้ำเพื่อดูคำตอบเดิมได้ จนกว่าจะปิดหรือโหลดแอปใหม่</div>
-        <div class="v6-ai-box" id="s7-aihub-s-box"></div>
-      </div>
-    </div>` : "";
+  const proTab = "";
+  const proPane = "";
 
   const body = `
     <div class="aih-hd">
@@ -22400,7 +22406,6 @@ function aiHubHTML(ch) {
     </div>
     <input type="radio" name="aihm" id="aih-m0" class="aih-r" checked>
     <input type="radio" name="aihm" id="aih-m1" class="aih-r">
-    ${pro ? `<input type="radio" name="aihm" id="aih-m2" class="aih-r">` : ""}
     <div class="aih-tabs">
       <label for="aih-m0" class="aih-tb">ถามคำถาม</label>
       <label for="aih-m1" class="aih-tb">แผน 3 เดือน</label>
