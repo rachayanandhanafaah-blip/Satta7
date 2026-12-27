@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.3";
 const VERSION = "5.6.3";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-27T22:00:00+07:00";
+const BUILD_AT = "2026-12-27T23:00:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -17751,12 +17751,16 @@ ${TONE_ANCHOR_USER}`;
           for (const dk of Object.keys(DOM_MONTH_SPEC)) {
             const dm = computeDomainMonths(base.chart, base.taksa, dk, base.month_transits);
             const qN = {}; (base.month_transits || []).forEach(m => { qN[Number(m.thai_month)] = m.quality; });
-            const fmtM = (arr) => arr.filter(m => qN[Number(m.thai_month)] !== (arr === dm.golden ? "avoid" : "golden")).map(m => isPro
+            const fmtOne = m => isPro
               ? `${aiMonth(m.thai_month, base.month_transits, true)} (ภพ${m.house} · ${m.taksa_role || "จร"} · ฐาน ${TH(m.base4)})`
-              : aiMonth(m.thai_month, base.month_transits, false));
+              : aiMonth(m.thai_month, base.month_transits, false);
+            const monKey = m => aiMonth(m.thai_month, base.month_transits, false).replace(/\s*\([^)]*\)/g, "").trim();
+            const avList = dm.avoid.filter(m => qN[Number(m.thai_month)] !== "golden");
+            const avKeys = new Set(avList.map(monKey));
+            const gdList = dm.golden.filter(m => qN[Number(m.thai_month)] !== "avoid" && !avKeys.has(monKey(m)));
             out[dk] = {
-              "เดือนจังหวะดีเฉพาะเรื่อง": fmtM(dm.golden),
-              "เดือนที่ควรระวังเฉพาะเรื่อง": fmtM(dm.avoid)
+              "เดือนจังหวะดีเฉพาะเรื่อง": gdList.map(fmtOne),
+              "เดือนที่ควรระวังเฉพาะเรื่อง": avList.map(fmtOne)
             };
           }
           return out;
@@ -21133,14 +21137,26 @@ function trTopic28Detail(ch, r, summaryHtml) {
   }
   if (wLine) tqS4Html += `<br>${wLine}`;
   const tkOldLine = yb.tk ? `<br><span class="sub">เกณฑ์ทักษาเดิม (±๒๐%): ปีนี้ตกดาว${esc(P[yb.tk.star].n)} (ภูมิ${esc(yb.tk.role)}) · ${r.tkDir ? `เรื่อง${esc(r.tp.k)}เข้าเกณฑ์ → ${r.tkDir > 0 ? "ย้ำ +" : "ทอน −"}${TH(Math.abs(r.adj))}` : `ไม่ส่งผลเพิ่ม (+๐)`}</span>` : "";
-  const lock89Tq = (e2tq && e2tq.lock89 && e2tq.lock89.h8 && e2tq.lock89.h9) ? ` · คู่ล็อกฐาน ๘–๙: ${esc(e2tq.lock89.h8)}–${esc(e2tq.lock89.h9)} (ส่วนขยาย ไม่บวก/หักคะแนน)` : "";
+  const stripB89Tq = nm => String(nm || "").replace(/\s*\(ฐาน [๘๙]\)$/, "");
+  const rawTqH8 = (e2tq && e2tq.lock89 && e2tq.lock89.h8) ? stripB89Tq(e2tq.lock89.h8) : "";
+  const rawTqH9 = (e2tq && e2tq.lock89 && e2tq.lock89.h9) ? stripB89Tq(e2tq.lock89.h9) : "";
+  const tqMean8 = rawTqH8 ? (NOTE_TXT[rawTqH8] ? cleanWhyTxt(NOTE_TXT[rawTqH8]) : whyShortMean(rawTqH8, "b8")) : "";
+  const tqMean9 = rawTqH9 ? whyShortMean(rawTqH9, "b9") : "";
+  const lock89Tq = (rawTqH8 && rawTqH9)
+    ? ` · คู่ล็อกฐาน ๘–๙: ${esc(e2tq.lock89.h8)} (${esc(tqMean8)}) – ${esc(e2tq.lock89.h9)} (${esc(tqMean9)}) (ส่วนขยาย ไม่บวก/หักคะแนน)`
+    : "";
+  const extraNotes8 = (yb.chon.notes8 || []).filter(h => !(rawTqH8 && h === rawTqH8));
+  const extraB89Tq = lock89Tq
+    ? b89.filter(x => !((x.k === "b8" && x.h === rawTqH8) || (x.k === "b9" && x.h === rawTqH9)))
+    : b89;
+  const fmtTqNote = x => stripPg(String(x || "").replace(/([๐-๙0-9]+)\s*([+−\-])\s*([๐-๙0-9]+)\s*=\s*([๐-๙0-9]+)/g, "$1 $2 $3 เหลือ $4"));
   const steps = [
     st("① จรตกภพและภพสัมพันธ์", r.how === "hit" ? "r" : sg1(t.lv), `${esc(t.kind || who)} ตก${esc(row)} ภพ<b>${esc(t.house)}</b> เลข ${TH(t.n)} (${esc(P[t.n].n)})${e2tq && e2tq.triText ? ` · คู่ชิ่งสามเหลี่ยม ${esc(e2tq.triText)}` : ""}${e2tq && e2tq.badge ? ` · ความเฉพาะตัว: ${esc(e2tq.badge)}` : ""}<br>${hitTx}${r.tq.length ? `<br>เข้าเกณฑ์จรเจาะเรื่อง: ${r.tq.map(x => `${x.ic} ${esc(x.label)}`).join(" · ")}` : ""}`),
     st("② ดาวตัวแสดงและทักษาจร", isSup(t.n) ? 1 : -1, `ดาว${esc(P[t.n].n)} (${TH(t.n)}) เป็น${isSup(t.n) ? "ศุภเคราะห์ ให้ผลดีและยืนยาว" : "บาปเคราะห์ มักมาไวหรือมีแรงกดดัน"}${t.same ? "" : ` · คู่ดาว${esc(P[t.pair].n)} (${TH(t.pair)})`}${e2tq && e2tq.transitRole ? ` · ทักษาจรลักเข้าตากลางเป็น${esc(e2tq.transitRole)}จร (เดิม${esc(e2tq.natalRole)})` : ""}${e2tq && e2tq.swing && Math.abs(e2tq.swing.delta) >= 100 ? ` · ดาวพลิกบทบาทแรง (${esc(e2tq.swing.natal)} → ${esc(e2tq.swing.transit)}, ${e2tq.swing.delta > 0 ? "+" : "−"}${TH(Math.abs(e2tq.swing.delta))})` : ""}${tkOldLine}`),
     st("③ ฐานรองรับรอบจรและสายชิ่ง", GRPV[gYb], `ฐาน ${TH(yb.sum)} ${esc(sumName(yb.sum))} — กลุ่ม${esc(gYbTH)} (บอกความแรงและจังหวะของรอบจร)${e2tq && e2tq.chainText ? ` · ${(e2tq.chain && e2tq.chain.base && e2tq.chain.base !== yb.sum) ? "สายชิ่งดาวตัวแสดง (จากแถวปี)" : "สายชิ่ง"}: ${esc(e2tq.chainText)}` : ""}`),
     st("④ ผลปลายทางฐาน ๔", tqS4Tone, tqS4Html),
-    st("⑤ ชนภพเสีย–ดี และคู่ล็อกฐาน ๘–๙", nb ? -1 : 1, `${nb ? `ชนภพเสีย ${esc(yb.chon.heavy.map(nm => `${nm} (${whyShortMean(nm, lkTq(nm))})`).join(" · "))} (${TH(nb)} ต่อ)` : "ไม่ชนภพเสียหนัก"}${yb.chon.light.length ? ` · เสียน้อย ${esc(yb.chon.light.join(" "))} แค่รบกวนให้เหนื่อย` : ""}${yb.chon.notes8 && yb.chon.notes8.length ? ` · จุดสังเกต ${esc(yb.chon.notes8.map(h => `${h} (${NOTE_TXT[h]})`).join(" · "))} (ไม่หักคะแนน)` : ""}${yb.chon.mid ? " · มีมัชฌิมาเข้ามาเกี่ยว" : ""}${lock89Tq}${b89.length ? `<br><span class="sub">ฐาน ๘–๙ ที่โยง: ${hx(b89)}</span>` : ""}`),
-    st("⑥ เลขจับคู่แนวดิ่งและคำอ่านตามตำรา", sg1(t.lv), `เลขจับคู่แนวดิ่ง: ${t.same ? "ตัวเดียวกัน (ย้ำเรือนเดิม)" : `ดาว${esc(P[t.pair].n)} (${TH(t.pair)})`} · ${esc(stripPg(yb.why || yb.sumTxt || "-"))}${(yb.notes || []).length ? `<br><span class="sub">${yb.notes.map(x => esc(stripPg(x))).join(" · ")}</span>` : ""}`),
+    st("⑤ ชนภพเสีย–ดี และคู่ล็อกฐาน ๘–๙", nb ? -1 : 1, `${nb ? `ชนภพเสีย ${esc(yb.chon.heavy.map(nm => `${nm} (${whyShortMean(nm, lkTq(nm))})`).join(" · "))} (${TH(nb)} ต่อ)` : "ไม่ชนภพเสียหนัก"}${yb.chon.light.length ? ` · เสียน้อย ${esc(yb.chon.light.join(" "))} แค่รบกวนให้เหนื่อย` : ""}${extraNotes8.length ? ` · จุดสังเกต ${esc(extraNotes8.map(h => `${h} (${NOTE_TXT[h]})`).join(" · "))} (ไม่หักคะแนน)` : ""}${yb.chon.mid ? " · มีมัชฌิมาเข้ามาเกี่ยว" : ""}${lock89Tq}${extraB89Tq.length ? `<br><span class="sub">${lock89Tq ? "ฐาน ๘–๙ เลขคู่ที่โยง" : "ฐาน ๘–๙ ที่โยง"}: ${hx(extraB89Tq)}</span>` : ""}`),
+    st("⑥ เลขจับคู่แนวดิ่งและคำอ่านตามตำรา", sg1(t.lv), `${esc(stripPg(yb.why || yb.sumTxt || "-"))} · เลขจับคู่แนวดิ่ง: ${t.same ? "ตัวเดียวกัน (ย้ำเรือนเดิม)" : `ดาว${esc(P[t.pair].n)} (${TH(t.pair)}) พ่วงเรื่อง`}${(yb.notes || []).length ? `<br><span class="sub">${yb.notes.map(x => esc(fmtTqNote(x))).join(" · ")}</span>` : ""}`),
     st("⑦ สรุปผลดวงจร × พื้นดวง", sg1(r.lv), `${esc(who)}เรื่อง${esc(r.tp.k)} ได้ระดับ ${mkW(r.word)} (${TH(r.score)} คะแนน)${esc(adjTx)} · เทียบพื้นดวงเดิม: ${mkW(r.ns.word)} (${TH(r.ns.score)} คะแนน) — ${esc(cleanWhyTxt(r.ns.txt))}`)
   ].join("");
   const res = r.how === "hit" ? `${who}ตกภพที่เกี่ยวข้องกับเรื่อง${esc(r.tp.k)} · ตัดสินด้วยฐานรองรับปีจร: ${mkW(r.word)} ${TH(r.score)}${adjTx}`
@@ -22544,13 +22560,14 @@ function aiHubHTML(ch) {
           var q = b.getAttribute("data-q") || "", cid = (cat && BANK.some(function(x){ return x.id === cat; })) ? cat : detectCat(q);
           var c = BANK.filter(function(x){ return x.id === cid; })[0] || BANK.filter(function(x){ return x.id === "timing"; })[0];
           var used = boxes().map(function(x){ return x.getAttribute("data-q"); });
-          var pool = pickFrom(c, 99, rot * 2 + seq).filter(function(x){ return used.indexOf(x.q) < 0; });
+          var hasUsed = function(text) { return used.some(function(u){ return u && (u === text || u.indexOf(text) >= 0); }); };
+          var pool = pickFrom(c, 99, rot * 2 + seq).filter(function(x){ return !hasUsed(x.q); });
           if (o && o.avoidRx) {
             var rx = new RegExp(o.avoidRx);
             pool = pool.filter(function(x){ return !rx.test(x.q); });
           }
-          if (o && o.devQ && used.indexOf(o.devQ) < 0 && !pool.some(function(x){ return x.q === o.devQ; })) {
-            pool.unshift({ cat: cid, icon: (c && c.icon) || "✨", q: o.devQ });
+          if (o && o.devQ && !hasUsed(o.devQ) && !pool.some(function(x){ return x.q === o.devQ; })) {
+            pool.unshift({ cat: cid, tag: (c && c.label) || "แนะนำ", q: o.devQ });
           }
           var it = pool.slice(0, 3);
           if (it.length) {
