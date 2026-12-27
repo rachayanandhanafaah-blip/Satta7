@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.3";
 const VERSION = "5.6.3";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-27T23:59:00+07:00";
+const BUILD_AT = "2026-12-28T00:05:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -17215,10 +17215,10 @@ ${TONE_ANCHOR_USER}`;
     const rays = describeB59Rays(base);
     const gmRaw = (base.month_transits || []).filter(m => m.quality === "golden");
     const amRaw = (base.month_transits || []).filter(m => m.quality === "avoid");
-    const gmGreg = gmRaw.map(m => aiMonth(m.thai_month, base.month_transits, false));
-    const amGreg = amRaw.map(m => aiMonth(m.thai_month, base.month_transits, false));
-    const gmPro  = gmRaw.map(m => aiMonth(m.thai_month, base.month_transits, true));
-    const amPro  = amRaw.map(m => aiMonth(m.thai_month, base.month_transits, true));
+    const gmGreg = gmRaw.map(m => aiMonth(m.thai_month, base.month_transits, false)).slice(0, 3);
+    const amGreg = amRaw.map(m => aiMonth(m.thai_month, base.month_transits, false)).slice(0, 3);
+    const gmPro  = gmRaw.map(m => aiMonth(m.thai_month, base.month_transits, true)).slice(0, 3);
+    const amPro  = amRaw.map(m => aiMonth(m.thai_month, base.month_transits, true)).slice(0, 3);
     const nowD = typeof appNow === "function" ? appNow() : new Date();
     const curMonIdx = nowD.getMonth(); // 0..11
     const curQ = "Q" + (Math.floor(curMonIdx / 3) + 1);
@@ -18002,6 +18002,10 @@ ${TONE_ANCHOR_USER}`;
           const age = ageExactY(ch.born, nowD);
           const tr = (ib && typeof inthaTransitAt === "function") ? inthaTransitAt(ib, age) : null;
           const hits = (ib && tr && typeof inthaHitNatalStarsOf === "function") ? inthaHitNatalStarsOf(ib, tr) : null;
+          const lakTr = (ib && typeof inthaLaknaNawangAt === "function") ? inthaLaknaNawangAt(ib, age) : null;
+          const sp6 = (ib && tr && typeof inthaSpecial6Of === "function") ? inthaSpecial6Of(ib, tr, lakTr) : null;
+          const ck7 = (ib && tr && typeof inthaChokKhat7Of === "function") ? inthaChokKhat7Of(ib, tr, lakTr) : null;
+          const tl = (ib && typeof inthaTimelineOf === "function") ? inthaTimelineOf(ib, age, Math.ceil(age) + 12) : null;
 
           const RASI_TH = ["เมษ","พฤษภ","เมถุน","กรกฎ","สิงห์","กันย์","ตุลย์","พิจิก","ธนู","มังกร","กุมภ์","มีน"];
           const RASI_PLAIN = [
@@ -18049,13 +18053,80 @@ ${TONE_ANCHOR_USER}`;
             : mod.transitMod <= -3 ? "ปีนี้มีแรงต้านแฝงจากจังหวะเวลาเกิด ควรเผื่อแผนสำรองและอย่ารีบเร่งเสี่ยงเกินตัว"
             : "จังหวะเสริมปีนี้กลางๆ ค่อยๆ เดินตามแผนได้โดยไม่ประมาท";
 
+          // v5.6.3-r082: ยกระดับอินทภาส–บาทจันทร์เป็นตัวชี้ขาดดวงรหัสซ้ำ (4 สถานะ + โชค–ฆาต/นวางค์เสีย active + ไทม์ไลน์จุดเปลี่ยน)
+          const baseS100 = (typeof computeScore100 === "function") ? computeScore100(base, null) : { score: 55 };
+          const basePct0 = Number((baseS100 && baseS100.score) || 55);
+          const hasKhatRisk = !!(lakTr && (lakTr.isKhatIntha || lakTr.isKhatBatjan || lakTr.badType)) || !!(tr && ((tr.intha && tr.intha.badType) || (tr.batjan && tr.batjan.badType)));
+          const mGood = mod.transitMod >= 2 && !hasKhatRisk;
+          const mBad = mod.transitMod <= -2 || hasKhatRisk;
+          const bGood = basePct0 >= 58, bBad = basePct0 < 45;
+          const tiePro = (bGood && mGood) ? "พ้องหนุนเต็มกำลัง (เลข ๗ ตัวเปิด + อินทภาสวัฒนะหนุน — ลุยได้มั่นใจ)"
+            : (bGood && mBad) ? "เลข ๗ ตัวเปิด แต่อินทภาสเบรก (มีโอกาสเข้ามาแต่เวลาเกิดมีแรงต้าน/นวางค์เสีย — เดินทีละขั้นไม่ทุ่มหมดหน้าตัก)"
+            : (bBad && mGood) ? "เลข ๗ ตัวตึง แต่อินทภาสพยุง (ภาพรวมมีโจทย์ยากแต่เวลาเกิดช่วยพยุงให้มีทางรอดและฟื้นตัวไว)"
+            : (bBad && mBad) ? "พ้องเตือนให้ตั้งรับ (ทั้งเลข ๗ ตัวและเวลาเกิดส่งสัญญาณเตือน — ชะลอเสี่ยงและกันแผนสำรอง)"
+            : (mGood ? "จังหวะเวลาเกิดหนุนเสริม (ช่วยเปิดทางและเพิ่มน้ำหนักด้านดี)" : mBad ? "จังหวะเวลาเกิดเตือนให้รอบคอบ (ควรเผื่อแผนสำรอง)" : "จังหวะสมดุล (เดินตามแผนอย่างสม่ำเสมอ)");
+          const tiePlain = (bGood && mGood) ? "จังหวะหลักและจังหวะเวลาเกิดหนุนตรงกันเต็มที่ เหมาะเดินหน้าตัดสินใจสำคัญได้อย่างมั่นใจ"
+            : (bGood && mBad) ? "มีโอกาสดีเข้ามาจริง แต่จังหวะเวลาเกิดยังมีแรงต้านแฝง ควรเดินทีละขั้นและไม่ทุ่มหมดหน้าตัก"
+            : (bBad && mGood) ? "ภาพรวมช่วงนี้มีโจทย์ให้แก้ แต่จังหวะเวลาเกิดช่วยพยุงให้มีทางออกและฟื้นตัวได้ไวกว่าที่คิด"
+            : (bBad && mBad) ? "ช่วงนี้ควรเน้นตั้งรับ รอบคอบเป็นพิเศษ ชะลอการเสี่ยงใหญ่และเตรียมแผนสำรองไว้ก่อน"
+            : (mGood ? "จังหวะเวลาเกิดช่วยเสริมแรงหนุนให้ขยับเดินหน้าได้ราบรื่นขึ้น" : mBad ? "จังหวะเวลาเกิดเตือนให้ใจเย็นและตรวจรายละเอียดก่อนตัดสินใจ" : "จังหวะอยู่ในเกณฑ์สมดุล ผลลัพธ์ขึ้นอยู่กับความสม่ำเสมอและการวางแผน");
+
+          const ckActive = (ck7 && Array.isArray(ck7.active)) ? ck7.active : [];
+          const spActive = (sp6 && Array.isArray(sp6.active)) ? sp6.active : [];
+          const ckProList = ckActive.map(x => `${x.title || x.name || x.id}: ${(x.hits || []).slice(0, 2).join(", ")}`).slice(0, 4);
+          const spProList = spActive.map(x => x.title || x.name || x.id).filter(Boolean).slice(0, 4);
+          const lakTrPro = lakTr
+            ? `ราศี${lakTr.trRasiName} นวางค์ ${TH(lakTr.nawang)} · ${lakTr.roekGrp ? lakTr.roekGrp + "ฤกษ์" : ""}${lakTr.roekName ? " (" + lakTr.roekName + ")" : ""}${lakTr.badType ? " · นวางค์เสีย " + lakTr.badType : ""}${(lakTr.isKhatIntha || lakTr.isKhatBatjan) ? " · ทับฤกษ์ฆาต" : ""}`
+            : "";
+          const goodRoek = !!(lakTr && ["ราชา", "มหัทธโน", "ภูมิปาโล", "เทวี"].includes(lakTr.roekGrp));
+          const yearCuePlain = (hasKhatRisk && goodRoek)
+            ? "ปีนี้มีทั้งจังหวะได้โอกาสดีและจุดสะดุดกะทันหันปนกัน ควรรีบคว้าโอกาสในกรอบที่คุมความเสี่ยงได้"
+            : hasKhatRisk
+              ? "ปีนี้มีจุดเปราะบางเฉพาะช่วงที่ทำให้เรื่องสะดุดหรือเปลี่ยนแผนกะทันหันได้ง่าย ควรตรวจเงื่อนไขและเผื่อแผนสำรองเสมอ"
+              : goodRoek
+                ? "ปีนี้มีแรงส่งเฉพาะตัวช่วยให้การติดต่อเจรจา การขอความช่วยเหลือ หรือการเริ่มต้นใหม่ราบรื่นเป็นพิเศษ"
+                : "ปีนี้จังหวะเฉพาะตัวค่อนข้างนิ่ง เดินตามแผนทีละขั้นจะเห็นผลชัดกว่าการเร่งรีบ";
+
+          // ไทม์ไลน์จุดเปลี่ยนถัดไป (ภายใน 5 ปี หรือจุดเปลี่ยนถัดไปที่ใกล้ที่สุด)
+          const curBE = nowD.getFullYear() + 543;
+          const collectTurns = (arr, whoPro) => {
+            if (!Array.isArray(arr)) return [];
+            const outT = [];
+            for (let i = 0; i < arr.length; i++) {
+              const seg = arr[i];
+              if (seg.startAge <= age + 0.05) continue;
+              const diffY = seg.startAge - age;
+              if (diffY > 6 && outT.length > 0) break;
+              const beT = curBE + Math.round(diffY);
+              const ageT = Math.max(1, Math.ceil(seg.startAge));
+              const isGoodSeg = seg.lv > 0;
+              const isBadSeg = seg.lv < 0;
+              outT.push({
+                diffY,
+                pro: `พ.ศ. ${TH(beT)} (อายุย่าง ${TH(ageT)} ปี): ${whoPro}ย้ายเข้าภพที่ ${TH(seg.bhava)} ราศี${seg.rasiName} (${isGoodSeg ? "วัฒนะหนุน" : isBadSeg ? "ภพเสื่อมเตือน" : "สมดุล"})`,
+                plain: `พ.ศ. ${TH(beT)}: จังหวะเวลาเกิดจะเข้าสู่ช่วง${isGoodSeg ? "เปิดทางและมีแรงหนุนมากขึ้น" : isBadSeg ? "ต้องประคองตัวและวางแผนรอบคอบขึ้น" : "ปรับสมดุลและตั้งหลักใหม่"}`
+              });
+              if (outT.length >= 2) break;
+            }
+            return outT;
+          };
+          const turnsAll = [
+            ...(tl ? collectTurns(tl.intha, "อินทภาส") : []),
+            ...(tl ? collectTurns(tl.batjan, "บาทจันทร์") : [])
+          ].sort((a, b) => a.diffY - b.diffY);
+          const turnsPro = turnsAll.slice(0, 3).map(x => x.pro);
+          const turnsPlain = [...new Set(turnsAll.map(x => x.plain))].slice(0, 2);
+
           const ygCnt = (yg && yg.active) ? yg.active.length : 0;
           if (!isPro) {
             return {
+              "ตัวชี้ขาดจังหวะเวลาเกิด": tiePlain,
               "บุคลิกและจังหวะเด่นจากเวลาเกิด": (rIdx >= 0 ? RASI_PLAIN[rIdx] : "มีความยืดหยุ่นปรับตัวได้ดี")
                 + (ygCnt >= 2 ? " พร้อมมีแรงส่งพิเศษติดตัวช่วยให้มักมีทางออกหรือคนยื่นมือช่วยในจังหวะสำคัญ" : ygCnt === 1 ? " พร้อมมีเสน่ห์และความน่าเชื่อถือเฉพาะตัวช่วยเปิดทางให้ได้ง่ายขึ้น" : ""),
               "พื้นฐานจากเวลาเกิด": nTone,
               "แรงเสริมปีนี้": tTone,
+              "จุดเด่นและแรงต้านเฉพาะปีนี้": yearCuePlain,
+              ...(turnsPlain.length ? { "จุดเปลี่ยนจังหวะระยะกลาง": turnsPlain } : {}),
               "มิติเสริมรายด้าน": domPlain
             };
           }
@@ -18069,6 +18140,7 @@ ${TONE_ANCHOR_USER}`;
             }
           }
           return {
+            "ตัวชี้ขาดรหัสซ้ำ": tiePro,
             "ลัคนา๑๒ราศี": L ? `${rName(L.r)} (${TH(Math.floor(L.deg || 0))}°) — ${RASI_PLAIN[rIdx] || ""}` : "ไม่ระบุ",
             "ลัคนา๗ตัว": (L7 && L7.house) ? `ภพ${L7.house}` : "ไม่ระบุ",
             "มาตรฐานดาวเด่น": digList.length ? digList.slice(0, 6).join(" · ") : "ไม่มีตำแหน่งมาตรฐานดาวเด่น",
@@ -18081,6 +18153,10 @@ ${TONE_ANCHOR_USER}`;
             "อินทภาส–บาทจันทร์ จรปีนี้": (tr && tr.intha && tr.batjan)
               ? `อินทภาสจร ${rName(tr.intha.trRasi)} ภพที่ ${TH(tr.intha.bhava)} (${tr.intha.isWathana ? "วัฒนะ" : "เสื่อม"}) · บาทจันทร์จร ${rName(tr.batjan.trRasi)} ภพที่ ${TH(tr.batjan.bhava)} (${tr.batjan.isWathana ? "วัฒนะ" : "เสื่อม"})`
               : "ไม่ระบุ",
+            ...(lakTrPro ? { "ลัคนาจรนวางค์": lakTrPro } : {}),
+            ...(ckProList.length ? { "เกณฑ์โชคฆาตและนวางค์เสีย": ckProList } : {}),
+            ...(spProList.length ? { "เกณฑ์พิเศษอินทภาส": spProList } : {}),
+            ...(turnsPro.length ? { "ไทม์ไลน์จุดเปลี่ยน": turnsPro } : {}),
             "ดาวเดิมที่กระทบจร": (hits && hits.allHits && hits.allHits.length)
               ? hits.allHits.slice(0, 4).map(h => h.label || `${h.source || ""} ทับดาว ${h.starName || h.p || ""}`).join(" · ")
               : "ไม่มีดาวเดิมกระทบเด่น",
@@ -22219,10 +22295,12 @@ const AI_PROV_LIST = [
 ];
 // อ่านและเขียนคีย์ผ่าน host จุดเดียว · ไม่มี host (ชุดตรวจ/Scriptable) ใช้ไฟล์ตั้งค่าโดยตรง · r061: จำคีย์ไว้ในเครื่องเสมอ
 const aiStore = () => (typeof globalThis !== "undefined" && globalThis.S7_AI_STORE) || null;
+const aiDefTier = p => (p === "openai" || p === "claude") ? "paid" : "free";
 function aiCfgGet() {
   const h = aiStore(); if (h) return h.get();
-  const o = readJSON(F_AI_CFG, {}) || {}, s = v => String(v || "").trim();
-  return { provider: o.provider || "groq", apiKey: s(o.apiKey), model: s(o.model), customUrl: s(o.customUrl), backupProvider: o.backupProvider || (o.provider === "gemini" ? "groq" : "gemini"), backupApiKey: s(o.backupApiKey), backupModel: s(o.backupModel), backupCustomUrl: s(o.backupCustomUrl) };
+  const o = readJSON(F_AI_CFG, {}) || {}, s = v => String(v || "").trim(), pv = o.provider || "groq";
+  const tier = (o.tier === "paid" || o.tier === "free") ? o.tier : aiDefTier(pv);
+  return { provider: pv, tier, apiKey: s(o.apiKey), model: s(o.model), customUrl: s(o.customUrl), backupProvider: o.backupProvider || (pv === "gemini" ? "groq" : "gemini"), backupApiKey: s(o.backupApiKey), backupModel: s(o.backupModel), backupCustomUrl: s(o.backupCustomUrl) };
 }
 function aiCfgSet(o) {
   const h = aiStore(); if (h) return h.set(o);
@@ -22238,7 +22316,8 @@ function aiSaveForm(q) {
   if (!key && cur.apiKey && pv !== cur.provider) return { aiErr: "เปลี่ยนค่าย AI แล้ว กรุณาวาง API Key ของค่ายใหม่ด้วย (ยังไม่ได้บันทึก)" };
   if (!bdel && !bk && cur.backupApiKey && bp !== cur.backupProvider) return { aiErr: "เปลี่ยนค่ายสำรองแล้ว กรุณาวาง API Key ของค่ายสำรองใหม่ด้วย (ยังไม่ได้บันทึก)" };
   if ((pv === "custom" && q.url && !aiUrlOk(q.url)) || (bp === "custom" && !bdel && q.bk_url && !aiUrlOk(q.bk_url))) return { aiErr: "Endpoint URL ต้องขึ้นต้นด้วย https:// เพื่อไม่ให้คีย์ถูกอ่านระหว่างทาง (ยังไม่ได้บันทึก)" };
-  const n = { provider: pv, apiKey: key || cur.apiKey, model: q.model || "", customUrl: q.url || "", backupProvider: bp, backupApiKey: bdel ? "" : bk || cur.backupApiKey, backupModel: q.bk_model || "", backupCustomUrl: q.bk_url || "" };
+  const tier = (q.tier === "paid" || q.tier === "free") ? q.tier : aiDefTier(pv);
+  const n = { provider: pv, tier, apiKey: key || cur.apiKey, model: q.model || "", customUrl: q.url || "", backupProvider: bp, backupApiKey: bdel ? "" : bk || cur.backupApiKey, backupModel: q.bk_model || "", backupCustomUrl: q.bk_url || "" };
   if (aiCfgSet(n) === false) return { aiErr: "เครื่องนี้ไม่ยอมให้บันทึกคีย์ถาวร อาจเปิดแบบไม่ระบุตัวตนหรือพื้นที่เต็ม ให้เปิดแอปในหน้าต่างปกติแล้วบันทึกใหม่" };
   return { aiMsg: `บันทึกการตั้งค่า AI แล้ว${n.apiKey || n.backupApiKey ? " · จำคีย์ไว้ในเครื่องนี้แล้ว ไม่ต้องใส่ใหม่" : ""}` };
 }
@@ -22372,8 +22451,10 @@ function aiHubHTML(ch) {
   const ctxSub = pro && ctx
     ? `วัยจร${esc(ctx.wai.house)} ฐาน ${TH(ctx.wai.base4)} · ปีจร${esc(ctx.year.house)} ดาว ${TH(ctx.year.star)} ฐาน ${TH(ctx.year.base4)}`
     : `พร้อมวิเคราะห์จากพื้นดวงและจังหวะปีนี้ (ภาษาคนล้วน)`;
+  const tierVal = (cfg && (cfg.tier === "paid" || cfg.tier === "free")) ? cfg.tier : aiDefTier(cfg && cfg.provider);
+  const tierTag = tierVal === "paid" ? "จัดเต็ม" : "สายฟรี";
   const keyBadge = hasKey
-    ? `<span class="aih-st ok">● พร้อมใช้ · ${esc(provName)}</span>`
+    ? `<span class="aih-st ok">● พร้อมใช้ · ${esc(provName)} (${tierTag})</span>`
     : `<a class="aih-st no" href="satta7://settings">${pro ? "○ ตั้งค่า API Key" : "○ เชื่อมต่อผู้ช่วย AI"}</a>`;
 
   // Fallback SSR chips (default 8 diverse questions: love 2, work 2, money 2, luck 2)
@@ -22707,6 +22788,11 @@ ${aiFb}
 <div class="pm-form" style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
 <label style="font-size:.82rem;font-weight:700;">เลือกค่าย AI</label>
 <select id="ai-prov" class="pm-in" style="width:100%;padding:8px;">${optsHtml}</select>
+<label style="font-size:.82rem;font-weight:700;">ระดับแพ็กเกจ API (คุมขนาดข้อมูลที่ส่งให้ AI)</label>
+<select id="ai-tier" class="pm-in" style="width:100%;padding:8px;">
+<option value="free"${(cfg.tier || aiDefTier(cfg.provider)) === "free" ? " selected" : ""}>สายฟรี / ประหยัด Token (ส่งข้อมูลกระชับ กันติดลิมิตต่อนาที)</option>
+<option value="paid"${(cfg.tier || aiDefTier(cfg.provider)) === "paid" ? " selected" : ""}>จ่ายเงิน / จัดเต็ม (ส่งข้อมูลครบทุกมิติและประวัติแชทเต็ม)</option>
+</select>
 <label style="font-size:.82rem;font-weight:700;">API Key</label>
 <div style="display:flex;gap:6px;align-items:center;">
 <input id="ai-key" class="pm-in" style="flex:1;" type="password" value="" placeholder="${cfg.apiKey ? `บันทึกไว้แล้ว ${aiMask(cfg.apiKey)} · เว้นว่างเพื่อใช้คีย์เดิม` : "วาง API Key เช่น gsk_..., AIza..., sk-..., sk-ant-..."}" autocomplete="new-password" spellcheck="false">
@@ -22783,13 +22869,13 @@ ${o.fontMsg ? `<div class="pm-msg">✓ ${esc(o.fontMsg)}</div>` : ""}
     if(u&&i){var goU=function(){try{i.blur();}catch(e){}location.href="satta7://mode?a=unlock&p="+encodeURIComponent(i.value||"");};u.addEventListener("click",goU);i.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();goU();}});}
     if(sv){sv.addEventListener("click",function(){var o=document.getElementById("pin-old"),n=document.getElementById("pin-new"),c=document.getElementById("pin-cfm");location.href="satta7://mode?a=chpin&old="+encodeURIComponent(o?o.value:"")+"&n="+encodeURIComponent(n?n.value:"")+"&c="+encodeURIComponent(c?c.value:"");});}
     var DEF={groq:"openai/gpt-oss-120b",openai:"gpt-5.4-mini",gemini:"gemini-3.5-flash-lite",claude:"claude-haiku-5-5",custom:"openrouter/free"};
-    var pr=document.getElementById("ai-prov"),ak=document.getElementById("ai-key"),am=document.getElementById("ai-mod"),au=document.getElementById("ai-url"),asv=document.getElementById("ai-save"),aey=document.getElementById("ai-eye");
+    var pr=document.getElementById("ai-prov"),at=document.getElementById("ai-tier"),ak=document.getElementById("ai-key"),am=document.getElementById("ai-mod"),au=document.getElementById("ai-url"),asv=document.getElementById("ai-save"),aey=document.getElementById("ai-eye");
     var bpr=document.getElementById("ai-bk-prov"),bak=document.getElementById("ai-bk-key"),bam=document.getElementById("ai-bk-mod"),bau=document.getElementById("ai-bk-url"),baey=document.getElementById("ai-bk-eye");
     if(aey&&ak){aey.addEventListener("click",function(){var sh=ak.type==="password";ak.type=sh?"text":"password";aey.textContent=sh?"🙈 ซ่อน":"👁️ แสดง";});}
     if(baey&&bak){baey.addEventListener("click",function(){var sh=bak.type==="password";bak.type=sh?"text":"password";baey.textContent=sh?"🙈 ซ่อน":"👁️ แสดง";});}
-    if(pr&&am){pr.addEventListener("change",function(){if(DEF[pr.value])am.value=DEF[pr.value];});}
+    if(pr&&am){pr.addEventListener("change",function(){if(DEF[pr.value])am.value=DEF[pr.value];if(at)at.value=(pr.value==="openai"||pr.value==="claude")?"paid":"free";});}
     if(bpr&&bam){bpr.addEventListener("change",function(){if(DEF[bpr.value])bam.value=DEF[bpr.value];});}
-    if(asv){asv.addEventListener("click",function(){location.href="satta7://aisave?provider="+encodeURIComponent(pr?pr.value:"groq")+"&key="+encodeURIComponent(ak?ak.value:"")+"&model="+encodeURIComponent(am?am.value:"")+"&url="+encodeURIComponent(au?au.value:"")+"&bk_provider="+encodeURIComponent(bpr?bpr.value:"gemini")+"&bk_key="+encodeURIComponent(bak?bak.value:"")+"&bk_model="+encodeURIComponent(bam?bam.value:"")+"&bk_url="+encodeURIComponent(bau?bau.value:"")+"&bk_del="+((document.getElementById("ai-bk-del")||{}).checked?"1":"0");});}
+    if(asv){asv.addEventListener("click",function(){location.href="satta7://aisave?provider="+encodeURIComponent(pr?pr.value:"groq")+"&tier="+encodeURIComponent(at?at.value:"free")+"&key="+encodeURIComponent(ak?ak.value:"")+"&model="+encodeURIComponent(am?am.value:"")+"&url="+encodeURIComponent(au?au.value:"")+"&bk_provider="+encodeURIComponent(bpr?bpr.value:"gemini")+"&bk_key="+encodeURIComponent(bak?bak.value:"")+"&bk_model="+encodeURIComponent(bam?bam.value:"")+"&bk_url="+encodeURIComponent(bau?bau.value:"")+"&bk_del="+((document.getElementById("ai-bk-del")||{}).checked?"1":"0");});}
   })();`;
   return page(`ตั้งค่าแอปพลิเคชัน · ${APP}`, body, js, BAR_BACK);
 }

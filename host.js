@@ -156,15 +156,18 @@
       if (o.keep === false) { const k = aiJson(SS && SS.getItem("s7_ai_ses_v1")); setAiCfg({ ...o, apiKey: k.apiKey || o.apiKey, backupApiKey: k.backupApiKey || o.backupApiKey }); }
       if (SS) SS.removeItem("s7_ai_ses_v1");
     } catch (e) {}
+    function aiDefTier(p) { return (p === "openai" || p === "claude") ? "paid" : "free"; }
     function getAiCfg() {
       let o = {}; try { o = aiJson(aiFileRead() || st.getItem(AI_KEY)); } catch (e) {}
-      const s = v => String(v || "").trim();
-      return { provider: o.provider || "groq", apiKey: aiClean(o.apiKey), model: s(o.model), customUrl: s(o.customUrl),
-        backupProvider: o.backupProvider || (o.provider === "gemini" ? "groq" : "gemini"), backupApiKey: aiClean(o.backupApiKey), backupModel: s(o.backupModel), backupCustomUrl: s(o.backupCustomUrl) };
+      const s = v => String(v || "").trim(), pv = o.provider || "groq";
+      const tier = (o.tier === "paid" || o.tier === "free") ? o.tier : aiDefTier(pv);
+      return { provider: pv, tier, apiKey: aiClean(o.apiKey), model: s(o.model), customUrl: s(o.customUrl),
+        backupProvider: o.backupProvider || (pv === "gemini" ? "groq" : "gemini"), backupApiKey: aiClean(o.backupApiKey), backupModel: s(o.backupModel), backupCustomUrl: s(o.backupCustomUrl) };
     }
     function setAiCfg(cfg) {   // คืน false เมื่อเครื่องไม่ยอมให้บันทึกถาวร
-      const c = cfg || {}, s = v => String(v || "").trim();
-      const t = JSON.stringify({ provider: c.provider || "groq", apiKey: aiClean(c.apiKey), model: s(c.model), customUrl: s(c.customUrl), backupProvider: c.backupProvider || (c.provider === "gemini" ? "groq" : "gemini"), backupApiKey: aiClean(c.backupApiKey), backupModel: s(c.backupModel), backupCustomUrl: s(c.backupCustomUrl) });
+      const c = cfg || {}, s = v => String(v || "").trim(), pv = c.provider || "groq";
+      const tier = (c.tier === "paid" || c.tier === "free") ? c.tier : aiDefTier(pv);
+      const t = JSON.stringify({ provider: pv, tier, apiKey: aiClean(c.apiKey), model: s(c.model), customUrl: s(c.customUrl), backupProvider: c.backupProvider || (pv === "gemini" ? "groq" : "gemini"), backupApiKey: aiClean(c.backupApiKey), backupModel: s(c.backupModel), backupCustomUrl: s(c.backupCustomUrl) });
       try { if (!fmObj.isDirectory("/Documents/satta7")) fmObj.createDirectory("/Documents/satta7"); fmObj.writeString(AI_FILE, t); } catch (e) {}
       if (aiFileRead() !== t) return false;
       try { st.removeItem(AI_KEY); } catch (e) {}
@@ -711,7 +714,7 @@
       }
       const outPro = pro && k !== "script";
       const ethics = "กฎจรรยาบรรณเด็ดขาด: ห้ามทายวันตาย/อายุขัย, ห้ามสาปแช่ง, ห้ามยุยงให้เลิกราหย่าร้าง, ห้ามขายของขลังหรือใช้คำบาลี (Zero-Pali 100%) หากคำถามพาดพิงความตาย การหย่าร้าง หรือของขลัง ให้บอกตรงๆ ในประโยคแรกว่าส่วนไหนตอบไม่ได้เพราะอะไร แล้วตอบส่วนที่ดวงบอกได้พร้อมคำแนะนำเรื่องสุขภาพ การสื่อสาร หรือการวางแผนชีวิต ห้ามคำนวณเลขใหม่เอง ห้ามแสดงคะแนนตัวเลขหรือโซนสี (เขียว/เหลือง/แดง) ไม่ใช้ Markdown ** หรือ #";
-      const timeRule = "กฎเดือนและเวลา (บังคับ): ระบบแปลงเดือนเด่น/เดือนต้องเลี่ยงใน ๑๒ เดือนข้างหน้าเป็นเดือนสากลไทยพร้อมปี พ.ศ. แล้ว และคำนวณ 'แนวโน้มสามปีข้างหน้า' (ปีนี้ · ปีหน้า · อีก ๒ ปี) พร้อม 'เส้นแบ่งเวลาเปลี่ยนปี' มาให้แล้ว จงระบุเป็นชื่อเดือนสากลไทยพร้อมปี พ.ศ. เท่านั้น ห้ามเขียนตัวเลขเดือนลอยๆ เช่น 'เดือน 2' เด็ดขาด ยึดชุด 'เดือนจังหวะดี' และ 'เดือนที่ควรระวัง' จาก JSON ให้คงที่ตรงกันตลอดทั้งบทสนทนา เมื่อระบุเดือนจังหวะดีให้ระบุให้ครบทั้งชุดตั้งแต่รอบแรก (ห้ามตัดบางเดือนออกในรอบแรกแล้วค่อยโผล่เพิ่มในรอบหลัง) และห้ามระบุเดือนเดียวกันเป็นทั้งเดือนจังหวะดีและเดือนที่ควรระวังเด็ดขาด ห้ามใส่วงเล็บชื่อคีย์อย่าง (เดือนจังหวะดี: ...) หรือ (เดือนที่ควรระวัง: ...) และห้ามใช้เครื่องหมาย = เช่น ศรี=๕ ให้เขียนเป็น ศรี ๕ แทน หากผู้ใช้ถามว่า 'เมื่อไหร่จะ...?' หรือถามข้ามปี ให้เทียบจาก 'แนวโน้มสามปีข้างหน้า' เพื่อชี้ปี พ.ศ. ที่เปิดเด่นที่สุดและเดือนสำคัญพร้อมปี พร้อมอธิบายรอยต่อช่วงวันเกิด/ต้นปีให้ชัดเจน ห้ามเดาข้อมูลที่เกิน ๓ ปีนี้ (หากถามไกลกว่า ๓ ปี ให้แนะนำเลื่อนปีดูในแท็บ 'ดวงจร')";
+      const timeRule = "กฎเดือนและเวลา (บังคับ): ระบบแปลงเดือนเด่น/เดือนต้องเลี่ยงใน ๑๒ เดือนข้างหน้าเป็นเดือนสากลไทยพร้อมปี พ.ศ. แล้ว และคำนวณ 'แนวโน้มสามปีข้างหน้า' (ปีนี้ · ปีหน้า · อีก ๒ ปี) พร้อม 'เส้นแบ่งเวลาเปลี่ยนปี' มาให้แล้ว จงระบุเป็นชื่อเดือนสากลไทยพร้อมปี พ.ศ. เท่านั้น ห้ามเขียนตัวเลขเดือนลอยๆ เช่น 'เดือน 2' เด็ดขาด ยึดชุด 'เดือนจังหวะดี' และ 'เดือนที่ควรระวัง' จาก JSON ให้คงที่ตรงกันตลอดทั้งบทสนทนา โดยระบุเดือนจังหวะดีไม่เกิน ๓ เดือน และเดือนที่ควรระวังไม่เกิน ๒–๓ เดือนเฉพาะภายใน ๑๒ เดือนข้างหน้าเท่านั้น หากเป็นเดือนติดกันให้รวบเป็นช่วง (เช่น ธันวาคม ๒๕๖๙ – มกราคม ๒๕๗๐) เพื่อให้อ่านง่ายไม่ลายตา ห้ามไล่ชื่อเดือนของปีที่ ๒ หรือปีที่ ๓ เด็ดขาด และห้ามระบุเดือนเดียวกันเป็นทั้งเดือนจังหวะดีและเดือนที่ควรระวังเด็ดขาด ห้ามใส่วงเล็บชื่อคีย์อย่าง (เดือนจังหวะดี: ...) หรือ (เดือนที่ควรระวัง: ...) และห้ามใช้เครื่องหมาย = เช่น ศรี=๕ ให้เขียนเป็น ศรี ๕ แทน หากผู้ใช้ถามว่า 'เมื่อไหร่จะ...?' หรือถามข้ามปี ให้เทียบจาก 'แนวโน้มสามปีข้างหน้า' เพื่อชี้เฉพาะปี พ.ศ. ที่เปิดเด่นที่สุดและอธิบายรอยต่อช่วงวันเกิด/ต้นปีให้ชัดเจน ห้ามเดาข้อมูลที่เกิน ๓ ปีนี้ (หากถามไกลกว่า ๓ ปี ให้แนะนำเลื่อนปีดูในแท็บ 'ดวงจร')";
       const clarityRule = "กฎความชัดเจนและภาษาที่เป็นธรรมชาติ (บังคับ): ประโยคแรกต้องตอบตรงคำถามให้ชัดทันทีตามทิศทางใน JSON ห้ามแทงกั๊กลอยๆ เช่น 'อาจจะดี' หรือ 'ขึ้นอยู่กับสถานการณ์' — และห้ามใช้ภาษาแนววางแผนธุรกิจหรือคำกว้างลอยๆ เช่น 'จุดรั่ว', 'แรงเสียดทาน', 'เดินเกมรุก', 'ตั้งรับ', 'วางกลยุทธ์', 'แผนปฏิบัติการ', 'เร่งเครื่อง' เด็ดขาด ทุกครั้งที่เตือนหรือแนะนำ ต้องระบุเป็นเหตุการณ์จริงในชีวิตประจำวันให้เห็นภาพชัด (เช่น ถามความรักให้พูดเรื่องความรู้สึกและการสื่อสาร, ถามสุขภาพให้พูดเรื่องร่างกายและการพักผ่อน, ถามเงินให้พูดชัดว่าระวังจ่ายตามใจตัวหรือระวังเอกสาร/คนยืมเงิน) ปรับน้ำเสียงให้อบอุ่น จริงใจ เหมือนหมอดูผู้รู้ใจที่คุยกับคนตรงหน้า และจงยึดข้อมูลใน 'พื้นดวงเฉพาะเรื่องที่ถาม' ให้ตรงหมวดที่ผู้ใช้ถามเสมอ ห้ามนำเรื่องงานหรือธุรกิจมาตอบปนเมื่อผู้ใช้ถามเรื่องความรัก สเปกคู่ครอง สุขภาพ การเรียน หรือที่อยู่อาศัยเด็ดขาด หากผู้ใช้ถามคำถามอิสระเกี่ยวกับใจหรืออนาคตของคนอื่น (เช่น แฟนคิดยังไง, ดวงพ่อแม่/เพื่อน) ให้ตอบอย่างอบอุ่นจากมุมผังของเจ้าชะตาว่าควรรับมือหรือสื่อสารอย่างไร และแนะนำสั้นๆ ว่าหากอยากอ่านผังอีกฝ่ายตรงๆ ให้ใช้หน้า 'เทียบดวงคู่'";
       const modeRule = !outPro
         ? "โหมดภาษาคนล้วน 100%: ห้ามใส่ชื่อดาว ตัวเลขดาว ฐาน ชื่อภพ ทักษา รังสี วัยจร อินทภาส บาทจันทร์ ลัคนา นวางศ์ ราศี โยค หรือวงเล็บโหราศาสตร์ใดๆ ทั้งสิ้น และห้ามใช้คำภาษาอังกฤษหรือชื่อคีย์ข้อมูล หากมี 'ข้อมูลสอบยันเวลาเกิด' ให้หลอมรวมข้อมูลจากทุกแหล่งเป็นคำทำนายเรื่องเดียวกันอย่างกลมกลืน ห้ามแยกหัวข้อหรือขึ้นย่อหน้าว่า 'จากพื้นดวง… / จากเวลาเกิด… / จากอินทภาส…' เด็ดขาด"
@@ -725,8 +728,7 @@
         if (v.verdict) out["ทิศทาง"] = v.verdict;
         if (v.core) out["แก่นเรื่อง"] = v.core;
         if (v.actions) out["แนวทางปฏิบัติ"] = v.actions;
-        if (v.golden_months) out["เดือนจังหวะดี"] = v.golden_months;
-        if (v.avoid_months) out["เดือนที่ควรระวัง"] = v.avoid_months;
+        // v5.6.3-r082: ไม่ส่งเดือนซ้ำในรายละเอียดเรื่องที่ถาม (ใช้ชุดเดียวจากระดับบนของ buildSlim เพื่อกันเดือนเกิน 3 เดือน)
         if (outPro && v.evidence) out["หลักฐานทางโหราศาสตร์"] = v.evidence;
         if (outPro && v.note) out["หมายเหตุนักพยากรณ์"] = v.note;
         return Object.keys(out).length ? out : v;
@@ -1414,6 +1416,69 @@
         return Object.keys(out).length ? out : null;
       };
 
+      const isFreeTier = (cfg.tier || aiDefTier(cfg.provider || "groq")) === "free";
+      const shapeIntha = (rawIntha, matchedKeys, natalOnly) => {
+        if (!rawIntha || typeof rawIntha !== "object") return null;
+        const pickDom = (mapObj) => {
+          if (!mapObj || typeof mapObj !== "object") return null;
+          if (!matchedKeys || !matchedKeys.length) return isFreeTier ? null : mapObj;
+          const outD = {};
+          const alias = { "บ้าน–ที่อยู่อาศัย": ["ที่อยู่อาศัย–ต่างประเทศ", "บ้าน–ที่อยู่อาศัย"], "โชคลาภ–โอกาส": ["โชคลาภ–เงินก้อน", "การเงิน–สินเชื่อ"] };
+          for (const mk of matchedKeys) {
+            if (mapObj[mk]) outD[mk] = mapObj[mk];
+            for (const [ik, al] of Object.entries(alias)) {
+              if (al.includes(mk) && mapObj[ik]) outD[ik] = mapObj[ik];
+            }
+          }
+          return Object.keys(outD).length ? outD : (isFreeTier ? null : mapObj);
+        };
+        if (natalOnly) {
+          if (!outPro) {
+            return {
+              "บุคลิกและจังหวะเด่นจากเวลาเกิด": rawIntha["บุคลิกและจังหวะเด่นจากเวลาเกิด"],
+              "พื้นฐานจากเวลาเกิด": rawIntha["พื้นฐานจากเวลาเกิด"]
+            };
+          }
+          return {
+            "ลัคนา๑๒ราศี": rawIntha["ลัคนา๑๒ราศี"],
+            "ลัคนา๗ตัว": rawIntha["ลัคนา๗ตัว"],
+            "อินทภาส–บาทจันทร์ พื้นดวง": rawIntha["อินทภาส–บาทจันทร์ พื้นดวง"],
+            "สรุปสอบยันพื้นดวง": rawIntha["สรุปสอบยันพื้นดวง"]
+          };
+        }
+        const domKey = outPro ? "อินทภาสรายด้าน" : "มิติเสริมรายด้าน";
+        const scopedDom = pickDom(rawIntha[domKey]);
+        if (isFreeTier) {
+          if (!outPro) {
+            const lean = {
+              "ตัวชี้ขาดจังหวะเวลาเกิด": rawIntha["ตัวชี้ขาดจังหวะเวลาเกิด"],
+              "แรงเสริมปีนี้": rawIntha["แรงเสริมปีนี้"],
+              "จุดเด่นและแรงต้านเฉพาะปีนี้": rawIntha["จุดเด่นและแรงต้านเฉพาะปีนี้"]
+            };
+            if (Array.isArray(rawIntha["จุดเปลี่ยนจังหวะระยะกลาง"]) && rawIntha["จุดเปลี่ยนจังหวะระยะกลาง"].length) {
+              lean["จุดเปลี่ยนจังหวะระยะกลาง"] = rawIntha["จุดเปลี่ยนจังหวะระยะกลาง"].slice(0, 1);
+            }
+            if (scopedDom) lean[domKey] = scopedDom;
+            return lean;
+          }
+          const leanP = {
+            "ตัวชี้ขาดรหัสซ้ำ": rawIntha["ตัวชี้ขาดรหัสซ้ำ"],
+            "อินทภาส–บาทจันทร์ จรปีนี้": rawIntha["อินทภาส–บาทจันทร์ จรปีนี้"]
+          };
+          if (rawIntha["ลัคนาจรนวางค์"]) leanP["ลัคนาจรนวางค์"] = rawIntha["ลัคนาจรนวางค์"];
+          if (Array.isArray(rawIntha["เกณฑ์โชคฆาตและนวางค์เสีย"]) && rawIntha["เกณฑ์โชคฆาตและนวางค์เสีย"].length) {
+            leanP["เกณฑ์โชคฆาตและนวางค์เสีย"] = rawIntha["เกณฑ์โชคฆาตและนวางค์เสีย"].slice(0, 2);
+          }
+          if (Array.isArray(rawIntha["ไทม์ไลน์จุดเปลี่ยน"]) && rawIntha["ไทม์ไลน์จุดเปลี่ยน"].length) {
+            leanP["ไทม์ไลน์จุดเปลี่ยน"] = rawIntha["ไทม์ไลน์จุดเปลี่ยน"].slice(0, 1);
+          }
+          if (scopedDom) leanP[domKey] = scopedDom;
+          return leanP;
+        }
+        const full = Object.assign({}, rawIntha);
+        if (scopedDom) full[domKey] = scopedDom;
+        return full;
+      };
       const buildSlim = (domObj, extra, opts) => {
         const o = opts || {};
         const natalOnly = !!o.natalOnly;
@@ -1423,11 +1488,12 @@
         const dailyObj = o.dailyObj || null;
         const pastList = o.pastList || null;
         const synthObj = o.synthObj || null;
+        const inthaShaped = shapeIntha(ctx.intha_cross_check, o.matchedKeys, natalOnly);
         const isKarmaQ = /(กรรม|แก้เคล็ด|อดีตชาติ|บุญ|เวร|ขอขมา|เจ้ากรรม|พยากรณ์กรรม|สะเดาะ|ทำบุญ)/.test(String(qText || "").replace(/(?:พฤติ|อุตสาห|กิจ|เกษตร|วิศว|สถาปัตย|นวัต|ศิลป|พาณิชย|หัตถ|วรรณ|ทันต|เภสัช|ศัลย|นิติ|ธุร|จิตร|ประติมา|คห|อาชญา|โจร|อายุร|เวช)กรรม|กรรม(?:การ|กร|สิทธิ์|สิทธิ|วิธี|พันธุ์|พันธ์|าธิการ)|เวร(?:ดึก|เช้า|บ่าย)|เข้าเวร/g, ""));
         if (natalOnly) {
           const baseNatal = {
             "ชื่อเจ้าชะตา": ctx.name,
-            ...(ctx.intha_cross_check ? { "ข้อมูลสอบยันเวลาเกิด": ctx.intha_cross_check } : {}),
+            ...(inthaShaped ? { "ข้อมูลสอบยันเวลาเกิด": inthaShaped } : {}),
             ...(ctx.deep_star_mechanics ? { "กลไกคู่ดาวและฐานกำลัง": ctx.deep_star_mechanics } : {}),
             "อายุย่าง": ctx.age,
             ...(ctx.gender_profile ? { "เพศและบุคลิกตามพื้นดวง": ctx.gender_profile } : {}),
@@ -1469,9 +1535,9 @@
         const rawGood0 = useDm0 ? dmHit0["เดือนจังหวะดีเฉพาะเรื่อง"] : (outPro ? (ctx.golden_months_pro || ctx.golden_months) : ctx.golden_months) || [];
         const rawAvoid0 = useDm0 ? dmHit0["เดือนที่ควรระวังเฉพาะเรื่อง"] : (outPro ? (ctx.avoid_months_pro || ctx.avoid_months) : ctx.avoid_months) || [];
         const avoidSet0 = new Set([].concat(rawAvoid0).map(mNorm).filter(Boolean));
-        const cleanGood0 = [].concat(rawGood0).filter(x => !avoidSet0.has(mNorm(x)));
+        const cleanGood0 = [].concat(rawGood0).filter(x => !avoidSet0.has(mNorm(x))).slice(0, 3);
         const goodSet0 = new Set(cleanGood0.map(mNorm).filter(Boolean));
-        const cleanAvoid0 = [].concat(rawAvoid0);
+        const cleanAvoid0 = [].concat(rawAvoid0).slice(0, 3);
         const m3 = (ctx.next_3_months || []).map(m => {
           const mk = mNorm(m.label);
           const st = avoidSet0.has(mk)
@@ -1485,7 +1551,7 @@
         const ca = (ctx.top_cautions || []).map(x => ({ "ด้าน": x.domain, "ทิศทาง": x.verdict }));
         const baseObj = {
           "ชื่อเจ้าชะตา": ctx.name,
-          ...(ctx.intha_cross_check ? { "ข้อมูลสอบยันเวลาเกิด": ctx.intha_cross_check } : {}),
+          ...(inthaShaped ? { "ข้อมูลสอบยันเวลาเกิด": inthaShaped } : {}),
             ...(ctx.deep_star_mechanics ? { "กลไกคู่ดาวและฐานกำลัง": ctx.deep_star_mechanics } : {}),
             ...(ctx.engine_v2 ? { "สายชิ่งและผลปลายทางฐาน๔": ctx.engine_v2 } : {}),
           "อายุย่าง": ctx.age,
@@ -1805,8 +1871,14 @@
         const physicalTraitRule = ctxAttrs ? "\nกติกาการตอบข้อมูลลักษณะและสิ่งแวดล้อมตามบริบทคำถาม (สำคัญมาก — บังคับทำตาม): ระบบคัดข้อมูลเฉพาะมิติที่ตรงคำถาม (เช่น รูปร่าง–สีผิวและบุคลิกภายนอก, สีสัน, สถานที่, อาชีพ, วรรณะ/ชาติ, ทิศ, อาหาร/อัญมณี) ส่งไว้ในคีย์ 'ข้อมูลลักษณะและสิ่งแวดล้อมตามบริบทคำถาม' แล้ว ห้ามเลี่ยงหรือข้ามข้อมูลนี้เด็ดขาด — โดยเฉพาะเมื่อมีคีย์ 'รูปร่าง–สีผิวและบุคลิกภายนอก' ส่งมา (เช่น คำถามเรื่องสเปกคู่ครอง ลักษณะเนื้อคู่ หรือบุคลิกภายนอก) ต้องระบุแนวโน้มรูปร่าง สีผิว และลักษณะภายนอกให้เห็นภาพชัดในคำตอบเสมอ ห้ามข้ามไปเล่าแค่นิสัยอย่างเดียว (แม้ตัวอย่างคำตอบครูจะไม่ได้กล่าวถึง) พร้อมย้ำสั้นๆ อย่างเป็นธรรมชาติว่าเป็นแนวโน้มตามพื้นดวงที่ใช้ประกอบกับพันธุกรรมและสภาพแวดล้อมจริง" : "";
         const hybridRule = (isHybridQ ? "\nกติกาคำถามผสม (พื้นดวง + เวลา): คำถามนี้ถามทั้งพื้นดวงและจังหวะเวลา ให้ตอบส่วนพื้นดวงให้ชัดจาก 'พื้นดวงเฉพาะเรื่องที่ถาม' ก่อน แล้วค่อยระบุเดือนจังหวะดี/เดือนระวังจากดวงจรให้ครบทั้งสองส่วน" : "")
           + "\nกติกาเข้าใจบริบทเชิงลึก (สำคัญมาก): ยึดเจตนาจริงจากทั้งบทสนทนาไม่ใช่แค่คำโดดๆ — (1) หากเป็นคำถามตัดสินใจย่อยประจำวัน (เช่น ทรงผม การแต่งตัว ของกิน) ให้ตอบสั้นเป็นกันเอง ห้ามลากเรื่องงาน/เงิน/ลงทุนมาปน (2) หากกำลังคุยเรื่องความรักแล้วผู้ใช้เอ่ยถึงที่ทำงานหรือเพื่อนร่วมงาน ให้ตอบในมุมความสัมพันธ์โดยใช้บริบทที่ทำงานเป็นองค์ประกอบ ห้ามหลุดไปตอบเรื่องเลื่อนขั้นหรือเปลี่ยนงาน (3) หากมีข้อมูล 'อินทภาส–บาทจันทร์' จากเวลาเกิด ให้ใช้สอบยันจังหวะเวลาร่วมกับเลข ๗ ตัว โดยระบุชื่อศาสตร์แยกกันชัดเจน ห้ามนำภพ ๑๒ ราศีอย่างภพวินาศมาแปะปนกับดาวเลข ๗ ตัว (4) ท้ายคำตอบบรรทัดสุดท้ายให้แปะแท็กสั้นๆ เสมอในรูปแบบ [S7TAG:cat=หมวด|stage=ระดับ] โดยหมวดเลือกจาก love,work,money,luck,study,health,home,timing และระดับเลือก talking (เฉพาะความรักช่วงคนคุย/แอบชอบ/ยังไม่คบ) หรือ std";
+        const inthaRule = (!isMicroQ && ctx.intha_cross_check)
+          ? (outPro
+              ? "\nกติกาใช้อินทภาส–บาทจันทร์เป็นตัวชี้ขาดดวงรหัสซ้ำ (สำคัญ): อ่านตามลำดับ ๓ ขั้น — (๑) แกนเรื่องและเหตุการณ์ยึดจากเลข ๗ ตัว ๙ ฐานเป็นหลัก (๒) น้ำหนักการฟันธงและตัวชี้ขาดให้ยึดจาก 'ข้อมูลสอบยันเวลาเกิด' (ตัวชี้ขาดรหัสซ้ำ ๔ สถานะ, ลัคนาจรนวางค์, เกณฑ์โชคฆาตและนวางค์เสีย, และไทม์ไลน์จุดเปลี่ยน) โดยเฉพาะเมื่อเลข ๗ ตัวก้ำกึ่งหรือสวนทางกับเวลาเกิด (๓) ระบุป้ายศาสตร์แยกกันชัดเจน (เลข ๗ ตัว: ... · เวลาเกิด: ...) ห้ามนำภพ ๑๒ ราศีอย่างภพวินาศมาปนกับดาวเลข ๗ ตัว"
+              : "\nกติกาใช้จังหวะเวลาเกิดชี้ขาดน้ำหนัก (สำคัญ): ใช้ 'ข้อมูลสอบยันเวลาเกิด' (ตัวชี้ขาดจังหวะเวลาเกิด, จุดเด่นและแรงต้านเฉพาะปีนี้, และจุดเปลี่ยนจังหวะระยะกลาง) ปรับน้ำหนักคำฟันธงให้ตรงเฉพาะบุคคล โดยหลอมรวมเป็นภาษาคนล้วน ๑๐๐% ห้ามเอ่ยชื่อศาสตร์หรือศัพท์โหรใดๆ")
+          : "";
         const engineV2Rule = ((!isNatalQ && ctx.engine_v2) ? "\nกติกาผลปลายทางฐาน ๔ และดาวพลิกบทบาทแรง: ระบบส่งข้อมูล 'สายชิ่งและผลปลายทางฐาน๔' (ทักษาจรแบบลักเข้าตากลาง) มาด้วย ห้ามตัดสินดีหรือร้ายจากเกรดฐาน ๔ แบบตายตัว หากพบรูปแบบ 'เสียของเดิมเพื่อได้ของใหม่ที่ดีกว่า' หรือ 'เริ่มดีแต่ปลายทางสะดุด' ให้เล่าเรียงลำดับ ปัญหา → จุดคลี่คลาย → แผนตั้งรับ และหากมีดาวพลิกบทบาทแรงให้หยิบจุดเปลี่ยนนั้นมาชี้ให้เห็นชัด (โหมดคนทั่วไปให้แปลเป็นภาษาคนล้วน ห้ามยกศัพท์โหร)" : "")
-          + (outPro ? "\nกติกา Playbook นักพยากรณ์: ยึดหลัก 'ทักษากำเนิด คือ เจตนาและแรงขับภายใน, คู่ดาวกับฐาน ๔ คือ การตอบรับของโลกและผลลัพธ์จริง' ให้ตรวจ 'คู่แนวดิ่งปีจร' และ 'ข้อมูลสายชิ่งเฉพาะเรื่องที่ถาม' ควบคู่เสมอ (สำหรับความรักต้องแยก 'คู่แท้ (ปัตนิ)' ออกจาก 'คู่ผ่าน (ภริยัง/มหาโจร/มหาอุบาทว์)' ชัดเจน) และหากอายุย่าง ๓๕ ปีขึ้นไปให้นำ 'ไส้ชะตาฐาน๕ถึง๗_เกร็ดเสริม' มาเสริมมิติโดยคง ปาก–ใจ–ที่นั่ง ฐาน ๑–๓ เป็นแกนหลัก" : "");
+          + (outPro ? "\nกติกา Playbook นักพยากรณ์: ยึดหลัก 'ทักษากำเนิด คือ เจตนาและแรงขับภายใน, คู่ดาวกับฐาน ๔ คือ การตอบรับของโลกและผลลัพธ์จริง' ให้ตรวจ 'คู่แนวดิ่งปีจร' และ 'ข้อมูลสายชิ่งเฉพาะเรื่องที่ถาม' ควบคู่เสมอ (สำหรับความรักต้องแยก 'คู่แท้ (ปัตนิ)' ออกจาก 'คู่ผ่าน (ภริยัง/มหาโจร/มหาอุบาทว์)' ชัดเจน) และหากอายุย่าง ๓๕ ปีขึ้นไปให้นำ 'ไส้ชะตาฐาน๕ถึง๗_เกร็ดเสริม' มาเสริมมิติโดยคง ปาก–ใจ–ที่นั่ง ฐาน ๑–๓ เป็นแกนหลัก" : "")
+          + inthaRule;
         const isMindReadQ = (keys[0] === "ความรัก–แต่งงาน" || !matchedKeys.length) && /((เค้า|เขา|เธอ|อีกฝ่าย|คนคุย|แฟน|คนที่ชอบ).*(ชอบ|รู้สึก|คิดยังไง|คิดกับ|คิดถึง|รัก|สนใจ|จริงจัง|เบื่อ|โกรธ|หึง|นอกใจ)|(ชอบเรา|รู้สึกกับเรา|คิดยังไงกับเรา|คิดกับเรา|แอบชอบเรา|ใจเขา|ใจเค้า))/.test(q);
         const mindReadRule = isMindReadQ ? "\nกติกาเหล็กเรื่องขอบเขตผังดวง (สำคัญมาก): ผังดวงนี้เป็นผังของเจ้าชะตาคนเดียว ไม่สามารถชี้ขาดความคิดหรือความรู้สึกในใจของอีกคนหนึ่งได้ ห้ามฟันธงหรือแกล้งอ่านใจอีกฝ่ายเด็ดขาด (ห้ามพูดว่า 'เขาชอบคุณ', 'เขารู้สึกดีกับคุณ', 'เขากำลังคิดถึงคุณ') ต้องเปิดประโยคแรกด้วยการบอกอย่างอบอุ่นและตรงไปตรงมาว่าผังดวงนี้ดูจากฝั่งเจ้าชะตาจึงไม่ได้อ่านใจอีกฝ่ายโดยตรง แล้วค่อยวิเคราะห์เฉพาะสิ่งที่ผังเจ้าชะตาบอกได้จริง ได้แก่ ๑) กระแสเสน่ห์และจังหวะความรักฝั่งเจ้าชะตาในช่วงนี้ ๒) นิสัยการสื่อสารหรือจุดที่เจ้าชะตามักเผลอคิดไปเอง ๓) วิธีสังเกตจากพฤติกรรมจริงและจังหวะเดือนที่เหมาะชวนคุยให้ชัดเจน พร้อมแนะนำสั้นๆ ว่าหากมีวันเดือนปีเกิดของอีกฝ่าย สามารถเปิดหน้า 'เทียบดวงคู่' เพื่อดูความเข้ากันของทั้งสองคนได้ตรงจุดกว่า" : "";
         const slim = isMicroQ
@@ -1864,7 +1936,7 @@ ${shapeRule || `โครงสร้างคำตอบ (แบ่งย่�
 คำตอบตรงประเด็น: ตอบคำถามทันทีใน 1–2 ประโยคสั้นชัด ตามระดับการฟันธงของคำถามนี้ และเพราะอะไร
 ด้านดีและโอกาสที่กำลังเข้ามา: เล่าให้เห็นภาพชัดว่ามีอะไรดีๆ หรือแรงหนุนเรื่องไหนเข้ามาช่วย 2–3 ประโยคกระชับ
 เรื่องที่ควรระวังให้ดี: บอกตรงๆ เลยว่าจะเจอเหตุการณ์หรือเรื่องกวนใจแบบไหนในชีวิตจริง (ห้ามใช้คำกว้างลอยๆ) และควรรับมืออย่างไร 2–3 ประโยคกระชับ
-จังหวะเวลาและเดือนสำคัญ: ระบุชื่อเดือนสากลไทยพร้อมปี พ.ศ. ที่จังหวะดี และเดือนที่ควรใจเย็นหรือเลี่ยง 2 ประโยคสั้นชัด
+จังหวะเวลาและเดือนสำคัญ: ระบุเดือนจังหวะดีไม่เกิน ๓ เดือน และเดือนที่ควรใจเย็นไม่เกิน ๒–๓ เดือน (เฉพาะใน ๑๒ เดือนข้างหน้า รวบเดือนติดกันเป็นช่วง) แยกบรรทัดสั้นชัด
 คำแนะนำที่ทำตามได้ทันที: สรุป 3 ข้อสั้นๆ (ข้อละ 1 ประโยค) ที่นำไปใช้ในชีวิตประจำวันได้เลย`}`);
         if (isDeep) sysPrompt += levelRule + dateRule + scopeGuard;
         qaGuardMeta = { levels, isMindReadQ, isMedQ, multiSameMonth };
@@ -2028,7 +2100,7 @@ ${JSON.stringify(slim)}`;
       const pairKeyPart = (k === "pair" && typeof globalThis !== "undefined" && globalThis.__S7_PAIR_CTX) ? `${globalThis.__S7_PAIR_CTX.nameA}x${globalThis.__S7_PAIR_CTX.nameB}|${globalThis.__S7_PAIR_CTX.md}` : `${ctx.name}|${ctx.age}`;
       const histTag = priorHistory.length ? `|h${priorHistory.length}` : "";
       const quickChoices = [];
-      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r81|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}|${ctx.uid || ""}|${aiPromptSig(sysPrompt, usrPrompt)}${histTag}`;
+      const cacheKey = `${cfg.provider}|${cfg.tier || "free"}|${cfg.model}|aihub563r82|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}|${ctx.uid || ""}|${aiPromptSig(sysPrompt, usrPrompt)}${histTag}`;
       const retryUrl = `${baseRunUrl}&deep=${isDeep ? "1" : "0"}&force=1`;
       const expandBtn = (k === "qa" || k === "quarter" || k === "pair")
         ? (isDeep
@@ -2038,10 +2110,10 @@ ${JSON.stringify(slim)}`;
       const resetBtn = (k === "qa" && !isChatBox(boxId))
         ? { label: "เริ่มเรื่องใหม่", href: `satta7://aihubreset?box=${encodeURIComponent(boxId || "")}` }
         : null;
-      const isGroqProv = (cfg.provider || "groq") === "groq";
-      const maxTokens = isGroqProv
-        ? ((k === "script") ? 1500 : (isDeep ? 2400 : 1800))
+      const maxTokens = isFreeTier
+        ? ((k === "script") ? 1500 : (isDeep ? 2200 : 1800))
         : ((k === "script") ? 1500 : (isDeep ? 3200 : 2400));
+      const sendHistory = isFreeTier ? priorHistory.slice(-6) : priorHistory;
       if (isDeep && (k === "qa" || k === "quarter" || k === "pair")) title += " (ขยายความเจาะลึก)";
       const histGen = __AI_CHAT[histKey];
       const aiRes = await callAiSafe(cfg, spec, title, sysPrompt, usrPrompt, {
@@ -2056,7 +2128,7 @@ ${JSON.stringify(slim)}`;
         expandBtn,
         resetBtn,
         quickChoices,
-        history: priorHistory,
+        history: sendHistory,
         maxTokens,
         guardMeta: qaGuardMeta,
         noHeadBox: qaNoHeadBox,
@@ -2888,10 +2960,42 @@ ${JSON.stringify(slim)}`;
         const isOpenAi = (cfg.provider === "openai") || /api\.openai\.com/i.test(rawUrl);
         const maxTok = (opts && opts.maxTokens) || 1800;
         let usedModel = model;
+        const compactUsrPrompt = (uStr, limit) => {
+          const raw = String(uStr || "");
+          if (raw.length <= limit) return raw;
+          const marker = raw.indexOf("\nข้อมูลดวง");
+          const brace = marker >= 0 ? raw.indexOf("{", marker) : raw.indexOf("{");
+          if (brace >= 0) {
+            const head = raw.slice(0, brace), jTxt = raw.slice(brace);
+            try {
+              const obj = JSON.parse(jTxt);
+              const dropOrder = [
+                "คลังเกร็ดสังเคราะห์เฉพาะดวง",
+                "ข้อมูลสอบทานเหตุการณ์อดีต_๒_ปีก่อน",
+                "ข้อมูลลักษณะและสิ่งแวดล้อมตามบริบทคำถาม",
+                "รายละเอียดทุกด้าน",
+                "ข้อมูลสายชิ่งเฉพาะเรื่องที่ถาม",
+                "แนวโน้มสามปีข้างหน้า",
+                "กลไกคู่ดาวและฐานกำลัง",
+                "พื้นดวงเฉพาะเรื่องที่ถาม"
+              ];
+              for (const dk of dropOrder) {
+                if (obj && Object.prototype.hasOwnProperty.call(obj, dk)) {
+                  delete obj[dk];
+                  const next = head + JSON.stringify(obj);
+                  if (next.length <= limit) return next;
+                }
+              }
+              const pruned = head + JSON.stringify(obj);
+              if (pruned.length <= limit + 800) return pruned;
+            } catch (e) {}
+          }
+          return raw.slice(0, limit);
+        };
         const postOai = async (mName, useMaxCompletion, omitTemp, compactMode, omitReason) => {
           const msgsUse = compactMode ? [] : histMsgs;
           const sysUse = compactMode ? String(sysPrompt || "").slice(0, 3200) : sysPrompt;
-          const usrUse = compactMode ? String(usrPrompt || "").slice(0, 5200) : usrPrompt;
+          const usrUse = compactMode ? compactUsrPrompt(usrPrompt, 5200) : usrPrompt;
           const tokUse = compactMode ? Math.min(maxTok, 1500) : maxTok;
           const oaiMsgs = [
             { role: "system", content: sysUse },
