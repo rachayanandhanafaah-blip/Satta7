@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.3";
 const VERSION = "5.6.3";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-27T21:00:00+07:00";
+const BUILD_AT = "2026-12-27T22:00:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -2794,7 +2794,7 @@ function trPane(t, ch) {
     trS4Txt = wTxt;
   }
   const s1Tr = [
-    `${t.kind}ตกภพ${t.house} (${TP_ROW[t.row]}) หมายถึง ${whyShortMean(t.house, t.row)}`,
+    `${t.kind} ตกภพ${t.house} (${TP_ROW[t.row]}) หมายถึง ${whyShortMean(t.house, t.row)}`,
     e2t && e2t.triText ? `คู่ชิ่งสามเหลี่ยม ${e2t.triText}` : "",
     e2t && e2t.badge ? `ความเฉพาะตัว: ${e2t.badge}` : ""
   ].filter(Boolean).join(" · ");
@@ -2803,19 +2803,28 @@ function trPane(t, ch) {
     e2t && e2t.transitRole ? `ทักษาจรลักเข้าตากลางเป็น${e2t.transitRole}จร (เดิม${e2t.natalRole})` : (e2t && e2t.natalRole ? `ทักษากำเนิดเป็น${e2t.natalRole}` : ""),
     e2t && e2t.swing && Math.abs(e2t.swing.delta) >= 100 ? `ดาวพลิกบทบาทแรง (${e2t.swing.natal} → ${e2t.swing.transit}, ${e2t.swing.delta > 0 ? "+" : "−"}${TH(Math.abs(e2t.swing.delta))})` : ""
   ].filter(Boolean).join(" · ");
+  const chainLblTr = (e2t && e2t.chain && e2t.chain.base && e2t.chain.base !== t.sum) ? "สายชิ่งดาวตัวแสดง (จากแถวปี)" : "สายชิ่ง";
   const s3Tr = [
     `ฐาน ${TH(t.sum)} ${sumName(t.sum)}${sumWhat(t.sum) ? ` (${cleanWhyTxt(sumWhat(t.sum))})` : ""} — กลุ่ม${gTH} (ลากดิ่งหลักเดียวกัน บอกความแรงและจังหวะ)`,
-    e2t && e2t.chainText ? `สายชิ่ง: ${e2t.chainText}` : ""
+    e2t && e2t.chainText ? `${chainLblTr}: ${e2t.chainText}` : ""
   ].filter(Boolean).join(" · ");
-  const lock89Tr = (e2t && e2t.lock89 && e2t.lock89.h8 && e2t.lock89.h9) ? `คู่ล็อกฐาน ๘–๙: ${e2t.lock89.h8}–${e2t.lock89.h9} (ส่วนขยาย ไม่บวก/หักคะแนน)` : "";
+  const stripB89Tag = nm => String(nm || "").replace(/\s*\(ฐาน [๘๙]\)$/, "");
+  const rawLockH8 = (e2t && e2t.lock89 && e2t.lock89.h8) ? stripB89Tag(e2t.lock89.h8) : "";
+  const rawLockH9 = (e2t && e2t.lock89 && e2t.lock89.h9) ? stripB89Tag(e2t.lock89.h9) : "";
+  const lock89Tr = (rawLockH8 && rawLockH9)
+    ? `คู่ล็อกฐาน ๘–๙: ${e2t.lock89.h8} (${whyShortMean(rawLockH8, "b8")}) – ${e2t.lock89.h9} (${whyShortMean(rawLockH9, "b9")}) (ส่วนขยาย ไม่บวก/หักคะแนน)`
+    : "";
+  const extra89Tr = lock89Tr
+    ? x89.filter(x => !((x.k === "b8" && x.h === rawLockH8) || (x.k === "b9" && x.h === rawLockH9)))
+    : x89;
   const s5Tr = [
     t.chon.bad ? `ชนภพเสีย ${t.chon.heavy.map(nm => `${nm} (${whyShortMean(nm, lkTr(nm))})`).join(" · ")} (นับจากเลขทั้งคู่)` : "เลขทั้งคู่ไม่ชนภพเสียหนัก",
     lock89Tr,
-    x89.length ? `จุดสังเกตฐาน ๘–๙: ${x89.map(x => `${B89TH[x.k]} ${x.h} (${whyShortMean(x.h, x.k)})`).join(" · ")}` : ""
+    extra89Tr.length ? `${lock89Tr ? "ฐาน ๘–๙ เลขคู่" : "จุดสังเกตฐาน ๘–๙"}: ${extra89Tr.map(x => `${B89TH[x.k]} ${x.h} (${whyShortMean(x.h, x.k)})`).join(" · ")}` : ""
   ].filter(Boolean).join(" · ");
   const s6Tr = [
-    t.same ? "เลขจับคู่แนวดิ่ง: ตัวเดียวกัน (ย้ำเรือนเดิม ๕ เรื่อง)" : `เลขจับคู่แนวดิ่ง: ดาว${P[t.pair].n} (${TH(t.pair)}) พ่วงเรื่อง`,
-    t.sumTxt ? cleanWhyTxt(t.sumTxt) : ""
+    t.sumTxt ? cleanWhyTxt(t.sumTxt) : "",
+    t.same ? "เลขจับคู่แนวดิ่ง: ตัวเดียวกัน (ย้ำเรือนเดิม ๕ เรื่อง)" : `เลขจับคู่แนวดิ่ง: ดาว${P[t.pair].n} (${TH(t.pair)}) พ่วงเรื่อง`
   ].filter(Boolean).join(" · ");
   const s7Tr = `${t.kind} ได้ระดับ «${t.word}» (${TH(gd)} คะแนน) — ฐานรองรับ${gTH} (${sumName(t.sum)})${t.chon.bad ? ` · ชนภพเสีย ${t.chon.heavy.join(" ")}` : " · ไม่ชนภพเสียหนัก"}${trVal && trVal.pattern ? ` · ทิศทางปลายทาง: ${trVal.pattern}` : ""}`;
   const slots = [
@@ -3864,25 +3873,31 @@ function buildWhy7(o) {
     s4Txt = p4.join(" · ");
   }
   const b89List = cn.L.filter(y => is89(y.k) && !(y.k === k && y.h === h)).map(y => `${y.h} (${cleanWhyTxt(b89Ctx(y.h, y.k, o.b89Tone) || shortMean(y.h, y.k))})`).filter(t => !t.endsWith("()"));
-  const lockTxt = (e2 && e2.lock89 && e2.lock89.h8 && e2.lock89.h9) ? `คู่ล็อกฐาน ๘–๙: ${e2.lock89.h8}–${e2.lock89.h9} (ส่วนขยาย ไม่บวก/หักคะแนน)` : "";
+  const b89MeanOf = (lbl, bk) => {
+    const raw = String(lbl || "").replace(/\s*\(ฐาน [๘๙]\)$/, "");
+    return cleanWhyTxt(b89Ctx(raw, bk, o.b89Tone) || shortMean(raw, bk) || whyShortMean(raw, bk));
+  };
+  const lockTxt = (e2 && e2.lock89 && e2.lock89.h8 && e2.lock89.h9)
+    ? `คู่ล็อกฐาน ๘–๙: ${e2.lock89.h8} (${b89MeanOf(e2.lock89.h8, "b8")}) – ${e2.lock89.h9} (${b89MeanOf(e2.lock89.h9, "b9")}) (ส่วนขยาย ไม่บวก/หักคะแนน)`
+    : "";
   const s5Txt = [
     cn.heavy.length ? `ชนภพเสีย ${cn.heavy.map(sm).join(" · ")}` : "ไม่ชนภพเสียหนัก",
     cn.good.length ? `เชื่อมภพดี ${cn.good.map(sm).join(" · ")}` : "",
-    lockTxt,
-    b89List.length ? `จุดสังเกตฐาน ๘–๙: ${b89List.join(" · ")}` : ""
+    lockTxt || (b89List.length ? `จุดสังเกตฐาน ๘–๙: ${b89List.join(" · ")}` : "")
   ].filter(Boolean).join(" · ");
   const s5Tone = (cn.heavy.length ? -1 : cn.good.length ? 1 : 0) * inv;
   const p6 = [];
-  let pairChips = null, pairGrey = 0;
+  let pairChips = null, pairGrey = 0, pairTxt6 = "";
   if (ch && ch.B && CHING_PAIR[k] && col != null) {
     const m = ch.B[CHING_PAIR[k]][col];
-    if (m === n) p6.push("เลขจับคู่แนวดิ่ง: ตัวเดียวกัน (ย้ำเรือนเดิม)");
-    else if (m) { p6.push(`เลขจับคู่แนวดิ่ง: ดาว${P[m].n} (${TH(m)}) พ่วงเรื่อง`); if (o.showPairChips) { pairChips = linksOf(m, ch.rows, ch.B); pairGrey = 1; } }
+    if (m === n) pairTxt6 = "เลขจับคู่แนวดิ่ง: ตัวเดียวกัน (ย้ำเรือนเดิม)";
+    else if (m) { pairTxt6 = `เลขจับคู่แนวดิ่ง: ดาว${P[m].n} (${TH(m)}) พ่วงเรื่อง`; if (o.showPairChips) { pairChips = linksOf(m, ch.rows, ch.B); pairGrey = 1; } }
   }
   const ps = sc.sup ? PSUM[`${n}/${sc.sum}`] : null, sp = sc.sup ? spbOf(n, sc.sum, cn.bad) : null;
   if (o.ruleTxt) p6.push(cleanWhyTxt(o.ruleTxt));
   if (ps && (!o.ruleTxt || o.includePsum)) p6.push(`${P[n].n}บนฐาน ${TH(sc.sum)}: ${cleanWhyTxt(ps[1])}`);
   if (sp && (!o.ruleTxt || o.includePsum)) p6.push(`${sp.n}: ${cleanWhyTxt(sp.g)}${sp.t ? ` · ${cleanWhyTxt(sp.t)}` : ""}${sp.cut ? ` · ชนเสีย → ${cleanWhyTxt(sp.cut)}` : ""}`);
+  if (pairTxt6) p6.push(pairTxt6);
   if (!p6.length) p6.push("ไม่มีเกณฑ์ตำราเฉพาะเพิ่มเติม");
   const s6Tone = o.s6Tone != null ? o.s6Tone : (ps && ps[0] ? sg1(ps[0]) * inv : 0);
   const S = [
@@ -16401,9 +16416,16 @@ ${TONE_ANCHOR_USER}`;
         const ageStar = ev.chain_age_star.star, standStar = ev.chain_standing_star.star;
         const fmtTri = st => triangle_pairs(chart, st).map(([a, b]) => `${a}→${b}`).join(" · ");
         const lAge = pair_lock_89(ch, ageStar), lStand = pair_lock_89(ch, standStar);
+        const yrTr = (typeof trYear === "function") ? trYear(ch, ageYing) : null;
+        const yrPairTxt = yrTr
+          ? (yrTr.same
+              ? `ดาว ${TH(yrTr.n)} ${STAR_NAMES[yrTr.n] || ""} จับคู่กับตัวเอง (ย้ำเรือนเดิม) บนฐาน ${TH(yrTr.sum)} (${sumName(yrTr.sum)})`
+              : `ดาว ${TH(yrTr.n)} ${STAR_NAMES[yrTr.n] || ""} × ดาว ${TH(yrTr.pair)} ${STAR_NAMES[yrTr.pair] || ""} บนฐาน ${TH(yrTr.sum)} (${sumName(yrTr.sum)})${typeof describeStarPair === "function" && describeStarPair(yrTr.n, yrTr.pair) ? " — " + describeStarPair(yrTr.n, yrTr.pair) : ""}`)
+          : "";
         return {
           "เรือนอายุจร": ev.age_house,
           "ฐานหลักอายุจร": TH(ev.base4),
+          ...(yrPairTxt ? { "คู่แนวดิ่งปีจร": yrPairTxt } : {}),
           "สายชิ่งดาวอายุจร": fmtChain(ev.chain_age_star),
           "สายชิ่งดาวยืนหลัก": `${ev.standing_star_house}: ${fmtChain(ev.chain_standing_star)}`,
           "คู่ชิ่งสามเหลี่ยมหลัก": {
@@ -16660,6 +16682,8 @@ ${TONE_ANCHOR_USER}`;
     x.karma_pro = null;
     x.deep_star_mechanics = null;
     x.engine_v2 = null;
+    x.inner_chart_57 = null;
+    x.topic_chains = null;
     const ib = x.intha_cross_check;
     if (ib) ["อินทภาสรายด้าน", "มิติเสริมรายด้าน"].forEach(k => { if (ib[k]) ib[k] = keep(ib[k], [HL, "บ้าน–ที่อยู่อาศัย"]); });
     const walk = kidWalk;
@@ -17824,7 +17848,7 @@ ${TONE_ANCHOR_USER}`;
               }
             }
             if (isPro) {
-              item["หลักฐานปีจร"] = `ปีจรภพ${hName} ดาว ${TH_NUM[yt.star] || yt.star || ""} ฐาน ${TH(b4)} · ทักษาจร ศรี=${STAR_TH8[tk.sri] || tk.sri || ""} / กาลี=${STAR_TH8[tk.kali] || tk.kali || ""}`;
+              item["หลักฐานปีจร"] = `ปีจรภพ${hName} ดาว ${TH_NUM[yt.star] || yt.star || ""} ฐาน ${TH(b4)} · ทักษาจร ศรี ${STAR_TH8[tk.sri] || tk.sri || ""} / กาลี ${STAR_TH8[tk.kali] || tk.kali || ""}`;
             }
             return item;
           }).filter(Boolean);
@@ -17894,7 +17918,7 @@ ${TONE_ANCHOR_USER}`;
               "บททดสอบที่เคยผ่าน": KALI_PAST[tk.kali] || "ความเหนื่อยล้าและการปรับแผน"
             };
             if (isPro) {
-              item["หลักฐานสอบทานปีจร"] = `ปีจรภพ${hName} ดาว ${TH_NUM[yt.star] || yt.star || ""} ฐาน ${TH(b4)} · ทักษาจร ศรี=${STAR_TH8[tk.sri] || tk.sri || ""} / กาลี=${STAR_TH8[tk.kali] || tk.kali || ""}`;
+              item["หลักฐานสอบทานปีจร"] = `ปีจรภพ${hName} ดาว ${TH_NUM[yt.star] || yt.star || ""} ฐาน ${TH(b4)} · ทักษาจร ศรี ${STAR_TH8[tk.sri] || tk.sri || ""} / กาลี ${STAR_TH8[tk.kali] || tk.kali || ""}`;
             }
             return item;
           }).filter(Boolean);
@@ -18085,6 +18109,81 @@ ${TONE_ANCHOR_USER}`;
             },
             "ดาวกับเจ้าของกำลังฐาน๔": b4PairsPro.slice(0, 5),
             "ลูกโซ่ชิ่งฐาน๔ถึง๙": ricPro
+          };
+        } catch (e) { return null; }
+      })(),
+      inner_chart_57: (() => {
+        try {
+          if (ageYing < 35 || kidChart(ch)) return null;
+          const b5 = base.chart && base.chart.bases && base.chart.bases.base5;
+          const b6 = base.chart && base.chart.bases && base.chart.bases.base6;
+          const b7 = base.chart && base.chart.bases && base.chart.bases.base7;
+          if (!b5 || !b6 || !b7) return null;
+          if (!isPro) {
+            return {
+              "แนวทางใช้งาน": "เกร็ดเสริมบุคลิกที่ตกผลึกขึ้นหลังอายุ ๓๕ ปี (ยึดพื้นนิสัยหลักเป็นแกนสำคัญ)",
+              "น้ำเสียงและวิธีสื่อสารเมื่อโตขึ้น": NATAL_PLAIN.mouth[b5[3]] || "",
+              "ความรู้สึกนึกคิดลึกๆ เมื่อผ่านประสบการณ์": NATAL_PLAIN.heart[b6[3]] || "",
+              "วิถีชีวิตที่ตกผลึกขึ้น": NATAL_PLAIN.seat[b7[3]] || ""
+            };
+          }
+          return {
+            "เงื่อนไขการใช้งาน": "เกร็ดเสริมสำหรับอายุย่าง ๓๕ ปีขึ้นไป (คง ปาก–ใจ–ที่นั่ง ฐาน ๑–๓ เป็นแกนหลัก)",
+            "ปากไส้ชะตา (ฐาน ๕ ปิตา)": `ดาว ${TH(b5[3])} ${P[b5[3]].n} — ${NATAL_PLAIN.mouth[b5[3]] || ""}`,
+            "ใจไส้ชะตา (ฐาน ๖ พันธุ)": `ดาว ${TH(b6[3])} ${P[b6[3]].n} — ${NATAL_PLAIN.heart[b6[3]] || ""}`,
+            "ที่นั่งไส้ชะตา (ฐาน ๗ ลาภะ)": `ดาว ${TH(b7[3])} ${P[b7[3]].n} — ${NATAL_PLAIN.seat[b7[3]] || ""}`,
+            "แกนสำคัญไส้ชะตา": `อัตตะ ฐาน ๕ ดาว ${TH(b5[0])} (${P[b5[0]].n}) · ตนุ ฐาน ๖ ดาว ${TH(b6[0])} (${P[b6[0]].n}) · ปัตนิ ฐาน ๖ ดาว ${TH(b6[6])} (${P[b6[6]].n}) · กัมมะ ฐาน ๗ ดาว ${TH(b7[2])} (${P[b7[2]].n})`
+          };
+        } catch (e) { return null; }
+      })(),
+      topic_chains: (() => {
+        try {
+          if (!isPro || kidChart(ch) || !ch || !ch.rows || !ch.rows.day || !ch.rows.month || !ch.rows.year) return null;
+          const chart = engineV2.build_chart(ch.rows.day[0], ch.rows.month[0], ch.rows.year[0]);
+          const dayStar = engineV2.TAKSA_RING.includes(ch.taksaLord) ? ch.taksaLord : ch.rows.day[0];
+          const natal = engineV2.natal_taksa(dayStar);
+          const transit = ageYing >= 1 ? engineV2.transit_taksa(dayStar, ageYing) : null;
+          const mkStar = (st, label) => {
+            const wm = engineV2.whyMeta(ch, st, "year", null, { sup: true }, ageYing);
+            const l89 = engineV2.pair_lock_89(ch, st);
+            const tri = engineV2.triangle_pairs(chart, st).map(([a, b]) => `${a}→${b}`).join(" · ");
+            return {
+              "จุดตรวจ": label,
+              "ดาว": `${TH(st)} ${P[st] ? P[st].n : ""}`,
+              "ทักษากำเนิด": natal[st] || "-",
+              "ทักษาจร": transit ? (transit[st] || "-") : "-",
+              "สายชิ่ง": (wm && wm.chainText) || "-",
+              "คู่ชิ่งสามเหลี่ยม": tri || "-",
+              "คู่ล็อกฐาน๘๙": (l89 && l89.h8 && l89.h9) ? `${l89.h8}–${l89.h9}` : "-"
+            };
+          };
+          const hStar = nm => houseBase4Info(base.chart, nm).star;
+          const b89StarOf = nm => {
+            const i8 = H8.indexOf(nm);
+            if (i8 >= 0 && ch.B && ch.B.b8 && ch.B.b8[i8]) return ch.B.b8[i8];
+            const i9 = H9.indexOf(nm);
+            if (i9 >= 0 && ch.B && ch.B.b9 && ch.B.b9[i9]) return ch.B.b9[i9];
+            return 0;
+          };
+          const patS = hStar("ปัตนิ"), kamS = hStar("กัมมะ"), supS = hStar("ศุภะ"), thaS = hStar("ธนัง"), lapS = hStar("ลาภะ");
+          const attS = hStar("อัตตะ"), tanS = hStar("ตนุ"), ariS = hStar("อริ"), phaS = hStar("พันธุ"), phoS = hStar("โภคา");
+          const sPhari = b89StarOf("ภริยัง"), sJor = b89StarOf("มหาโจร"), sUbat = b89StarOf("มหาอุบาทว์");
+          const passTxt = [
+            sPhari ? `ภริยัง ดาว ${TH(sPhari)} (${P[sPhari].n})` : "",
+            sJor ? `มหาโจร ดาว ${TH(sJor)} (${P[sJor].n})` : "",
+            sUbat ? `มหาอุบาทว์ ดาว ${TH(sUbat)} (${P[sUbat].n})` : ""
+          ].filter(Boolean).join(" · ");
+          return {
+            "ความรัก–แต่งงาน": {
+              "ดาวหลัก": [mkStar(patS, "คู่แท้ (ปัตนิ)"), mkStar(6, "ดาวศุกร์ ๖ (ความรัก/ความสุข)")],
+              "ป้ายแยกคู่แท้กับคู่ผ่าน": `คู่แท้ (ปัตนิ): ดาว ${TH(patS)} (${P[patS].n}) vs คู่ผ่าน/เสน่ห์ชั่วคราว: ${passTxt || "-"} (ห้ามเหมารวมคู่ผ่านเป็นคู่แท้)`
+            },
+            "การงาน–ธุรกิจ": { "ดาวหลัก": [mkStar(kamS, "กัมมะ (งานหลัก)"), mkStar(supS, "ศุภะ (ความก้าวหน้า/ผู้ใหญ่)")] },
+            "การเงิน–สินเชื่อ": { "ดาวหลัก": [mkStar(thaS, "ธนัง (เงินเก็บ)"), mkStar(lapS, "ลาภะ (รายได้/โอกาส)"), mkStar(6, "ดาวศุกร์ ๖ (การเงิน)")] },
+            "สุขภาพ": { "ดาวหลัก": [mkStar(attS, "อัตตะ (เนื้อแท้กาย)"), mkStar(tanS, "ตนุ (ร่างกาย)"), mkStar(5, "ดาวพฤหัส ๕ (คุ้มโทษ)")] },
+            "การศึกษา–การสอบ": { "ดาวหลัก": [mkStar(5, "ดาวพฤหัส ๕ (ปัญญา)"), mkStar(4, "ดาวพุธ ๔ (เอกสาร/ข้อสอบ)")] },
+            "วิกฤต–คดีความ": { "ดาวหลัก": [mkStar(5, "ดาวพฤหัส ๕ (กฎหมาย/ผู้ช่วยเหลือ)"), mkStar(4, "ดาวพุธ ๔ (เอกสาร/คำพูด)"), mkStar(ariS, "อริ (ข้อพิพาท)")] },
+            "ที่อยู่อาศัย–ต่างประเทศ": { "ดาวหลัก": [mkStar(phaS, "พันธุ (บ้าน/ครอบครัว)"), mkStar(phoS, "โภคา (อสังหาฯ)")] }
           };
         } catch (e) { return null; }
       })(),
@@ -21038,7 +21137,7 @@ function trTopic28Detail(ch, r, summaryHtml) {
   const steps = [
     st("① จรตกภพและภพสัมพันธ์", r.how === "hit" ? "r" : sg1(t.lv), `${esc(t.kind || who)} ตก${esc(row)} ภพ<b>${esc(t.house)}</b> เลข ${TH(t.n)} (${esc(P[t.n].n)})${e2tq && e2tq.triText ? ` · คู่ชิ่งสามเหลี่ยม ${esc(e2tq.triText)}` : ""}${e2tq && e2tq.badge ? ` · ความเฉพาะตัว: ${esc(e2tq.badge)}` : ""}<br>${hitTx}${r.tq.length ? `<br>เข้าเกณฑ์จรเจาะเรื่อง: ${r.tq.map(x => `${x.ic} ${esc(x.label)}`).join(" · ")}` : ""}`),
     st("② ดาวตัวแสดงและทักษาจร", isSup(t.n) ? 1 : -1, `ดาว${esc(P[t.n].n)} (${TH(t.n)}) เป็น${isSup(t.n) ? "ศุภเคราะห์ ให้ผลดีและยืนยาว" : "บาปเคราะห์ มักมาไวหรือมีแรงกดดัน"}${t.same ? "" : ` · คู่ดาว${esc(P[t.pair].n)} (${TH(t.pair)})`}${e2tq && e2tq.transitRole ? ` · ทักษาจรลักเข้าตากลางเป็น${esc(e2tq.transitRole)}จร (เดิม${esc(e2tq.natalRole)})` : ""}${e2tq && e2tq.swing && Math.abs(e2tq.swing.delta) >= 100 ? ` · ดาวพลิกบทบาทแรง (${esc(e2tq.swing.natal)} → ${esc(e2tq.swing.transit)}, ${e2tq.swing.delta > 0 ? "+" : "−"}${TH(Math.abs(e2tq.swing.delta))})` : ""}${tkOldLine}`),
-    st("③ ฐานรองรับรอบจรและสายชิ่ง", GRPV[gYb], `ฐาน ${TH(yb.sum)} ${esc(sumName(yb.sum))} — กลุ่ม${esc(gYbTH)} (บอกความแรงและจังหวะของรอบจร)${e2tq && e2tq.chainText ? ` · สายชิ่ง: ${esc(e2tq.chainText)}` : ""}`),
+    st("③ ฐานรองรับรอบจรและสายชิ่ง", GRPV[gYb], `ฐาน ${TH(yb.sum)} ${esc(sumName(yb.sum))} — กลุ่ม${esc(gYbTH)} (บอกความแรงและจังหวะของรอบจร)${e2tq && e2tq.chainText ? ` · ${(e2tq.chain && e2tq.chain.base && e2tq.chain.base !== yb.sum) ? "สายชิ่งดาวตัวแสดง (จากแถวปี)" : "สายชิ่ง"}: ${esc(e2tq.chainText)}` : ""}`),
     st("④ ผลปลายทางฐาน ๔", tqS4Tone, tqS4Html),
     st("⑤ ชนภพเสีย–ดี และคู่ล็อกฐาน ๘–๙", nb ? -1 : 1, `${nb ? `ชนภพเสีย ${esc(yb.chon.heavy.map(nm => `${nm} (${whyShortMean(nm, lkTq(nm))})`).join(" · "))} (${TH(nb)} ต่อ)` : "ไม่ชนภพเสียหนัก"}${yb.chon.light.length ? ` · เสียน้อย ${esc(yb.chon.light.join(" "))} แค่รบกวนให้เหนื่อย` : ""}${yb.chon.notes8 && yb.chon.notes8.length ? ` · จุดสังเกต ${esc(yb.chon.notes8.map(h => `${h} (${NOTE_TXT[h]})`).join(" · "))} (ไม่หักคะแนน)` : ""}${yb.chon.mid ? " · มีมัชฌิมาเข้ามาเกี่ยว" : ""}${lock89Tq}${b89.length ? `<br><span class="sub">ฐาน ๘–๙ ที่โยง: ${hx(b89)}</span>` : ""}`),
     st("⑥ เลขจับคู่แนวดิ่งและคำอ่านตามตำรา", sg1(t.lv), `เลขจับคู่แนวดิ่ง: ${t.same ? "ตัวเดียวกัน (ย้ำเรือนเดิม)" : `ดาว${esc(P[t.pair].n)} (${TH(t.pair)})`} · ${esc(stripPg(yb.why || yb.sumTxt || "-"))}${(yb.notes || []).length ? `<br><span class="sub">${yb.notes.map(x => esc(stripPg(x))).join(" · ")}</span>` : ""}`),
@@ -22434,16 +22533,26 @@ function aiHubHTML(ch) {
         b.setAttribute("data-st", "send"); b.setAttribute("data-q", q); b.parentNode.querySelector(".aih-q").textContent = q;
         dropNext(); say(""); steps(b, "กำลังเตรียมข้อมูลดวง"); return 1;
       },
+      setOpts: function(o) { CH._opts = o || null; return 1; },
       // จบหนึ่งคำถาม: คืนสถานะก่อนหน้าให้ host รู้ว่าคำตอบขึ้นจอแล้วหรือยัง
       end: function(id, st, cat) {
         var b = document.getElementById(id); if (!b) return "gone";
         var was = stOf(b); if (st === "done" && was !== "done") return was;
         b.setAttribute("data-st", st); say(""); dropNext();
+        var o = CH._opts || null; CH._opts = null;
         if (st === "done") {
           var q = b.getAttribute("data-q") || "", cid = (cat && BANK.some(function(x){ return x.id === cat; })) ? cat : detectCat(q);
           var c = BANK.filter(function(x){ return x.id === cid; })[0] || BANK.filter(function(x){ return x.id === "timing"; })[0];
           var used = boxes().map(function(x){ return x.getAttribute("data-q"); });
-          var it = pickFrom(c, 99, rot * 2 + seq).filter(function(x){ return used.indexOf(x.q) < 0; }).slice(0, 3);
+          var pool = pickFrom(c, 99, rot * 2 + seq).filter(function(x){ return used.indexOf(x.q) < 0; });
+          if (o && o.avoidRx) {
+            var rx = new RegExp(o.avoidRx);
+            pool = pool.filter(function(x){ return !rx.test(x.q); });
+          }
+          if (o && o.devQ && used.indexOf(o.devQ) < 0 && !pool.some(function(x){ return x.q === o.devQ; })) {
+            pool.unshift({ cat: cid, icon: (c && c.icon) || "✨", q: o.devQ });
+          }
+          var it = pool.slice(0, 3);
           if (it.length) {
             var n = document.createElement("div"); n.className = "aih-next";
             n.innerHTML = '<div class="aih-lbl">ถามต่อเรื่องนี้</div><div class="aih-chips">' + chipHtml(it) + '</div>';
