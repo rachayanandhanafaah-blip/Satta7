@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.3";
 const VERSION = "5.6.3";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-28T16:30:00+07:00";
+const BUILD_AT = "2026-12-28T18:00:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -19326,13 +19326,32 @@ ${TONE_ANCHOR_USER}`;
           if (ex && ex.pinDayHit) stds.push(`พินทุบาทว์ตามวันเกิด: ดาว${ex.pinDayHit.name} ภพ${ex.pinDayHit.bhavaName}`);
           const majorTr = mt ? mt.items.map(x => `${x.name} ราศี${x.rasiName} ภพ${TH(x.bhava)} (${x.title})`) : [];
           const nextIng = ing ? ing.items.filter(x => x.found).map(x => `${x.name} ย้ายเข้า${x.toRasiName}(ภพ${x.toBhavaName}) ประมาณ ${x.dateTH} (อีก ${TH(x.daysLeft)} วัน)`) : [];
+          const synth = typeof thaiAstroSynthOf === "function" ? thaiAstroSynthOf(ch, nowD) : null;
+          const packSynth = x => ({
+            scope: x.scope,
+            weight: x.weight,
+            dir: x.direction,
+            title: x.title,
+            summary: x.summary,
+            evidence: Array.isArray(x.evidence) ? x.evidence.slice(0, 2) : []
+          });
+          const synthByCat = {};
+          if (synth && synth.byCategory) {
+            for (const c of (synth.categories || [])) {
+              const arr = synth.byCategory[c.key] || [];
+              if (arr.length) synthByCat[c.key] = arr.slice(0, 4).map(packSynth);
+            }
+          }
+          const synthOv = synth && Array.isArray(synth.overview) ? synth.overview.slice(0, 3).map(packSynth) : [];
           return {
             "เจ้าเรือน๔ภพ": lords,
             ...(d1d9Hi.length ? { "เปลือกนอก_เนื้อใน": d1d9Hi.slice(0, 4) } : {}),
             ...(poisons.length ? { "ตรียางค์ลูกพิษ": poisons } : {}),
             ...(stds.length ? { "เกณฑ์มาตรฐานเสริม": stds } : {}),
             ...(majorTr.length ? { "ดาวใหญ่จรปัจจุบัน": majorTr } : {}),
-            ...(nextIng.length ? { "ดาวย้ายครั้งถัดไป": nextIng } : {})
+            ...(nextIng.length ? { "ดาวย้ายครั้งถัดไป": nextIng } : {}),
+            ...(Object.keys(synthByCat).length ? { "สังเคราะห์๖หมวด": synthByCat } : {}),
+            ...(synthOv.length ? { "ภาพรวม๓ประเด็น": synthOv } : {})
           };
         } catch (e) { return null; }
       })(),
