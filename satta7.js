@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.3";
 const VERSION = "5.6.3";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-28T14:00:00+07:00";
+const BUILD_AT = "2026-12-28T16:30:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -1312,21 +1312,21 @@ details.ck>summary::-webkit-details-marker{display:none}.ci{flex:none;width:22px
 .rn span{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:center;font-size:var(--fs6);font-weight:600;color:var(--sub)}
 .grid{position:relative;flex:1;min-width:0}
 .crow{position:absolute;z-index:1;left:0;right:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:0}
-.cl{position:absolute;background:var(--ln);border-radius:1px;pointer-events:none;z-index:0;opacity:.85}
+.cl{position:absolute;background:color-mix(in srgb,var(--ln) 85%,var(--card));border-radius:1px;pointer-events:none;z-index:0}
 .cl.v{width:2px;margin-left:-1px}.cl.h{height:2px;margin-top:-1px}
-.cell{position:relative;box-sizing:border-box;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:0;background:transparent;color:var(--tx);cursor:pointer;padding:9px 0 4px;border-right:1px solid color-mix(in srgb,var(--line) 55%,transparent);transition:opacity .15s,background .15s}.cell.cl-r{border-right-color:transparent}.cell.cl-r::after{content:"";position:absolute;right:-1px;top:-2px;bottom:-2px;width:2px;background:var(--ln);opacity:.85;pointer-events:none;z-index:2}.cell.cl-r.cl-top::after{top:0}.cell.cl-r.cl-bot::after{bottom:0}.cell .clh{position:absolute;left:0;right:0;bottom:-3px;height:2px;background:var(--ln);opacity:.85;pointer-events:none;z-index:2}
+.cell{position:relative;box-sizing:border-box;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:0;background:transparent;color:var(--tx);cursor:pointer;padding:6px 0 4px;border-right:0;transition:opacity .15s,background .15s}.cell:not(:last-child):not(.sm):not(.cl-r){box-shadow:inset -1px 0 0 color-mix(in srgb,var(--line) 55%,transparent)}.cell.cl-r::after{content:"";position:absolute;right:-1px;top:-3px;bottom:-3px;width:2px;background:color-mix(in srgb,var(--ln) 85%,var(--card));pointer-events:none;z-index:2}.cell.cl-r.cl-top::after{top:4px;border-radius:1px 1px 0 0}.cell.cl-r.cl-bot::after{bottom:4px;border-radius:0 0 1px 1px}.cell .clh{position:absolute;left:-1px;right:-1px;bottom:-3px;height:2px;background:color-mix(in srgb,var(--ln) 85%,var(--card));pointer-events:none;z-index:2}.crow>.cell:nth-child(3) .clh{left:4px;border-radius:1px 0 0 1px}.crow>.cell:nth-child(5) .clh{right:4px;border-radius:0 1px 1px 0}
 .cell:last-child{border-right:0}
 .cell.lo{padding:0}
 .cell::before{content:"";position:absolute;inset:2px 3px;border-radius:10px;pointer-events:none;z-index:0;transition:background .15s,box-shadow .15s}
 .cell.is-sri:not(.sm):not(.rp):not(.rb):not(.rpc):not(.rpf):not(.rs)::before{background:color-mix(in srgb,var(--mid) 11%,var(--card))}
 .cell.is-kal:not(.sm):not(.rp):not(.rb):not(.rpc):not(.rpf):not(.rs)::before{background:color-mix(in srgb,var(--bad) 10%,var(--card))}
-.cell b{position:relative;z-index:1;box-sizing:border-box;font:700 calc(var(--fs0) * 1.12)/1 -apple-system,"Thonburi",sans-serif;display:inline-grid;place-items:center;width:34px;height:34px;padding:0 0 .22em;border-radius:50%;text-align:center;letter-spacing:0;font-variant-numeric:tabular-nums}
+.cell b{position:relative;z-index:1;box-sizing:border-box;font:700 calc(var(--fs0) * 1.12)/1 -apple-system,"Thonburi",sans-serif;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border-radius:50%;text-align:center;letter-spacing:0;font-variant-numeric:tabular-nums}
 .cell.lo b{width:32px;height:32px}
 .cell.sm b{width:auto;min-width:36px;height:30px;padding:0 7px;border-radius:99px;font-size:calc(var(--fs1) * 1.08);letter-spacing:0}
-.cell .chn{position:relative;z-index:1;display:block;max-width:100%;padding:0 2px;font-size:calc(var(--k)*10px);line-height:1.15;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:clip;letter-spacing:-.3px;margin-top:2px}
+.cell .chn{position:relative;z-index:1;display:block;max-width:100%;padding:0 2px;font-size:calc(var(--k)*10px);line-height:1.15;color:var(--sub);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:clip;letter-spacing:-.3px;margin-top:2px}
 .cell .chn.n8{font-size:calc(var(--k)*9px);letter-spacing:-.4px}.cell .chn.n9{font-size:calc(var(--k)*8.5px);letter-spacing:-.45px}.cell .chn.n10{font-size:calc(var(--k)*8px);letter-spacing:-.5px}
 .cell .tki{position:absolute;line-height:1;font-style:normal;z-index:3;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
-.cell.sm{background:transparent;border-right:0;padding:6px 0 4px}
+.cell.sm{background:transparent;border-right:0;padding:4px 0 4px}
 .cell.sm::before{inset:2px 2px;background:var(--tile)}
 .cell.sg-good b{color:var(--good)}.cell.sg-mid b{color:var(--mid)}.cell.sg-bad b{color:var(--bad)}
 /* v2.1.1 หรี่เฉพาะเลขและชื่อภพ ไม่หรี่ ⭐🔥 และไม่หรี่ฐาน ๔ */
@@ -1514,7 +1514,7 @@ input[type=date],input[type=time]{text-align:left}
 
 
 
-body.big .cell b{width:38px;height:38px}body.big .cell.lo b{width:36px;height:36px}body.big .cell.sm b{width:auto;min-width:42px;height:34px}body.big .crow{column-gap:5px}
+body.big .cell b{width:38px;height:38px}body.big .cell.lo b{width:36px;height:36px}body.big .cell.sm b{width:auto;min-width:42px;height:34px}body.big .crow{column-gap:0}
 
 
 /* v2.3.0 แถบแท็บติดหัวจออย่างเดียว · ผังเต็มย้ายตามแท็บ (ไม่ติดหัวจอ) */
