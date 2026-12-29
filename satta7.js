@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.3";
 const VERSION = "5.6.3";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-28T19:30:00+07:00";
+const BUILD_AT = "2026-12-29T12:30:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -1666,7 +1666,7 @@ a.tr-tlc:active{background:var(--tile2)}
 .tp-fb{flex:0 0 auto;font-size:var(--fs6);font-weight:600;padding:5px 10px;border-radius:99px;background:var(--tile);color:var(--sub);border:1px solid var(--line);cursor:pointer;user-select:none;white-space:nowrap}
 /* ---- รอบ 84: แถบกรองโซน s2 และหมวดวิชา s4 + หัวคั่นหมวด ---- */
 .sec-div{font-size:var(--fs6);font-weight:700;color:var(--sub);letter-spacing:.03em;margin:14px 2px 4px;padding:6px 10px;border-left:3px solid var(--acc);background:color-mix(in srgb,var(--acc) 7%,transparent);border-radius:0 8px 8px 0}
-.v6-row{padding:6px 0;border-bottom:1px dashed color-mix(in srgb,var(--bd) 65%,transparent)}.v6-row:last-child{border-bottom:0}.v6-timing{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.v6-actlist{margin:6px 0 0;padding-left:18px;line-height:1.65}.v6-ev-wrap{overflow-x:auto;margin-top:6px}.v6-ev-tbl{width:100%;border-collapse:collapse;font-size:.84em}.v6-ev-tbl th,.v6-ev-tbl td{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}.v6-ev-tbl th{font-weight:700;opacity:.85}.v6pane{display:none}#v6s2d-0:checked~.v6s2p-0,#v6s2d-1:checked~.v6s2p-1,#v6s2d-2:checked~.v6s2p-2,#v6s2d-3:checked~.v6s2p-3,#v6s2d-4:checked~.v6s2p-4,#v6s2d-5:checked~.v6s2p-5,#v6s3d-0:checked~.v6s3p-0,#v6s3d-1:checked~.v6s3p-1,#v6s3d-2:checked~.v6s3p-2,#v6s3d-3:checked~.v6s3p-3,#v6s3d-4:checked~.v6s3p-4,#v6s3d-5:checked~.v6s3p-5{display:block}#v6s2d-0:checked~.v6bar label[for="v6s2d-0"],#v6s2d-1:checked~.v6bar label[for="v6s2d-1"],#v6s2d-2:checked~.v6bar label[for="v6s2d-2"],#v6s2d-3:checked~.v6bar label[for="v6s2d-3"],#v6s2d-4:checked~.v6bar label[for="v6s2d-4"],#v6s2d-5:checked~.v6bar label[for="v6s2d-5"],#v6s3d-0:checked~.v6bar label[for="v6s3d-0"],#v6s3d-1:checked~.v6bar label[for="v6s3d-1"],#v6s3d-2:checked~.v6bar label[for="v6s3d-2"],#v6s3d-3:checked~.v6bar label[for="v6s3d-3"],#v6s3d-4:checked~.v6bar label[for="v6s3d-4"],#v6s3d-5:checked~.v6bar label[for="v6s3d-5"]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}.v6-ai-box{display:none;margin-top:10px;padding:12px 14px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--acc) 40%,var(--line));background:color-mix(in srgb,var(--acc) 5%,var(--card));line-height:1.68;white-space:normal;font-size:var(--fs5)}.v6-ai-box.show{display:block}.v6-ai-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;padding-bottom:6px;border-bottom:1px dashed color-mix(in srgb,var(--acc) 30%,var(--line));font-weight:700;font-size:var(--fs5);color:var(--tx)}.v6-ai-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:flex-start}.v6-ai-act .v6-ai-btn{box-sizing:border-box;justify-content:center;min-height:40px;margin:0;padding:6px 13px;font-family:inherit;line-height:1.3}.v6-ai-btn{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--tx);text-decoration:none;font-size:var(--fs6);font-weight:600;cursor:pointer}a.v6-ai-btn.pri,button.v6-ai-btn.pri,.v6-ai-btn.pri{background:var(--acc,#8b5a2b)!important;color:var(--onacc,#fff)!important;border-color:var(--acc,#8b5a2b)!important;font-weight:700!important;box-shadow:0 2px 6px color-mix(in srgb,var(--acc,#8b5a2b) 28%,transparent)}.v6-tpl{display:flex;flex-direction:column;gap:9px;margin:8px 0;white-space:normal}.v6-lead{padding:12px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--acc) 30%,var(--line));border-left:4px solid var(--acc);background:color-mix(in srgb,var(--acc) 7%,var(--card));line-height:1.75;font-size:var(--fs4);color:var(--tx)}.v6-lead-tag{display:inline-flex;align-items:center;gap:4px;margin-bottom:5px;padding:2px 8px;border-radius:99px;font-size:var(--fs6);font-weight:700;color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--card))}.v6-pt{padding:11px 13px;border-radius:12px;border:1px solid var(--line);border-left:4px solid color-mix(in srgb,var(--acc) 55%,var(--line));background:var(--card);line-height:1.7;font-size:var(--fs5);color:var(--tx)}.v6-pt.good{border-color:color-mix(in srgb,var(--good) 28%,var(--line));border-left:4px solid var(--good);background:color-mix(in srgb,var(--good) 6%,var(--card))}.v6-pt.warn{border-color:color-mix(in srgb,var(--bad) 28%,var(--line));border-left:4px solid var(--bad);background:color-mix(in srgb,var(--bad) 5%,var(--card))}.v6-pt-h{display:flex;align-items:center;gap:6px;font-weight:700;margin-bottom:4px;font-size:var(--fs4);color:var(--tx);line-height:1.35}.v6-pt.good .v6-pt-h{color:var(--good)}.v6-pt.warn .v6-pt-h{color:var(--bad)}.v6-pt-b{color:var(--tx);line-height:1.72}.v6-rule{padding:12px 14px;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--acc) 42%,var(--line));background:color-mix(in srgb,var(--acc) 9%,var(--card));line-height:1.72;font-size:var(--fs5);color:var(--tx)}.v6-rule .v6-pt-h{color:var(--acc)}.v6-ev{display:inline;font-size:.92em;font-weight:400;color:var(--sub)}.v6-ev.pos{color:var(--good)}.v6-ev.neg{color:var(--bad)}.v6-ev.neu{color:var(--acc)}.aih-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0 12px;border-bottom:1px solid var(--line);margin-bottom:12px}.aih-hd b{font-size:var(--fs2);font-weight:700;color:var(--tx);letter-spacing:.01em}.aih-hd a{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:6px 12px;border-radius:99px;background:var(--tile);border:1px solid var(--line);color:var(--tx);font-size:var(--fs6);font-weight:600;text-decoration:none;white-space:nowrap}.aih-ctx{padding:13px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);border-left:3.5px solid var(--acc);margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.08)}.aih-ctx-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.aih-ctx-who{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;min-width:0}.aih-ctx-who b{font-size:var(--fs3);font-weight:700;color:var(--tx)}.aih-age{display:inline-block;padding:2px 9px;border-radius:99px;background:var(--acc2);color:var(--acc);font-size:var(--fs6);font-weight:700}.aih-st{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;font-size:var(--fs6);font-weight:700;text-decoration:none;white-space:nowrap}.aih-st.ok{background:color-mix(in srgb,var(--good) 15%,var(--card));color:var(--good);border:1px solid color-mix(in srgb,var(--good) 32%,var(--line))}.aih-st.no{background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 32%,var(--line))}.aih-ctx-sub{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:var(--fs6);color:var(--sub);line-height:1.5}.aih-r{display:none!important;position:absolute!important;opacity:0!important;width:0!important;height:0!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important}.aih-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border-radius:14px;background:var(--tile);border:1px solid var(--line);margin-bottom:12px}body.pro .aih-tabs.has3{grid-template-columns:repeat(3,minmax(0,1fr))}body:not(.pro) label[for="aih-m2"],body:not(.pro) .aih-p2,body:not(.pro) label[for="aih-m3"],body:not(.pro) .aih-p3{display:none!important}.aih-tb{display:flex;align-items:center;justify-content:center;gap:4px;text-align:center;min-height:44px;padding:8px 6px;border-radius:10px;background:transparent;border:1px solid transparent;color:var(--sub);font-size:var(--fs6);font-weight:700;cursor:pointer;line-height:1.25;user-select:none;-webkit-user-select:none}#aih-m0:checked~.aih-tabs label[for="aih-m0"],#aih-m1:checked~.aih-tabs label[for="aih-m1"],#aih-m2:checked~.aih-tabs label[for="aih-m2"],#aih-m3:checked~.aih-tabs label[for="aih-m3"]{background:var(--acc);color:var(--onacc);box-shadow:0 2px 8px rgba(0,0,0,.18)}.aih-p{display:none}#aih-m0:checked~.aih-p0,#aih-m1:checked~.aih-p1,#aih-m2:checked~.aih-p2,#aih-m3:checked~.aih-p3{display:block}.ct-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:4px;border-radius:14px;background:var(--tile);border:1px solid var(--line);margin:10px 0 12px}.ct-tb{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:8px 6px;border:0;border-radius:10px;background:transparent;color:var(--sub);font-family:inherit;font-size:var(--fs5);font-weight:700;cursor:pointer;text-align:center;user-select:none;-webkit-user-select:none;-webkit-appearance:none;appearance:none}.ct-tb.on{background:var(--acc);color:var(--onacc);box-shadow:0 2px 8px rgba(0,0,0,.16)}.ct-p{display:none}.ct-p.on{display:block}.ct-tblw{overflow-x:auto;margin:6px 0 10px}.ct-talk{padding:11px 13px;border-radius:12px;background:color-mix(in srgb,var(--acc) 8%,var(--tile));border:1px solid color-mix(in srgb,var(--acc) 32%,var(--line));border-left:4px solid var(--acc);margin:0 0 12px}.ct-talk-h{font-size:var(--fs5);font-weight:700;color:var(--acc);margin-bottom:5px}.ct-talk-i{font-size:var(--fs5);line-height:1.62;color:var(--tx);margin:3px 0}.ct-tbl{width:100%;border-collapse:collapse;font-size:var(--fs6);min-width:520px}.ct-tbl th,.ct-tbl td{padding:6px 7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.45}.ct-tbl th{background:var(--tile);color:var(--sub);font-weight:700;white-space:nowrap}.ct-b{display:inline-block;padding:1px 6px;border-radius:99px;font-size:calc(var(--k)*10.5px);font-weight:700;margin:1px 2px 1px 0;white-space:nowrap;border:1px solid var(--line);background:var(--tile);color:var(--tx)}.ct-b.g{background:color-mix(in srgb,var(--good) 14%,var(--card));border-color:color-mix(in srgb,var(--good) 38%,var(--line));color:var(--good)}.ct-b.b{background:color-mix(in srgb,var(--bad) 12%,var(--card));border-color:color-mix(in srgb,var(--bad) 35%,var(--line));color:var(--bad)}.ct-b.a{background:color-mix(in srgb,var(--acc) 14%,var(--card));border-color:color-mix(in srgb,var(--acc) 38%,var(--line));color:var(--acc)}.ct-l4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}@media(max-width:460px){.ct-l4{grid-template-columns:1fr}}.ct-note{font-size:var(--fs6);color:var(--sub);line-height:1.45;margin:6px 2px 0}.ta-vbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:4px;border-radius:13px;background:var(--tile);border:1px solid var(--line);margin:10px 0 12px}.ta-vb{display:flex;align-items:center;justify-content:center;min-height:40px;padding:7px 4px;border:0;border-radius:9px;background:transparent;color:var(--sub);font-family:inherit;font-size:var(--fs6);font-weight:700;line-height:1.25;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-appearance:none;appearance:none}.ta-vb.on{background:var(--acc);color:var(--onacc);box-shadow:0 2px 6px rgba(0,0,0,.14)}.ta-vp{display:none}.ta-vp.on{display:block}.ta-wrap{display:flex;flex-direction:column;gap:10px}.ta-ov{display:flex;flex-direction:column;gap:7px;margin-top:6px}.ta-ovstrip{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--acc) 8%,var(--tile));border:1px solid color-mix(in srgb,var(--acc) 28%,var(--line))}.ta-ovstrip-h{font-size:var(--fs5);font-weight:700;color:var(--acc);margin-bottom:6px}.ta-ovr{display:flex;align-items:baseline;gap:6px;padding:5px 0;border-top:1px dashed var(--line);font-size:var(--fs5);line-height:1.5;color:var(--tx)}.ta-ovr:first-of-type{border-top:0;padding-top:0}.ta-ovr b{color:var(--tx)}.ta-cats{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}.ta-cat{flex:1 1 auto;min-height:36px;padding:6px 10px;border-radius:99px;border:1px solid var(--line);background:var(--tile);color:var(--sub);font-family:inherit;font-size:var(--fs6);font-weight:700;cursor:pointer;white-space:nowrap;-webkit-appearance:none;appearance:none}.ta-cat.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}.ta-stage{display:flex;flex-direction:column;gap:8px}.ta-it{padding:11px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line)}.ta-it.g{border-left-color:var(--good);background:color-mix(in srgb,var(--good) 4%,var(--card))}.ta-it.b{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 4%,var(--card))}.ta-it.m{border-left-color:var(--acc)}.ta-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-bottom:5px}.ta-t{font-size:var(--fs4);font-weight:700;color:var(--tx);line-height:1.4;margin-bottom:3px}.ta-s{font-size:var(--fs5);line-height:1.62;color:var(--tx)}.ta-dt{margin-top:4px;font-size:var(--fs6);color:var(--sub);line-height:1.45}.ta-why{margin-top:7px;padding-top:6px;border-top:1px dashed var(--line)}.ta-why>summary{font-size:var(--fs6);font-weight:600;color:var(--acc);cursor:pointer;list-style:none}.ta-why>summary::-webkit-details-marker{display:none}.ta-why-b{margin-top:5px;font-size:var(--fs6);color:var(--sub);line-height:1.55}.v6-m-g{display:inline-block;padding:1px 7px;border-radius:99px;background:color-mix(in srgb,var(--good) 14%,var(--card));color:var(--good);font-weight:700;margin-right:4px}.v6-m-w{display:inline-block;padding:1px 7px;border-radius:99px;background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad);font-weight:700;margin-right:4px}.aih-prog{margin:8px 0 10px;padding:10px 12px;border-radius:12px;background:var(--tile);border:1px solid var(--line)}.aih-prog-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:var(--fs6);font-weight:700;color:var(--tx);margin-bottom:6px}.aih-prog-bar{height:8px;border-radius:99px;background:color-mix(in srgb,var(--line) 75%,transparent);overflow:hidden}.aih-prog-fill{height:100%;border-radius:99px;background:var(--acc);transition:width .3s ease}.aih-cal-box{padding:10px 12px;border-radius:12px;background:var(--tile);border:1px solid var(--line);margin-bottom:10px;font-size:var(--fs6);line-height:1.6}.aih-cal-box b{display:block;font-size:var(--fs5);color:var(--tx);margin-bottom:4px}.aih-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 14px;box-shadow:0 2px 12px rgba(0,0,0,.07)}.aih-card h2{margin:0 0 4px;font-size:var(--fs3);font-weight:700;color:var(--tx);line-height:1.35}.aih-note{font-size:var(--fs6);color:var(--sub);line-height:1.55;margin:0 0 12px}.aih-lbl{font-size:var(--fs6);font-weight:700;color:var(--tx3);margin:0 0 7px}.aih-chips{display:flex;flex-direction:column;gap:7px;margin:0 0 12px}.aih-ch{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:10px 12px;border-radius:12px;background:var(--tile);border:1px solid var(--line);color:var(--tx);font-size:var(--fs5);font-weight:400;line-height:1.45;cursor:pointer;font-family:inherit;text-align:left;-webkit-appearance:none;appearance:none}.aih-ch:active{background:var(--acc2);border-color:var(--acc)}.aih-ch span:not(.aih-tag){flex:1;min-width:0}.aih-ch em{flex:none;font-style:normal;color:var(--acc);font-weight:700;font-size:var(--fs4)}.aih-qhd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;flex-wrap:wrap}.aih-qhd .aih-lbl{margin:0}.aih-rot{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:99px;background:var(--tile);border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line));color:var(--acc);font-size:var(--fs6);font-weight:700;font-family:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}.aih-rot:active{background:var(--acc2)}.aih-cats{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin:0 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.aih-cats::-webkit-scrollbar{display:none}.aih-cat{flex:none;padding:6px 11px;border-radius:99px;background:var(--tile);border:1px solid var(--line);color:var(--sub);font-size:var(--fs6);font-weight:600;font-family:inherit;cursor:pointer;white-space:nowrap;-webkit-appearance:none;appearance:none}.aih-cat.on{background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:700}.aih-hint{font-size:var(--fs6);color:var(--acc);margin:0 0 8px;line-height:1.45}.aih-tag{flex:0 0 auto;display:inline-block;padding:2px 7px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--sub);font-size:calc(var(--k)*10.5px);font-weight:700;white-space:nowrap}.aih-inp{display:block;width:100%;box-sizing:border-box;min-height:88px;padding:11px 13px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg2);color:var(--tx);font-size:var(--fs4);font-family:inherit;line-height:1.55;resize:vertical;-webkit-appearance:none;appearance:none}.aih-inp::placeholder{color:var(--tx3)}.aih-inp:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2)}.aih-go{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;margin-top:12px;padding:11px 16px;border-radius:14px;border:0;background:var(--acc);color:var(--onacc);font-size:var(--fs4);font-weight:700;font-family:inherit;cursor:pointer;text-decoration:none;box-sizing:border-box;-webkit-appearance:none;appearance:none;box-shadow:0 4px 12px color-mix(in srgb,var(--acc) 26%,transparent)}.aih-go:active{opacity:.88;transform:scale(.99)}.aih-qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}.aih-m3grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 12px}.aih-m3it{padding:10px 8px;border-radius:12px;background:var(--tile);border:1px solid var(--line);text-align:center}.aih-m3it.g{border-top:3px solid var(--good);background:color-mix(in srgb,var(--good) 7%,var(--tile))}.aih-m3it.b{border-top:3px solid var(--bad);background:color-mix(in srgb,var(--bad) 7%,var(--tile))}.aih-m3it.n{border-top:3px solid var(--acc)}.aih-m3it small{display:block;font-size:var(--fs6);color:var(--sub)}.aih-m3it b{display:block;font-size:var(--fs5);font-weight:700;color:var(--tx);margin:2px 0}.aih-m3it em{display:block;font-style:normal;font-size:calc(var(--k)*10.5px);color:var(--tx3)}.aih-qit{padding:10px 11px;border-radius:12px;background:var(--tile);border:1px solid var(--line)}.aih-qit b{display:block;font-size:var(--fs5);font-weight:700;color:var(--acc)}.aih-qit small{display:block;font-size:var(--fs6);color:var(--sub);margin-top:2px}.aih-sel{display:block;width:100%;box-sizing:border-box;min-height:46px;padding:10px 13px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg2);color:var(--tx);font-size:var(--fs4);font-family:inherit;margin:0 0 4px}.aih-meta{margin-top:9px;text-align:center;font-size:var(--fs6);color:var(--tx3)}#aih-m0:checked~.aih-p0.aih-chat{display:flex;flex-direction:column;min-height:calc(100vh - 330px)}.aih-turn{margin:0 0 18px;scroll-margin:14px 0 200px}.aih-q{width:fit-content;max-width:86%;box-sizing:border-box;margin:0 0 8px auto;padding:10px 14px;border-radius:16px 16px 4px 16px;background:var(--acc);color:var(--onacc);font-size:var(--fs5);line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.aih-turn>.v6-ai-box{margin-top:0;border-radius:4px 16px 16px 16px;overflow-wrap:anywhere}.aih-next{margin:10px 0 56px}.aih-next .aih-chips{margin:0}.aih-steps{list-style:none;margin:0;padding:0;font-size:var(--fs5);line-height:1.8;color:var(--tx3)}.aih-steps li.ok{color:var(--sub)}.aih-steps li.on{color:var(--tx);font-weight:600}.aih-sec{font-weight:400;color:var(--sub)}.aih-bar{position:sticky;bottom:calc(max(env(safe-area-inset-bottom), var(--s7sab, 0px)) + 64px);z-index:4;margin-top:auto;padding:9px 10px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 -2px 14px rgba(0,0,0,.14)}.aih-bar-top{display:none;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 8px}.aih-chat.has .aih-bar-top{display:flex}.aih-chat.has:not(.sug) #s7-chat-start{display:none}#s7-chat-start{margin-bottom:12px}.aih-bar-row{display:flex;align-items:flex-end;gap:8px}.aih-bar .aih-inp{flex:1;min-width:0;width:auto;min-height:46px;max-height:132px;padding:10px 12px;resize:none}.aih-bar .aih-go{flex:none;width:auto;min-width:64px;min-height:46px;margin:0;padding:8px 16px}.aih-warn{font-size:var(--fs6);color:var(--bad);line-height:1.5}.aih-warn:not(:empty){margin-bottom:6px}body.pin.aihc .totop{bottom:calc(max(env(safe-area-inset-bottom), var(--s7sab, 0px)) + 190px)}@media(min-width:720px){body.aihc .totop{right:max(12px, calc((100% - var(--wmax,600px)) / 2 - 56px))}}.s7print .aih-bar{display:none}.e2-card{margin-top:10px}.e2-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}.e2-hd b{font-size:var(--fs3);font-weight:700;color:var(--tx)}.e2-bdg{display:inline-flex;align-items:center;padding:2px 8px;border-radius:99px;font-size:var(--fs6);font-weight:700;background:var(--acc2);color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 30%,var(--line));white-space:nowrap}.e2-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}@media(max-width:520px){.e2-grid{grid-template-columns:1fr}}.e2-col{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card)}.e2-col.do{border-left:4px solid var(--good);background:color-mix(in srgb,var(--good) 6%,var(--card))}.e2-col.no{border-left:4px solid var(--bad);background:color-mix(in srgb,var(--bad) 5%,var(--card))}.e2-ch{font-size:var(--fs5);font-weight:700;margin-bottom:6px}.e2-col.do .e2-ch{color:var(--good)}.e2-col.no .e2-ch{color:var(--bad)}.e2-it{font-size:var(--fs5);line-height:1.6;color:var(--tx);padding:5px 0;border-bottom:1px dashed var(--line)}.e2-it:last-child{border-bottom:0;padding-bottom:0}.e2-it-top{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:2px}.e2-tri{margin-top:8px;padding:9px 11px;border-radius:11px;background:var(--tile);border:1px solid var(--line);font-size:var(--fs6);line-height:1.6;color:var(--tx)}.e2-tri b{color:var(--acc);font-weight:700}.e2-val{margin-top:8px;padding:9px 11px;border-radius:11px;background:color-mix(in srgb,var(--acc) 7%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 30%,var(--line));font-size:var(--fs5);line-height:1.6;color:var(--tx)}.yy-hero{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:15px;border:1.5px solid var(--line);background:var(--tile);margin:4px 0 10px}.yy-hero.g{border-color:color-mix(in srgb,var(--good) 45%,var(--line));background:color-mix(in srgb,var(--good) 10%,var(--card))}.yy-hero.ok{border-color:color-mix(in srgb,var(--acc) 45%,var(--line));background:color-mix(in srgb,var(--acc) 9%,var(--card))}.yy-hero.b{border-color:color-mix(in srgb,var(--bad) 45%,var(--line));background:color-mix(in srgb,var(--bad) 9%,var(--card))}.yy-ic{flex:none;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:var(--fs1);background:var(--card);border:1px solid var(--line)}.yy-hero.g .yy-ic{border-color:color-mix(in srgb,var(--good) 45%,var(--line))}.yy-hero.ok .yy-ic{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}.yy-hero.b .yy-ic{border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}.yy-ht{flex:1;min-width:0}.yy-ht small{display:block;font-size:var(--fs6);color:var(--sub);line-height:1.35}.yy-ht b{display:block;font-size:var(--fs2);font-weight:700;color:var(--tx);line-height:1.3;margin:1px 0 2px}.yy-hero.g .yy-ht b{color:var(--good)}.yy-hero.ok .yy-ht b{color:var(--acc)}.yy-hero.b .yy-ht b{color:var(--bad)}.yy-ht span{display:block;font-size:var(--fs5);color:var(--tx);line-height:1.5}.yy-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}.yy-st{padding:9px 11px;border-radius:12px;background:var(--tile);border:1px solid var(--line);min-width:0}.yy-st small{display:block;font-size:var(--fs6);color:var(--sub);line-height:1.3}.yy-st b{display:block;font-size:var(--fs4);font-weight:700;color:var(--tx);margin:2px 0 1px;line-height:1.3}.yy-st b.g{color:var(--good)}.yy-st b.w{color:var(--mid)}.yy-st b.b{color:var(--bad)}.yy-st span{display:block;font-size:var(--fs6);color:var(--tx3);line-height:1.4}.yy-sh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 7px;padding-top:10px;border-top:1px dashed var(--line);font-size:var(--fs4);font-weight:700;color:var(--tx)}.yy-sh small{font-size:var(--fs6);font-weight:600;color:var(--sub)}.yy-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 8px}@media(max-width:360px){.yy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}.yy-c{position:relative;padding:8px 5px 7px;border-radius:11px;background:var(--tile);border:1px solid var(--line);text-align:center;min-width:0}.yy-c.g{border-top:3px solid var(--good);background:color-mix(in srgb,var(--good) 7%,var(--tile))}.yy-c.ok{border-top:3px solid var(--acc);background:color-mix(in srgb,var(--acc) 6%,var(--tile))}.yy-c.b{border-top:3px solid var(--bad);background:color-mix(in srgb,var(--bad) 7%,var(--tile))}.yy-c.on{box-shadow:0 0 0 2px var(--acc);transform:translateY(-1px)}.yy-c .yy-t{display:block;font-size:calc(var(--k)*10.5px);color:var(--sub);line-height:1.25;font-variant-numeric:tabular-nums}.yy-c b{display:block;font-size:var(--fs5);font-weight:700;color:var(--tx);margin:3px 0 1px;line-height:1.2}.yy-c.g b{color:var(--good)}.yy-c.ok b{color:var(--acc)}.yy-c.b b{color:var(--bad)}.yy-c em{display:block;font-style:normal;font-size:calc(var(--k)*10.5px);color:var(--tx3);line-height:1.2}.yy-nowb{display:inline-block;margin-top:3px;padding:1px 6px;border-radius:99px;background:var(--acc);color:var(--onacc);font-size:calc(var(--k)*9.5px);font-weight:700}.yy-leg{display:flex;flex-wrap:wrap;gap:6px 12px;margin:4px 0 2px;font-size:var(--fs6);color:var(--sub)}.yy-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:0}.yy-dot.g{background:var(--good)}.yy-dot.ok{background:var(--acc)}.yy-dot.b{background:var(--bad)}.yy-rk4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:6px 0 8px}.yy-rki{padding:10px 11px;border-radius:12px;background:var(--tile);border:1px solid var(--line);border-left:3.5px solid var(--good)}.yy-rki.on{background:color-mix(in srgb,var(--good) 12%,var(--card));border-color:color-mix(in srgb,var(--good) 50%,var(--line));box-shadow:0 0 0 1.5px var(--good)}.yy-rki small{display:block;font-size:var(--fs6);color:var(--sub);font-weight:600}.yy-rki b{display:block;font-size:var(--fs4);font-weight:700;color:var(--tx);margin-top:2px;font-variant-numeric:tabular-nums}.yy-rki .yy-live{display:inline-block;margin-top:4px;padding:1px 7px;border-radius:99px;background:var(--good);color:var(--onacc);font-size:calc(var(--k)*10.5px);font-weight:700}.yy-warn{padding:8px 11px;border-radius:10px;background:color-mix(in srgb,var(--mid) 13%,var(--card));border:1px solid color-mix(in srgb,var(--mid) 40%,var(--line));border-left:3.5px solid var(--mid);font-size:var(--fs6);color:var(--tx);line-height:1.5;margin:6px 0}.yy-tblw{overflow-x:auto;margin:6px 0 10px;-webkit-overflow-scrolling:touch}.yy-tbl{width:100%;border-collapse:collapse;font-size:calc(var(--k)*11.5px);min-width:520px}.yy-tbl th,.yy-tbl td{padding:6px 5px;border:1px solid var(--line);text-align:center;line-height:1.3}.yy-tbl th{background:var(--tile);color:var(--sub);font-weight:700}.yy-tbl td:first-child{font-weight:700;background:var(--tile);color:var(--tx);white-space:nowrap}.yy-tbl tr.today td:first-child{background:var(--acc);color:var(--onacc)}.yy-tbl td.g{color:var(--good);font-weight:700;background:color-mix(in srgb,var(--good) 8%,var(--card))}.yy-tbl td.ok{color:var(--acc);font-weight:600}.yy-tbl td.b{color:var(--bad);background:color-mix(in srgb,var(--bad) 7%,var(--card))}.yy-fgrp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}@media(max-width:520px){.yy-fgrp{grid-template-columns:1fr}}.yy-fb{padding:9px 11px;border-radius:12px;border:1px solid var(--line);background:var(--tile)}.yy-fb.g{border-left:3.5px solid var(--good);background:color-mix(in srgb,var(--good) 7%,var(--card))}.yy-fb.b{border-left:3.5px solid var(--bad);background:color-mix(in srgb,var(--bad) 6%,var(--card))}.yy-fb-h{font-size:var(--fs5);font-weight:700;margin-bottom:6px}.yy-fb.g .yy-fb-h{color:var(--good)}.yy-fb.b .yy-fb-h{color:var(--bad)}.yy-chips{display:flex;flex-wrap:wrap;gap:5px}.yy-ch{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:99px;font-size:var(--fs6);font-weight:600;background:var(--card);border:1px solid var(--line);color:var(--tx);font-variant-numeric:tabular-nums}.yy-ch em{font-style:normal;font-weight:700}.yy-fb.g .yy-ch em{color:var(--good)}.yy-fb.b .yy-ch em{color:var(--bad)}.yy-fnote{font-size:var(--fs6);color:var(--sub);margin:4px 0 8px;line-height:1.45}.yy-tbar{display:inline-flex;gap:4px;padding:3px;border-radius:10px;background:var(--tile);border:1px solid var(--line);margin:4px 0 8px}.yy-tb{padding:5px 11px;border-radius:8px;font-size:var(--fs6);font-weight:700;color:var(--sub);cursor:pointer;user-select:none}.yy-tp{display:none}#yytl-d:checked~.yy-tbar label[for="yytl-d"],#yytl-n:checked~.yy-tbar label[for="yytl-n"]{background:var(--acc);color:var(--onacc)}#yytl-d:checked~.yy-tp-d,#yytl-n:checked~.yy-tp-n{display:block}.yy-tbl.sym{min-width:0;width:100%;table-layout:fixed;font-size:calc(var(--k)*11.5px)}.yy-tbl.sym th:first-child,.yy-tbl.sym td:first-child{width:30%;text-align:left;padding:5px 6px;font-variant-numeric:tabular-nums;white-space:nowrap}.yy-tbl.sym th.td-day{background:var(--acc);color:var(--onacc)}.yy-tbl.sym td.col-td{box-shadow:inset 1.5px 0 0 var(--acc),inset -1.5px 0 0 var(--acc)}.yy-tbl.sym td{padding:5px 2px;font-size:var(--fs6)}.yy-tbl.sym td.ok{color:var(--sub);font-weight:600}.yy-rk-p{display:none}#yyrk-u:checked~.yy-tbar label[for="yyrk-u"],#yyrk-d:checked~.yy-tbar label[for="yyrk-d"]{background:var(--acc);color:var(--onacc)}#yyrk-u:checked~.yy-rk-u,#yyrk-d:checked~.yy-rk-d{display:block}.yy-tbl.rktr{min-width:0;width:100%;table-layout:fixed;font-size:calc(var(--k)*10.5px)}.yy-tbl.rktr th:first-child,.yy-tbl.rktr td:first-child{width:19%;text-align:left;padding:5px 4px;white-space:nowrap}.yy-tbl.rktr th.td-day{background:var(--acc);color:var(--onacc)}.yy-tbl.rktr td.col-td{box-shadow:inset 1.5px 0 0 var(--acc),inset -1.5px 0 0 var(--acc)}.yy-tbl.rktr td{padding:5px 2px;line-height:1.25;font-variant-numeric:tabular-nums}.yy-tbl.rktr td small{display:block;font-size:calc(var(--k)*9.5px);color:var(--sub)}.mhl-box{display:flex;flex-direction:column;gap:10px;margin-top:8px}.mhl-next{padding:11px 13px;border-radius:13px;border:1.5px solid color-mix(in srgb,var(--good) 42%,var(--line));background:color-mix(in srgb,var(--good) 9%,var(--card));line-height:1.55}.mhl-next small{display:block;font-size:var(--fs6);font-weight:700;color:var(--good)}.mhl-next b{display:block;font-size:var(--fs4);color:var(--tx);margin:2px 0}.mhl-next span{display:block;font-size:var(--fs6);color:var(--sub)}.mhl-sec{padding:10px 12px;border-radius:12px;background:var(--tile);border:1px solid var(--line)}.mhl-sec.g{border-left:3.5px solid var(--good)}.mhl-sec.b{border-left:3.5px solid var(--bad)}.mhl-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:var(--fs5);font-weight:700;margin-bottom:7px}.mhl-sec.g .mhl-hd{color:var(--good)}.mhl-sec.b .mhl-hd{color:var(--bad)}.mhl-chips{display:flex;flex-wrap:wrap;gap:6px}.mhl-ch{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:99px;font-size:var(--fs6);font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--tx)}.mhl-ch.g{background:color-mix(in srgb,var(--good) 12%,var(--card));border-color:color-mix(in srgb,var(--good) 38%,var(--line));color:var(--good)}.mhl-ch.b{background:color-mix(in srgb,var(--bad) 10%,var(--card));border-color:color-mix(in srgb,var(--bad) 35%,var(--line));color:var(--bad)}.mhl-ch.td{box-shadow:0 0 0 2px var(--acc)}.mhl-empty{font-size:var(--fs6);color:var(--sub)}.s5wk-sec{margin:12px 0 6px;padding:6px 10px;border-left:3.5px solid var(--acc);background:color-mix(in srgb,var(--acc) 7%,transparent);border-radius:0 9px 9px 0;font-size:var(--fs5);font-weight:700;color:var(--tx);display:flex;align-items:center;justify-content:space-between;gap:8px}.s5wk-sec small{font-size:var(--fs6);font-weight:600;color:var(--sub)}.s5wk-tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}@media(max-width:560px){.s5wk-tri{grid-template-columns:1fr}}.s5wk-it{padding:10px 11px;border-radius:12px;background:var(--tile);border:1px solid var(--line);border-top:3px solid var(--acc)}.s5wk-it b{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:var(--fs5);color:var(--tx);margin-bottom:4px}.s5wk-it b em{font-style:normal;font-size:calc(var(--k)*10.5px);padding:1px 7px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--acc);white-space:nowrap}.s5wk-it span{display:block;font-size:var(--fs6);color:var(--tx);line-height:1.55}.s5wk-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}@media(max-width:520px){.s5wk-duo{grid-template-columns:1fr}}.s5wk-box{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card)}.s5wk-box.g{border-left:4px solid var(--good);background:color-mix(in srgb,var(--good) 6%,var(--card))}.s5wk-box.b{border-left:4px solid var(--bad);background:color-mix(in srgb,var(--bad) 5%,var(--card))}.s5wk-bh{font-size:var(--fs5);font-weight:700;margin-bottom:6px}.s5wk-box.g .s5wk-bh{color:var(--good)}.s5wk-box.b .s5wk-bh{color:var(--bad)}.s5wk-li{font-size:var(--fs6);color:var(--tx);line-height:1.55;padding:4px 0;border-bottom:1px dashed var(--line)}.s5wk-li:last-child{border-bottom:0;padding-bottom:0}.s5wk-li b{color:var(--tx)}.s5wk-bd{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.s5wk-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:99px;font-size:var(--fs6);font-weight:600;border:1px solid var(--line);background:var(--tile);color:var(--tx)}.s5wk-chip.red{background:color-mix(in srgb,var(--bad) 10%,var(--card));border-color:color-mix(in srgb,var(--bad) 35%,var(--line));color:var(--bad)}.s5wk-chip.mal{background:color-mix(in srgb,var(--acc) 12%,var(--card));border-color:color-mix(in srgb,var(--acc) 40%,var(--line));color:var(--acc)}.s5wk-now{padding:12px 14px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--acc) 45%,var(--line));background:color-mix(in srgb,var(--acc) 7%,var(--card));margin:6px 0 8px}.s5wk-now-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}.s5wk-now-hd b{font-size:var(--fs4);color:var(--tx)}.s5wk-now-dt{font-size:var(--fs6);font-weight:700;padding:2px 9px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--acc)}.s5wk-now p{margin:4px 0 0;font-size:var(--fs5);color:var(--tx);line-height:1.6}.s5wk-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0 10px}@media(max-width:460px){.s5wk-sum{grid-template-columns:repeat(2,minmax(0,1fr))}}.s5wk-sum.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.s5wk-kv{padding:8px 10px;border-radius:11px;background:var(--tile);border:1px solid var(--line);border-top:2.5px solid var(--acc);min-width:0}.s5wk-kv small{display:block;font-size:var(--fs6);color:var(--sub);line-height:1.3}.s5wk-kv b{display:block;font-size:var(--fs5);font-weight:700;color:var(--tx);margin-top:2px;line-height:1.35;overflow-wrap:break-word}.s5wk-sub{margin:8px 0;padding:10px 12px;border-radius:12px;background:var(--tile);border:1px solid var(--line);border-left:3.5px solid color-mix(in srgb,var(--acc) 55%,var(--line))}.s5wk-sub-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:var(--fs5);font-weight:700;color:var(--tx);margin-bottom:6px;padding-bottom:5px;border-bottom:1px dashed var(--line)}.s5wk-sub-h small{font-size:var(--fs6);font-weight:600;color:var(--sub)}.s5wk-det{margin:8px 0;border-radius:12px;background:var(--tile);border:1px solid var(--line);padding:0 12px}.s5wk-det>summary{padding:10px 0;font-size:var(--fs5);font-weight:700;color:var(--tx);cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}.s5wk-det>summary::-webkit-details-marker{display:none}.s5wk-det>summary:after{content:"▾";font-size:var(--fs4);color:var(--acc);transition:transform .15s}.s5wk-det[open]>summary:after{transform:rotate(180deg)}.s5wk-det[open]>summary{border-bottom:1px dashed var(--line);margin-bottom:8px}.s5wk-det-b{padding-bottom:10px}.syn-p{display:none}#syn-t0:checked~.syn-p0,#syn-t1:checked~.syn-p1,#syn-t2:checked~.syn-p2,#syn-t3:checked~.syn-p3,#syn-t4:checked~.syn-p4,#syn-t5:checked~.syn-p5,#syn-t6:checked~.syn-p6{display:block}.syn-bar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.syn-pill{flex:1 1 auto;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:6px 10px;border-radius:11px;background:var(--tile);border:1.5px solid var(--line);color:var(--tx);font-size:var(--fs6);font-weight:600;cursor:pointer;user-select:none;-webkit-user-select:none}.syn-pill small{font-size:calc(var(--k)*11px);opacity:.72;font-weight:400}#syn-t0:checked~.syn-bar label[for="syn-t0"],#syn-t1:checked~.syn-bar label[for="syn-t1"],#syn-t2:checked~.syn-bar label[for="syn-t2"],#syn-t3:checked~.syn-bar label[for="syn-t3"],#syn-t4:checked~.syn-bar label[for="syn-t4"],#syn-t5:checked~.syn-bar label[for="syn-t5"],#syn-t6:checked~.syn-bar label[for="syn-t6"]{background:var(--acc);color:var(--onacc);border-color:var(--acc);box-shadow:0 2px 8px color-mix(in srgb,var(--acc) 30%,transparent)}.syn-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--acc) 9%,var(--tile));border:1px solid color-mix(in srgb,var(--acc) 22%,var(--line));margin-bottom:10px}.syn-hd b{font-size:var(--fs3);color:var(--tx)}.syn-hd small{font-size:var(--fs6);font-weight:700;padding:2px 9px;border-radius:99px;background:var(--card);color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 30%,var(--line))}.syn-list{display:flex;flex-direction:column;gap:8px}.syn-it{padding:11px 13px;border-radius:13px;background:var(--card);border:1px solid var(--line);border-left:3.5px solid var(--line)}.syn-it.hi{border-left-color:var(--acc);background:color-mix(in srgb,var(--acc) 4%,var(--card))}.syn-it-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.syn-it-tx{font-size:var(--fs4);line-height:1.65;color:var(--tx);flex:1;min-width:0}.syn-wt{flex:none;white-space:nowrap;font-size:calc(var(--k)*11px);font-weight:700;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--acc) 15%,var(--card));color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line))}.syn-src{margin:6px 0 0;padding:0;border:0;background:none}.syn-src>summary{padding:4px 0;font-size:var(--fs6);font-weight:400;color:var(--sub);cursor:pointer}.syn-ev{margin-top:7px;padding-top:6px;border-top:1px dashed var(--line);font-size:var(--fs6);line-height:1.5;color:var(--sub)}.y12-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 10px}.y12-c{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:7px 4px 6px;border-radius:11px;background:var(--tile);border:1.5px solid var(--line);cursor:pointer;text-align:center;user-select:none;-webkit-user-select:none;min-width:0}.y12-c.g{border-top:3px solid var(--good);background:color-mix(in srgb,var(--good) 7%,var(--tile))}.y12-c.b{border-top:3px solid var(--bad);background:color-mix(in srgb,var(--bad) 7%,var(--tile))}.y12-c.n{border-top:3px solid var(--acc)}.y12-c b{font-size:var(--fs5);font-weight:700;color:var(--tx);line-height:1.2}.y12-c small{font-size:calc(var(--k)*10px);font-weight:600;line-height:1.2}.y12-c.g small{color:var(--good)}.y12-c.b small{color:var(--bad)}.y12-c.n small{color:var(--sub)}.y12-dots{display:flex;gap:3px;margin-top:2px}.y12-dots i{width:6px;height:6px;border-radius:50%;display:inline-block}.y12-dots i.g{background:var(--good)}.y12-dots i.n{background:var(--acc)}.y12-dots i.b{background:var(--bad)}.y12-p{display:none}#y12m-0:checked~.y12-p0,#y12m-1:checked~.y12-p1,#y12m-2:checked~.y12-p2,#y12m-3:checked~.y12-p3,#y12m-4:checked~.y12-p4,#y12m-5:checked~.y12-p5,#y12m-6:checked~.y12-p6,#y12m-7:checked~.y12-p7,#y12m-8:checked~.y12-p8,#y12m-9:checked~.y12-p9,#y12m-10:checked~.y12-p10,#y12m-11:checked~.y12-p11{display:block}#y12m-0:checked~.y12-grid label[for="y12m-0"],#y12m-1:checked~.y12-grid label[for="y12m-1"],#y12m-2:checked~.y12-grid label[for="y12m-2"],#y12m-3:checked~.y12-grid label[for="y12m-3"],#y12m-4:checked~.y12-grid label[for="y12m-4"],#y12m-5:checked~.y12-grid label[for="y12m-5"],#y12m-6:checked~.y12-grid label[for="y12m-6"],#y12m-7:checked~.y12-grid label[for="y12m-7"],#y12m-8:checked~.y12-grid label[for="y12m-8"],#y12m-9:checked~.y12-grid label[for="y12m-9"],#y12m-10:checked~.y12-grid label[for="y12m-10"],#y12m-11:checked~.y12-grid label[for="y12m-11"]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card))}
+.v6-row{padding:6px 0;border-bottom:1px dashed color-mix(in srgb,var(--bd) 65%,transparent)}.v6-row:last-child{border-bottom:0}.v6-timing{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.v6-actlist{margin:6px 0 0;padding-left:18px;line-height:1.65}.v6-ev-wrap{overflow-x:auto;margin-top:6px}.v6-ev-tbl{width:100%;border-collapse:collapse;font-size:.84em}.v6-ev-tbl th,.v6-ev-tbl td{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}.v6-ev-tbl th{font-weight:700;opacity:.85}.v6pane{display:none}#v6s2d-0:checked~.v6s2p-0,#v6s2d-1:checked~.v6s2p-1,#v6s2d-2:checked~.v6s2p-2,#v6s2d-3:checked~.v6s2p-3,#v6s2d-4:checked~.v6s2p-4,#v6s2d-5:checked~.v6s2p-5,#v6s3d-0:checked~.v6s3p-0,#v6s3d-1:checked~.v6s3p-1,#v6s3d-2:checked~.v6s3p-2,#v6s3d-3:checked~.v6s3p-3,#v6s3d-4:checked~.v6s3p-4,#v6s3d-5:checked~.v6s3p-5{display:block}#v6s2d-0:checked~.v6bar label[for="v6s2d-0"],#v6s2d-1:checked~.v6bar label[for="v6s2d-1"],#v6s2d-2:checked~.v6bar label[for="v6s2d-2"],#v6s2d-3:checked~.v6bar label[for="v6s2d-3"],#v6s2d-4:checked~.v6bar label[for="v6s2d-4"],#v6s2d-5:checked~.v6bar label[for="v6s2d-5"],#v6s3d-0:checked~.v6bar label[for="v6s3d-0"],#v6s3d-1:checked~.v6bar label[for="v6s3d-1"],#v6s3d-2:checked~.v6bar label[for="v6s3d-2"],#v6s3d-3:checked~.v6bar label[for="v6s3d-3"],#v6s3d-4:checked~.v6bar label[for="v6s3d-4"],#v6s3d-5:checked~.v6bar label[for="v6s3d-5"]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}.v6-ai-box{display:none;margin-top:10px;padding:12px 14px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--acc) 40%,var(--line));background:color-mix(in srgb,var(--acc) 5%,var(--card));line-height:1.68;white-space:normal;font-size:var(--fs5)}.v6-ai-box.show{display:block}.v6-ai-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;padding-bottom:6px;border-bottom:1px dashed color-mix(in srgb,var(--acc) 30%,var(--line));font-weight:700;font-size:var(--fs5);color:var(--tx)}.v6-ai-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:flex-start}.v6-ai-act .v6-ai-btn{box-sizing:border-box;justify-content:center;min-height:40px;margin:0;padding:6px 13px;font-family:inherit;line-height:1.3}.v6-ai-btn{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--tx);text-decoration:none;font-size:var(--fs6);font-weight:600;cursor:pointer}a.v6-ai-btn.pri,button.v6-ai-btn.pri,.v6-ai-btn.pri{background:var(--acc,#8b5a2b)!important;color:var(--onacc,#fff)!important;border-color:var(--acc,#8b5a2b)!important;font-weight:700!important;box-shadow:0 2px 6px color-mix(in srgb,var(--acc,#8b5a2b) 28%,transparent)}.v6-tpl{display:flex;flex-direction:column;gap:9px;margin:8px 0;white-space:normal}.v6-lead{padding:12px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--acc) 30%,var(--line));border-left:4px solid var(--acc);background:color-mix(in srgb,var(--acc) 7%,var(--card));line-height:1.75;font-size:var(--fs4);color:var(--tx)}.v6-lead-tag{display:inline-flex;align-items:center;gap:4px;margin-bottom:5px;padding:2px 8px;border-radius:99px;font-size:var(--fs6);font-weight:700;color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--card))}.v6-pt{padding:11px 13px;border-radius:12px;border:1px solid var(--line);border-left:4px solid color-mix(in srgb,var(--acc) 55%,var(--line));background:var(--card);line-height:1.7;font-size:var(--fs5);color:var(--tx)}.v6-pt.good{border-color:color-mix(in srgb,var(--good) 28%,var(--line));border-left:4px solid var(--good);background:color-mix(in srgb,var(--good) 6%,var(--card))}.v6-pt.warn{border-color:color-mix(in srgb,var(--bad) 28%,var(--line));border-left:4px solid var(--bad);background:color-mix(in srgb,var(--bad) 5%,var(--card))}.v6-pt-h{display:flex;align-items:center;gap:6px;font-weight:700;margin-bottom:4px;font-size:var(--fs4);color:var(--tx);line-height:1.35}.v6-pt.good .v6-pt-h{color:var(--good)}.v6-pt.warn .v6-pt-h{color:var(--bad)}.v6-pt-b{color:var(--tx);line-height:1.72}.v6-rule{padding:12px 14px;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--acc) 42%,var(--line));background:color-mix(in srgb,var(--acc) 9%,var(--card));line-height:1.72;font-size:var(--fs5);color:var(--tx)}.v6-rule .v6-pt-h{color:var(--acc)}.v6-ev{display:inline;font-size:.92em;font-weight:400;color:var(--sub)}.v6-ev.pos{color:var(--good)}.v6-ev.neg{color:var(--bad)}.v6-ev.neu{color:var(--acc)}.aih-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0 12px;border-bottom:1px solid var(--line);margin-bottom:12px}.aih-hd b{font-size:var(--fs2);font-weight:700;color:var(--tx);letter-spacing:.01em}.aih-hd a{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:6px 12px;border-radius:99px;background:var(--tile);border:1px solid var(--line);color:var(--tx);font-size:var(--fs6);font-weight:600;text-decoration:none;white-space:nowrap}.aih-ctx{padding:13px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);border-left:3.5px solid var(--acc);margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.08)}.aih-ctx-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.aih-ctx-who{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;min-width:0}.aih-ctx-who b{font-size:var(--fs3);font-weight:700;color:var(--tx)}.aih-age{display:inline-block;padding:2px 9px;border-radius:99px;background:var(--acc2);color:var(--acc);font-size:var(--fs6);font-weight:700}.aih-st{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;font-size:var(--fs6);font-weight:700;text-decoration:none;white-space:nowrap}.aih-st.ok{background:color-mix(in srgb,var(--good) 15%,var(--card));color:var(--good);border:1px solid color-mix(in srgb,var(--good) 32%,var(--line))}.aih-st.no{background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 32%,var(--line))}.aih-ctx-sub{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:var(--fs6);color:var(--sub);line-height:1.5}.aih-r{display:none!important;position:absolute!important;opacity:0!important;width:0!important;height:0!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important}.aih-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border-radius:14px;background:var(--tile);border:1px solid var(--line);margin-bottom:12px}body.pro .aih-tabs.has3{grid-template-columns:repeat(3,minmax(0,1fr))}body:not(.pro) label[for="aih-m2"],body:not(.pro) .aih-p2,body:not(.pro) label[for="aih-m3"],body:not(.pro) .aih-p3{display:none!important}.aih-tb{display:flex;align-items:center;justify-content:center;gap:4px;text-align:center;min-height:44px;padding:8px 6px;border-radius:10px;background:transparent;border:1px solid transparent;color:var(--sub);font-size:var(--fs6);font-weight:700;cursor:pointer;line-height:1.25;user-select:none;-webkit-user-select:none}#aih-m0:checked~.aih-tabs label[for="aih-m0"],#aih-m1:checked~.aih-tabs label[for="aih-m1"],#aih-m2:checked~.aih-tabs label[for="aih-m2"],#aih-m3:checked~.aih-tabs label[for="aih-m3"]{background:var(--acc);color:var(--onacc);box-shadow:0 2px 8px rgba(0,0,0,.18)}.aih-p{display:none}#aih-m0:checked~.aih-p0,#aih-m1:checked~.aih-p1,#aih-m2:checked~.aih-p2,#aih-m3:checked~.aih-p3{display:block}.ct-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:4px;border-radius:14px;background:var(--tile);border:1px solid var(--line);margin:10px 0 12px}.ct-tb{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:8px 6px;border:0;border-radius:10px;background:transparent;color:var(--sub);font-family:inherit;font-size:var(--fs5);font-weight:700;cursor:pointer;text-align:center;user-select:none;-webkit-user-select:none;-webkit-appearance:none;appearance:none}.ct-tb.on{background:var(--acc);color:var(--onacc);box-shadow:0 2px 8px rgba(0,0,0,.16)}.ct-p{display:none;contain:layout style}.ct-p.on{display:block}.ct-tblw{overflow-x:auto;margin:6px 0 10px}.ct-talk{padding:11px 13px;border-radius:12px;background:color-mix(in srgb,var(--acc) 8%,var(--tile));border:1px solid color-mix(in srgb,var(--acc) 32%,var(--line));border-left:4px solid var(--acc);margin:0 0 12px}.ct-talk-h{font-size:var(--fs5);font-weight:700;color:var(--acc);margin-bottom:5px}.ct-talk-i{font-size:var(--fs5);line-height:1.62;color:var(--tx);margin:3px 0}.ct-tbl{width:100%;border-collapse:collapse;font-size:var(--fs6);min-width:520px}.ct-tbl th,.ct-tbl td{padding:6px 7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.45}.ct-tbl th{background:var(--tile);color:var(--sub);font-weight:700;white-space:nowrap}.ct-b{display:inline-block;padding:1px 6px;border-radius:99px;font-size:calc(var(--k)*10.5px);font-weight:700;margin:1px 2px 1px 0;white-space:nowrap;border:1px solid var(--line);background:var(--tile);color:var(--tx)}.ct-b.g{background:color-mix(in srgb,var(--good) 14%,var(--card));border-color:color-mix(in srgb,var(--good) 38%,var(--line));color:var(--good)}.ct-b.b{background:color-mix(in srgb,var(--bad) 12%,var(--card));border-color:color-mix(in srgb,var(--bad) 35%,var(--line));color:var(--bad)}.ct-b.a{background:color-mix(in srgb,var(--acc) 14%,var(--card));border-color:color-mix(in srgb,var(--acc) 38%,var(--line));color:var(--acc)}.ct-l4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}@media(max-width:460px){.ct-l4{grid-template-columns:1fr}}.ct-note{font-size:var(--fs6);color:var(--sub);line-height:1.45;margin:6px 2px 0}.ta-vbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:4px;border-radius:13px;background:var(--tile);border:1px solid var(--line);margin:10px 0 12px}.ta-vb{display:flex;align-items:center;justify-content:center;min-height:40px;padding:7px 4px;border:0;border-radius:9px;background:transparent;color:var(--sub);font-family:inherit;font-size:var(--fs6);font-weight:700;line-height:1.25;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-appearance:none;appearance:none}.ta-vb.on{background:var(--acc);color:var(--onacc);box-shadow:0 2px 6px rgba(0,0,0,.14)}.ta-vp{display:none;contain:layout style}.ta-vp.on{display:block}.ta-wrap{display:flex;flex-direction:column;gap:10px}.ta-ov{display:flex;flex-direction:column;gap:7px;margin-top:6px}.ta-ovstrip{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--acc) 8%,var(--tile));border:1px solid color-mix(in srgb,var(--acc) 28%,var(--line))}.ta-ovstrip-h{font-size:var(--fs5);font-weight:700;color:var(--acc);margin-bottom:6px}.ta-ovr{display:flex;align-items:baseline;gap:6px;padding:5px 0;border-top:1px dashed var(--line);font-size:var(--fs5);line-height:1.5;color:var(--tx)}.ta-ovr:first-of-type{border-top:0;padding-top:0}.ta-ovr b{color:var(--tx)}.ta-cats{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}.ta-cat{flex:1 1 auto;min-height:36px;padding:6px 10px;border-radius:99px;border:1px solid var(--line);background:var(--tile);color:var(--sub);font-family:inherit;font-size:var(--fs6);font-weight:700;cursor:pointer;white-space:nowrap;-webkit-appearance:none;appearance:none}.ta-cat.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}.ta-stage{display:flex;flex-direction:column;gap:8px;contain:layout style}.ta-it{padding:11px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line)}.ta-it.g{border-left-color:var(--good);background:color-mix(in srgb,var(--good) 4%,var(--card))}.ta-it.b{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 4%,var(--card))}.ta-it.m{border-left-color:var(--acc)}.ta-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-bottom:5px}.ta-t{font-size:var(--fs4);font-weight:700;color:var(--tx);line-height:1.4;margin-bottom:3px}.ta-s{font-size:var(--fs5);line-height:1.62;color:var(--tx)}.ta-dt{margin-top:4px;font-size:var(--fs6);color:var(--sub);line-height:1.45}.ta-why{margin-top:7px;padding-top:6px;border-top:1px dashed var(--line)}.ta-why>summary{font-size:var(--fs6);font-weight:600;color:var(--acc);cursor:pointer;list-style:none}.ta-why>summary::-webkit-details-marker{display:none}.ta-why-b{margin-top:5px;font-size:var(--fs6);color:var(--sub);line-height:1.55}.v6-m-g{display:inline-block;padding:1px 7px;border-radius:99px;background:color-mix(in srgb,var(--good) 14%,var(--card));color:var(--good);font-weight:700;margin-right:4px}.v6-m-w{display:inline-block;padding:1px 7px;border-radius:99px;background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad);font-weight:700;margin-right:4px}.aih-prog{margin:8px 0 10px;padding:10px 12px;border-radius:12px;background:var(--tile);border:1px solid var(--line)}.aih-prog-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:var(--fs6);font-weight:700;color:var(--tx);margin-bottom:6px}.aih-prog-bar{height:8px;border-radius:99px;background:color-mix(in srgb,var(--line) 75%,transparent);overflow:hidden}.aih-prog-fill{height:100%;border-radius:99px;background:var(--acc);transition:width .3s ease}.aih-cal-box{padding:10px 12px;border-radius:12px;background:var(--tile);border:1px solid var(--line);margin-bottom:10px;font-size:var(--fs6);line-height:1.6}.aih-cal-box b{display:block;font-size:var(--fs5);color:var(--tx);margin-bottom:4px}.aih-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 14px;box-shadow:0 2px 12px rgba(0,0,0,.07)}.aih-card h2{margin:0 0 4px;font-size:var(--fs3);font-weight:700;color:var(--tx);line-height:1.35}.aih-note{font-size:var(--fs6);color:var(--sub);line-height:1.55;margin:0 0 12px}.aih-lbl{font-size:var(--fs6);font-weight:700;color:var(--tx3);margin:0 0 7px}.aih-chips{display:flex;flex-direction:column;gap:7px;margin:0 0 12px}.aih-ch{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:10px 12px;border-radius:12px;background:var(--tile);border:1px solid var(--line);color:var(--tx);font-size:var(--fs5);font-weight:400;line-height:1.45;cursor:pointer;font-family:inherit;text-align:left;-webkit-appearance:none;appearance:none}.aih-ch:active{background:var(--acc2);border-color:var(--acc)}.aih-ch span:not(.aih-tag){flex:1;min-width:0}.aih-ch em{flex:none;font-style:normal;color:var(--acc);font-weight:700;font-size:var(--fs4)}.aih-qhd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;flex-wrap:wrap}.aih-qhd .aih-lbl{margin:0}.aih-rot{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:99px;background:var(--tile);border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line));color:var(--acc);font-size:var(--fs6);font-weight:700;font-family:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}.aih-rot:active{background:var(--acc2)}.aih-cats{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin:0 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.aih-cats::-webkit-scrollbar{display:none}.aih-cat{flex:none;padding:6px 11px;border-radius:99px;background:var(--tile);border:1px solid var(--line);color:var(--sub);font-size:var(--fs6);font-weight:600;font-family:inherit;cursor:pointer;white-space:nowrap;-webkit-appearance:none;appearance:none}.aih-cat.on{background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:700}.aih-hint{font-size:var(--fs6);color:var(--acc);margin:0 0 8px;line-height:1.45}.aih-tag{flex:0 0 auto;display:inline-block;padding:2px 7px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--sub);font-size:calc(var(--k)*10.5px);font-weight:700;white-space:nowrap}.aih-inp{display:block;width:100%;box-sizing:border-box;min-height:88px;padding:11px 13px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg2);color:var(--tx);font-size:var(--fs4);font-family:inherit;line-height:1.55;resize:vertical;-webkit-appearance:none;appearance:none}.aih-inp::placeholder{color:var(--tx3)}.aih-inp:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2)}.aih-go{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;margin-top:12px;padding:11px 16px;border-radius:14px;border:0;background:var(--acc);color:var(--onacc);font-size:var(--fs4);font-weight:700;font-family:inherit;cursor:pointer;text-decoration:none;box-sizing:border-box;-webkit-appearance:none;appearance:none;box-shadow:0 4px 12px color-mix(in srgb,var(--acc) 26%,transparent)}.aih-go:active{opacity:.88;transform:scale(.99)}.aih-qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}.aih-m3grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 12px}.aih-m3it{padding:10px 8px;border-radius:12px;background:var(--tile);border:1px solid var(--line);text-align:center}.aih-m3it.g{border-top:3px solid var(--good);background:color-mix(in srgb,var(--good) 7%,var(--tile))}.aih-m3it.b{border-top:3px solid var(--bad);background:color-mix(in srgb,var(--bad) 7%,var(--tile))}.aih-m3it.n{border-top:3px solid var(--acc)}.aih-m3it small{display:block;font-size:var(--fs6);color:var(--sub)}.aih-m3it b{display:block;font-size:var(--fs5);font-weight:700;color:var(--tx);margin:2px 0}.aih-m3it em{display:block;font-style:normal;font-size:calc(var(--k)*10.5px);color:var(--tx3)}.aih-qit{padding:10px 11px;border-radius:12px;background:var(--tile);border:1px solid var(--line)}.aih-qit b{display:block;font-size:var(--fs5);font-weight:700;color:var(--acc)}.aih-qit small{display:block;font-size:var(--fs6);color:var(--sub);margin-top:2px}.aih-sel{display:block;width:100%;box-sizing:border-box;min-height:46px;padding:10px 13px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg2);color:var(--tx);font-size:var(--fs4);font-family:inherit;margin:0 0 4px}.aih-meta{margin-top:9px;text-align:center;font-size:var(--fs6);color:var(--tx3)}#aih-m0:checked~.aih-p0.aih-chat{display:flex;flex-direction:column;min-height:calc(100vh - 330px)}.aih-turn{margin:0 0 18px;scroll-margin:14px 0 200px}.aih-q{width:fit-content;max-width:86%;box-sizing:border-box;margin:0 0 8px auto;padding:10px 14px;border-radius:16px 16px 4px 16px;background:var(--acc);color:var(--onacc);font-size:var(--fs5);line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.aih-turn>.v6-ai-box{margin-top:0;border-radius:4px 16px 16px 16px;overflow-wrap:anywhere}.aih-next{margin:10px 0 56px}.aih-next .aih-chips{margin:0}.aih-steps{list-style:none;margin:0;padding:0;font-size:var(--fs5);line-height:1.8;color:var(--tx3)}.aih-steps li.ok{color:var(--sub)}.aih-steps li.on{color:var(--tx);font-weight:600}.aih-sec{font-weight:400;color:var(--sub)}.aih-bar{position:sticky;bottom:calc(max(env(safe-area-inset-bottom), var(--s7sab, 0px)) + 64px);z-index:4;margin-top:auto;padding:9px 10px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 -2px 14px rgba(0,0,0,.14)}.aih-bar-top{display:none;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 8px}.aih-chat.has .aih-bar-top{display:flex}.aih-chat.has:not(.sug) #s7-chat-start{display:none}#s7-chat-start{margin-bottom:12px}.aih-bar-row{display:flex;align-items:flex-end;gap:8px}.aih-bar .aih-inp{flex:1;min-width:0;width:auto;min-height:46px;max-height:132px;padding:10px 12px;resize:none}.aih-bar .aih-go{flex:none;width:auto;min-width:64px;min-height:46px;margin:0;padding:8px 16px}.aih-warn{font-size:var(--fs6);color:var(--bad);line-height:1.5}.aih-warn:not(:empty){margin-bottom:6px}body.pin.aihc .totop{bottom:calc(max(env(safe-area-inset-bottom), var(--s7sab, 0px)) + 190px)}@media(min-width:720px){body.aihc .totop{right:max(12px, calc((100% - var(--wmax,600px)) / 2 - 56px))}}.s7print .aih-bar{display:none}.e2-card{margin-top:10px}.e2-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}.e2-hd b{font-size:var(--fs3);font-weight:700;color:var(--tx)}.e2-bdg{display:inline-flex;align-items:center;padding:2px 8px;border-radius:99px;font-size:var(--fs6);font-weight:700;background:var(--acc2);color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 30%,var(--line));white-space:nowrap}.e2-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}@media(max-width:520px){.e2-grid{grid-template-columns:1fr}}.e2-col{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card)}.e2-col.do{border-left:4px solid var(--good);background:color-mix(in srgb,var(--good) 6%,var(--card))}.e2-col.no{border-left:4px solid var(--bad);background:color-mix(in srgb,var(--bad) 5%,var(--card))}.e2-ch{font-size:var(--fs5);font-weight:700;margin-bottom:6px}.e2-col.do .e2-ch{color:var(--good)}.e2-col.no .e2-ch{color:var(--bad)}.e2-it{font-size:var(--fs5);line-height:1.6;color:var(--tx);padding:5px 0;border-bottom:1px dashed var(--line)}.e2-it:last-child{border-bottom:0;padding-bottom:0}.e2-it-top{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:2px}.e2-tri{margin-top:8px;padding:9px 11px;border-radius:11px;background:var(--tile);border:1px solid var(--line);font-size:var(--fs6);line-height:1.6;color:var(--tx)}.e2-tri b{color:var(--acc);font-weight:700}.e2-val{margin-top:8px;padding:9px 11px;border-radius:11px;background:color-mix(in srgb,var(--acc) 7%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 30%,var(--line));font-size:var(--fs5);line-height:1.6;color:var(--tx)}.yy-hero{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:15px;border:1.5px solid var(--line);background:var(--tile);margin:4px 0 10px}.yy-hero.g{border-color:color-mix(in srgb,var(--good) 45%,var(--line));background:color-mix(in srgb,var(--good) 10%,var(--card))}.yy-hero.ok{border-color:color-mix(in srgb,var(--acc) 45%,var(--line));background:color-mix(in srgb,var(--acc) 9%,var(--card))}.yy-hero.b{border-color:color-mix(in srgb,var(--bad) 45%,var(--line));background:color-mix(in srgb,var(--bad) 9%,var(--card))}.yy-ic{flex:none;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:var(--fs1);background:var(--card);border:1px solid var(--line)}.yy-hero.g .yy-ic{border-color:color-mix(in srgb,var(--good) 45%,var(--line))}.yy-hero.ok .yy-ic{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}.yy-hero.b .yy-ic{border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}.yy-ht{flex:1;min-width:0}.yy-ht small{display:block;font-size:var(--fs6);color:var(--sub);line-height:1.35}.yy-ht b{display:block;font-size:var(--fs2);font-weight:700;color:var(--tx);line-height:1.3;margin:1px 0 2px}.yy-hero.g .yy-ht b{color:var(--good)}.yy-hero.ok .yy-ht b{color:var(--acc)}.yy-hero.b .yy-ht b{color:var(--bad)}.yy-ht span{display:block;font-size:var(--fs5);color:var(--tx);line-height:1.5}.yy-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}.yy-st{padding:9px 11px;border-radius:12px;background:var(--tile);border:1px solid var(--line);min-width:0}.yy-st small{display:block;font-size:var(--fs6);color:var(--sub);line-height:1.3}.yy-st b{display:block;font-size:var(--fs4);font-weight:700;color:var(--tx);margin:2px 0 1px;line-height:1.3}.yy-st b.g{color:var(--good)}.yy-st b.w{color:var(--mid)}.yy-st b.b{color:var(--bad)}.yy-st span{display:block;font-size:var(--fs6);color:var(--tx3);line-height:1.4}.yy-sh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 7px;padding-top:10px;border-top:1px dashed var(--line);font-size:var(--fs4);font-weight:700;color:var(--tx)}.yy-sh small{font-size:var(--fs6);font-weight:600;color:var(--sub)}.yy-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 8px}@media(max-width:360px){.yy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}.yy-c{position:relative;padding:8px 5px 7px;border-radius:11px;background:var(--tile);border:1px solid var(--line);text-align:center;min-width:0}.yy-c.g{border-top:3px solid var(--good);background:color-mix(in srgb,var(--good) 7%,var(--tile))}.yy-c.ok{border-top:3px solid var(--acc);background:color-mix(in srgb,var(--acc) 6%,var(--tile))}.yy-c.b{border-top:3px solid var(--bad);background:color-mix(in srgb,var(--bad) 7%,var(--tile))}.yy-c.on{box-shadow:0 0 0 2px var(--acc);transform:translateY(-1px)}.yy-c .yy-t{display:block;font-size:calc(var(--k)*10.5px);color:var(--sub);line-height:1.25;font-variant-numeric:tabular-nums}.yy-c b{display:block;font-size:var(--fs5);font-weight:700;color:var(--tx);margin:3px 0 1px;line-height:1.2}.yy-c.g b{color:var(--good)}.yy-c.ok b{color:var(--acc)}.yy-c.b b{color:var(--bad)}.yy-c em{display:block;font-style:normal;font-size:calc(var(--k)*10.5px);color:var(--tx3);line-height:1.2}.yy-nowb{display:inline-block;margin-top:3px;padding:1px 6px;border-radius:99px;background:var(--acc);color:var(--onacc);font-size:calc(var(--k)*9.5px);font-weight:700}.yy-leg{display:flex;flex-wrap:wrap;gap:6px 12px;margin:4px 0 2px;font-size:var(--fs6);color:var(--sub)}.yy-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:0}.yy-dot.g{background:var(--good)}.yy-dot.ok{background:var(--acc)}.yy-dot.b{background:var(--bad)}.yy-rk4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:6px 0 8px}.yy-rki{padding:10px 11px;border-radius:12px;background:var(--tile);border:1px solid var(--line);border-left:3.5px solid var(--good)}.yy-rki.on{background:color-mix(in srgb,var(--good) 12%,var(--card));border-color:color-mix(in srgb,var(--good) 50%,var(--line));box-shadow:0 0 0 1.5px var(--good)}.yy-rki small{display:block;font-size:var(--fs6);color:var(--sub);font-weight:600}.yy-rki b{display:block;font-size:var(--fs4);font-weight:700;color:var(--tx);margin-top:2px;font-variant-numeric:tabular-nums}.yy-rki .yy-live{display:inline-block;margin-top:4px;padding:1px 7px;border-radius:99px;background:var(--good);color:var(--onacc);font-size:calc(var(--k)*10.5px);font-weight:700}.yy-warn{padding:8px 11px;border-radius:10px;background:color-mix(in srgb,var(--mid) 13%,var(--card));border:1px solid color-mix(in srgb,var(--mid) 40%,var(--line));border-left:3.5px solid var(--mid);font-size:var(--fs6);color:var(--tx);line-height:1.5;margin:6px 0}.yy-tblw{overflow-x:auto;margin:6px 0 10px;-webkit-overflow-scrolling:touch}.yy-tbl{width:100%;border-collapse:collapse;font-size:calc(var(--k)*11.5px);min-width:520px}.yy-tbl th,.yy-tbl td{padding:6px 5px;border:1px solid var(--line);text-align:center;line-height:1.3}.yy-tbl th{background:var(--tile);color:var(--sub);font-weight:700}.yy-tbl td:first-child{font-weight:700;background:var(--tile);color:var(--tx);white-space:nowrap}.yy-tbl tr.today td:first-child{background:var(--acc);color:var(--onacc)}.yy-tbl td.g{color:var(--good);font-weight:700;background:color-mix(in srgb,var(--good) 8%,var(--card))}.yy-tbl td.ok{color:var(--acc);font-weight:600}.yy-tbl td.b{color:var(--bad);background:color-mix(in srgb,var(--bad) 7%,var(--card))}.yy-fgrp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}@media(max-width:520px){.yy-fgrp{grid-template-columns:1fr}}.yy-fb{padding:9px 11px;border-radius:12px;border:1px solid var(--line);background:var(--tile)}.yy-fb.g{border-left:3.5px solid var(--good);background:color-mix(in srgb,var(--good) 7%,var(--card))}.yy-fb.b{border-left:3.5px solid var(--bad);background:color-mix(in srgb,var(--bad) 6%,var(--card))}.yy-fb-h{font-size:var(--fs5);font-weight:700;margin-bottom:6px}.yy-fb.g .yy-fb-h{color:var(--good)}.yy-fb.b .yy-fb-h{color:var(--bad)}.yy-chips{display:flex;flex-wrap:wrap;gap:5px}.yy-ch{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:99px;font-size:var(--fs6);font-weight:600;background:var(--card);border:1px solid var(--line);color:var(--tx);font-variant-numeric:tabular-nums}.yy-ch em{font-style:normal;font-weight:700}.yy-fb.g .yy-ch em{color:var(--good)}.yy-fb.b .yy-ch em{color:var(--bad)}.yy-fnote{font-size:var(--fs6);color:var(--sub);margin:4px 0 8px;line-height:1.45}.yy-tbar{display:inline-flex;gap:4px;padding:3px;border-radius:10px;background:var(--tile);border:1px solid var(--line);margin:4px 0 8px}.yy-tb{padding:5px 11px;border-radius:8px;font-size:var(--fs6);font-weight:700;color:var(--sub);cursor:pointer;user-select:none}.yy-tp{display:none}#yytl-d:checked~.yy-tbar label[for="yytl-d"],#yytl-n:checked~.yy-tbar label[for="yytl-n"]{background:var(--acc);color:var(--onacc)}#yytl-d:checked~.yy-tp-d,#yytl-n:checked~.yy-tp-n{display:block}.yy-tbl.sym{min-width:0;width:100%;table-layout:fixed;font-size:calc(var(--k)*11.5px)}.yy-tbl.sym th:first-child,.yy-tbl.sym td:first-child{width:30%;text-align:left;padding:5px 6px;font-variant-numeric:tabular-nums;white-space:nowrap}.yy-tbl.sym th.td-day{background:var(--acc);color:var(--onacc)}.yy-tbl.sym td.col-td{box-shadow:inset 1.5px 0 0 var(--acc),inset -1.5px 0 0 var(--acc)}.yy-tbl.sym td{padding:5px 2px;font-size:var(--fs6)}.yy-tbl.sym td.ok{color:var(--sub);font-weight:600}.yy-rk-p{display:none}#yyrk-u:checked~.yy-tbar label[for="yyrk-u"],#yyrk-d:checked~.yy-tbar label[for="yyrk-d"]{background:var(--acc);color:var(--onacc)}#yyrk-u:checked~.yy-rk-u,#yyrk-d:checked~.yy-rk-d{display:block}.yy-tbl.rktr{min-width:0;width:100%;table-layout:fixed;font-size:calc(var(--k)*10.5px)}.yy-tbl.rktr th:first-child,.yy-tbl.rktr td:first-child{width:19%;text-align:left;padding:5px 4px;white-space:nowrap}.yy-tbl.rktr th.td-day{background:var(--acc);color:var(--onacc)}.yy-tbl.rktr td.col-td{box-shadow:inset 1.5px 0 0 var(--acc),inset -1.5px 0 0 var(--acc)}.yy-tbl.rktr td{padding:5px 2px;line-height:1.25;font-variant-numeric:tabular-nums}.yy-tbl.rktr td small{display:block;font-size:calc(var(--k)*9.5px);color:var(--sub)}.mhl-box{display:flex;flex-direction:column;gap:10px;margin-top:8px}.mhl-next{padding:11px 13px;border-radius:13px;border:1.5px solid color-mix(in srgb,var(--good) 42%,var(--line));background:color-mix(in srgb,var(--good) 9%,var(--card));line-height:1.55}.mhl-next small{display:block;font-size:var(--fs6);font-weight:700;color:var(--good)}.mhl-next b{display:block;font-size:var(--fs4);color:var(--tx);margin:2px 0}.mhl-next span{display:block;font-size:var(--fs6);color:var(--sub)}.mhl-sec{padding:10px 12px;border-radius:12px;background:var(--tile);border:1px solid var(--line)}.mhl-sec.g{border-left:3.5px solid var(--good)}.mhl-sec.b{border-left:3.5px solid var(--bad)}.mhl-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:var(--fs5);font-weight:700;margin-bottom:7px}.mhl-sec.g .mhl-hd{color:var(--good)}.mhl-sec.b .mhl-hd{color:var(--bad)}.mhl-chips{display:flex;flex-wrap:wrap;gap:6px}.mhl-ch{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:99px;font-size:var(--fs6);font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--tx)}.mhl-ch.g{background:color-mix(in srgb,var(--good) 12%,var(--card));border-color:color-mix(in srgb,var(--good) 38%,var(--line));color:var(--good)}.mhl-ch.b{background:color-mix(in srgb,var(--bad) 10%,var(--card));border-color:color-mix(in srgb,var(--bad) 35%,var(--line));color:var(--bad)}.mhl-ch.td{box-shadow:0 0 0 2px var(--acc)}.mhl-empty{font-size:var(--fs6);color:var(--sub)}.s5wk-sec{margin:12px 0 6px;padding:6px 10px;border-left:3.5px solid var(--acc);background:color-mix(in srgb,var(--acc) 7%,transparent);border-radius:0 9px 9px 0;font-size:var(--fs5);font-weight:700;color:var(--tx);display:flex;align-items:center;justify-content:space-between;gap:8px}.s5wk-sec small{font-size:var(--fs6);font-weight:600;color:var(--sub)}.s5wk-tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}@media(max-width:560px){.s5wk-tri{grid-template-columns:1fr}}.s5wk-it{padding:10px 11px;border-radius:12px;background:var(--tile);border:1px solid var(--line);border-top:3px solid var(--acc)}.s5wk-it b{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:var(--fs5);color:var(--tx);margin-bottom:4px}.s5wk-it b em{font-style:normal;font-size:calc(var(--k)*10.5px);padding:1px 7px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--acc);white-space:nowrap}.s5wk-it span{display:block;font-size:var(--fs6);color:var(--tx);line-height:1.55}.s5wk-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}@media(max-width:520px){.s5wk-duo{grid-template-columns:1fr}}.s5wk-box{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card)}.s5wk-box.g{border-left:4px solid var(--good);background:color-mix(in srgb,var(--good) 6%,var(--card))}.s5wk-box.b{border-left:4px solid var(--bad);background:color-mix(in srgb,var(--bad) 5%,var(--card))}.s5wk-bh{font-size:var(--fs5);font-weight:700;margin-bottom:6px}.s5wk-box.g .s5wk-bh{color:var(--good)}.s5wk-box.b .s5wk-bh{color:var(--bad)}.s5wk-li{font-size:var(--fs6);color:var(--tx);line-height:1.55;padding:4px 0;border-bottom:1px dashed var(--line)}.s5wk-li:last-child{border-bottom:0;padding-bottom:0}.s5wk-li b{color:var(--tx)}.s5wk-bd{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.s5wk-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:99px;font-size:var(--fs6);font-weight:600;border:1px solid var(--line);background:var(--tile);color:var(--tx)}.s5wk-chip.red{background:color-mix(in srgb,var(--bad) 10%,var(--card));border-color:color-mix(in srgb,var(--bad) 35%,var(--line));color:var(--bad)}.s5wk-chip.mal{background:color-mix(in srgb,var(--acc) 12%,var(--card));border-color:color-mix(in srgb,var(--acc) 40%,var(--line));color:var(--acc)}.s5wk-now{padding:12px 14px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--acc) 45%,var(--line));background:color-mix(in srgb,var(--acc) 7%,var(--card));margin:6px 0 8px}.s5wk-now-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}.s5wk-now-hd b{font-size:var(--fs4);color:var(--tx)}.s5wk-now-dt{font-size:var(--fs6);font-weight:700;padding:2px 9px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--acc)}.s5wk-now p{margin:4px 0 0;font-size:var(--fs5);color:var(--tx);line-height:1.6}.s5wk-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0 10px}@media(max-width:460px){.s5wk-sum{grid-template-columns:repeat(2,minmax(0,1fr))}}.s5wk-sum.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.s5wk-kv{padding:8px 10px;border-radius:11px;background:var(--tile);border:1px solid var(--line);border-top:2.5px solid var(--acc);min-width:0}.s5wk-kv small{display:block;font-size:var(--fs6);color:var(--sub);line-height:1.3}.s5wk-kv b{display:block;font-size:var(--fs5);font-weight:700;color:var(--tx);margin-top:2px;line-height:1.35;overflow-wrap:break-word}.s5wk-sub{margin:8px 0;padding:10px 12px;border-radius:12px;background:var(--tile);border:1px solid var(--line);border-left:3.5px solid color-mix(in srgb,var(--acc) 55%,var(--line))}.s5wk-sub-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:var(--fs5);font-weight:700;color:var(--tx);margin-bottom:6px;padding-bottom:5px;border-bottom:1px dashed var(--line)}.s5wk-sub-h small{font-size:var(--fs6);font-weight:600;color:var(--sub)}.s5wk-det{margin:8px 0;border-radius:12px;background:var(--tile);border:1px solid var(--line);padding:0 12px}.s5wk-det>summary{padding:10px 0;font-size:var(--fs5);font-weight:700;color:var(--tx);cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}.s5wk-det>summary::-webkit-details-marker{display:none}.s5wk-det>summary:after{content:"▾";font-size:var(--fs4);color:var(--acc);transition:transform .15s}.s5wk-det[open]>summary:after{transform:rotate(180deg)}.s5wk-det[open]>summary{border-bottom:1px dashed var(--line);margin-bottom:8px}.s5wk-det-b{padding-bottom:10px}.syn-p{display:none}#syn-t0:checked~.syn-p0,#syn-t1:checked~.syn-p1,#syn-t2:checked~.syn-p2,#syn-t3:checked~.syn-p3,#syn-t4:checked~.syn-p4,#syn-t5:checked~.syn-p5,#syn-t6:checked~.syn-p6{display:block}.syn-bar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.syn-pill{flex:1 1 auto;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:6px 10px;border-radius:11px;background:var(--tile);border:1.5px solid var(--line);color:var(--tx);font-size:var(--fs6);font-weight:600;cursor:pointer;user-select:none;-webkit-user-select:none}.syn-pill small{font-size:calc(var(--k)*11px);opacity:.72;font-weight:400}#syn-t0:checked~.syn-bar label[for="syn-t0"],#syn-t1:checked~.syn-bar label[for="syn-t1"],#syn-t2:checked~.syn-bar label[for="syn-t2"],#syn-t3:checked~.syn-bar label[for="syn-t3"],#syn-t4:checked~.syn-bar label[for="syn-t4"],#syn-t5:checked~.syn-bar label[for="syn-t5"],#syn-t6:checked~.syn-bar label[for="syn-t6"]{background:var(--acc);color:var(--onacc);border-color:var(--acc);box-shadow:0 2px 8px color-mix(in srgb,var(--acc) 30%,transparent)}.syn-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--acc) 9%,var(--tile));border:1px solid color-mix(in srgb,var(--acc) 22%,var(--line));margin-bottom:10px}.syn-hd b{font-size:var(--fs3);color:var(--tx)}.syn-hd small{font-size:var(--fs6);font-weight:700;padding:2px 9px;border-radius:99px;background:var(--card);color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 30%,var(--line))}.syn-list{display:flex;flex-direction:column;gap:8px}.syn-it{padding:11px 13px;border-radius:13px;background:var(--card);border:1px solid var(--line);border-left:3.5px solid var(--line)}.syn-it.hi{border-left-color:var(--acc);background:color-mix(in srgb,var(--acc) 4%,var(--card))}.syn-it-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.syn-it-tx{font-size:var(--fs4);line-height:1.65;color:var(--tx);flex:1;min-width:0}.syn-wt{flex:none;white-space:nowrap;font-size:calc(var(--k)*11px);font-weight:700;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--acc) 15%,var(--card));color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line))}.syn-src{margin:6px 0 0;padding:0;border:0;background:none}.syn-src>summary{padding:4px 0;font-size:var(--fs6);font-weight:400;color:var(--sub);cursor:pointer}.syn-ev{margin-top:7px;padding-top:6px;border-top:1px dashed var(--line);font-size:var(--fs6);line-height:1.5;color:var(--sub)}.y12-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 10px}.y12-c{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:7px 4px 6px;border-radius:11px;background:var(--tile);border:1.5px solid var(--line);cursor:pointer;text-align:center;user-select:none;-webkit-user-select:none;min-width:0}.y12-c.g{border-top:3px solid var(--good);background:color-mix(in srgb,var(--good) 7%,var(--tile))}.y12-c.b{border-top:3px solid var(--bad);background:color-mix(in srgb,var(--bad) 7%,var(--tile))}.y12-c.n{border-top:3px solid var(--acc)}.y12-c b{font-size:var(--fs5);font-weight:700;color:var(--tx);line-height:1.2}.y12-c small{font-size:calc(var(--k)*10px);font-weight:600;line-height:1.2}.y12-c.g small{color:var(--good)}.y12-c.b small{color:var(--bad)}.y12-c.n small{color:var(--sub)}.y12-dots{display:flex;gap:3px;margin-top:2px}.y12-dots i{width:6px;height:6px;border-radius:50%;display:inline-block}.y12-dots i.g{background:var(--good)}.y12-dots i.n{background:var(--acc)}.y12-dots i.b{background:var(--bad)}.y12-p{display:none}#y12m-0:checked~.y12-p0,#y12m-1:checked~.y12-p1,#y12m-2:checked~.y12-p2,#y12m-3:checked~.y12-p3,#y12m-4:checked~.y12-p4,#y12m-5:checked~.y12-p5,#y12m-6:checked~.y12-p6,#y12m-7:checked~.y12-p7,#y12m-8:checked~.y12-p8,#y12m-9:checked~.y12-p9,#y12m-10:checked~.y12-p10,#y12m-11:checked~.y12-p11{display:block}#y12m-0:checked~.y12-grid label[for="y12m-0"],#y12m-1:checked~.y12-grid label[for="y12m-1"],#y12m-2:checked~.y12-grid label[for="y12m-2"],#y12m-3:checked~.y12-grid label[for="y12m-3"],#y12m-4:checked~.y12-grid label[for="y12m-4"],#y12m-5:checked~.y12-grid label[for="y12m-5"],#y12m-6:checked~.y12-grid label[for="y12m-6"],#y12m-7:checked~.y12-grid label[for="y12m-7"],#y12m-8:checked~.y12-grid label[for="y12m-8"],#y12m-9:checked~.y12-grid label[for="y12m-9"],#y12m-10:checked~.y12-grid label[for="y12m-10"],#y12m-11:checked~.y12-grid label[for="y12m-11"]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card))}
 #s2f-z1:checked~.tp-fbar label[for="s2f-z1"],#s2f-z2:checked~.tp-fbar label[for="s2f-z2"],#s2f-z3:checked~.tp-fbar label[for="s2f-z3"],#s4f-tk:checked~.tp-fbar label[for="s4f-tk"],#s4f-rk:checked~.tp-fbar label[for="s4f-rk"],#s4f-pd:checked~.tp-fbar label[for="s4f-pd"]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
 #s2f-z1:checked~.s2-z:not(.s2-z1),#s2f-z2:checked~.s2-z:not(.s2-z2),#s2f-z3:checked~.s2-z:not(.s2-z3),#s4f-tk:checked~.s4-z:not(.s4-tk),#s4f-rk:checked~.s4-z:not(.s4-rk),#s4f-pd:checked~.s4-z:not(.s4-pd){display:none}
 
@@ -1891,7 +1891,7 @@ body:not(.pro) .pro-only,body:not(.pro) [data-pro="1"],body:not(.pro) .mech,body
 .b15-bs{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;font-size:var(--fs0);font-weight:700;background:var(--acc);color:var(--onacc)}.b15-bs.g{background:var(--good)}.b15-bs.b{background:var(--bad)}.b15-hd{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;text-align:left}.b15-hd small{font-size:var(--fs6);color:var(--tx3);font-weight:600}.b15-hd>b{font-size:var(--fs1);font-weight:700;line-height:1.2}.b15-act{font-size:var(--fs5);color:var(--sub);font-weight:600}.b15-now{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 8px}.b15-nc{min-width:0;display:flex;flex-direction:column;gap:2px;padding:9px 8px;border-radius:12px;background:var(--tile);border:1px solid var(--line)}.b15-nc small{font-size:var(--fs6);color:var(--tx3);font-weight:600}.b15-nc b{font-size:var(--fs4);font-weight:700;overflow-wrap:anywhere;line-height:1.25}.b15-nc span{font-size:var(--fs6);color:var(--sub)}.b15-nc .g{color:var(--good)}.b15-nc .b{color:var(--bad)}.b15-nc .w{color:var(--acc)}
 .rk-q{display:flex;flex-direction:column;gap:2px;margin:6px 2px 8px}.rk-q b{font-size:var(--fs2);font-weight:700;color:var(--tx);line-height:1.3}.rk-q span{font-size:var(--fs6);color:var(--tx3)}.rk-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}.rk-t{width:100%;min-width:0;min-height:46px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 8px;border-radius:12px;background:var(--card);color:var(--tx);border:1px solid var(--line);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;text-align:center}.rk-t i{font-style:normal;font-size:var(--fs3);line-height:1}.rk-t b{font-size:var(--fs5);font-weight:700;line-height:1.3;white-space:nowrap}.rk-t small{display:none}#s4r-0:checked~.rk-nav label[for="s4r-0"],#s4r-1:checked~.rk-nav label[for="s4r-1"],#s4r-2:checked~.rk-nav label[for="s4r-2"],#s4r-3:checked~.rk-nav label[for="s4r-3"],#s4r-4:checked~.rk-nav label[for="s4r-4"]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}#s4r-0:checked~.rk-nav label[for="s4r-0"] small,#s4r-1:checked~.rk-nav label[for="s4r-1"] small,#s4r-2:checked~.rk-nav label[for="s4r-2"] small,#s4r-3:checked~.rk-nav label[for="s4r-3"] small,#s4r-4:checked~.rk-nav label[for="s4r-4"] small{color:var(--onacc)}#s4r-0:checked~.s4r-c:not(.s4r-0),#s4r-1:checked~.s4r-c:not(.s4r-1),#s4r-2:checked~.s4r-c:not(.s4r-2),#s4r-3:checked~.s4r-c:not(.s4r-3),#s4r-4:checked~.s4r-c:not(.s4r-4){display:none}@media (min-width:700px){.rk-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.rk-t{flex-direction:column;gap:2px;padding:8px 6px}.rk-t b{font-size:var(--fs5)}.rk-t small{display:block;font-size:var(--fs6);color:var(--tx3);line-height:1.2}}
 .pr-pick{display:grid;gap:8px}.pr-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pr-lbl{font-size:var(--fs6);font-weight:600;color:var(--tx3);margin-bottom:3px;display:block}.pr-sel,.pr-inp{width:100%;box-sizing:border-box;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--tile2);color:var(--tx);font-size:var(--fs4);font-family:inherit}.pr-tmp{display:none;grid-template-columns:1fr 1fr;gap:8px;padding-top:4px}.pr-tmp.on{display:grid}.pr-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.pr-m{display:block;text-align:center;padding:8px 6px;border-radius:10px;background:var(--tile);border:1px solid var(--line);color:var(--sub);font-size:var(--fs5);font-weight:600;text-decoration:none}.pr-m.on{background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:700}.pr-vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;margin-bottom:10px}.pr-p{background:var(--tile2);border-radius:10px;padding:8px 10px;text-align:center;min-width:0}.pr-p b{display:block;font-size:var(--fs4);font-weight:700;color:var(--tx);overflow-wrap:break-word}.pr-p span{font-size:var(--fs6);color:var(--tx3)}.pr-heart{font-size:var(--fs2);font-weight:700;color:var(--acc)}.pr-bars{display:grid;gap:8px;margin:10px 0}.pr-bh{display:flex;justify-content:space-between;font-size:var(--fs5);font-weight:600;margin-bottom:3px}.pr-tr{height:8px;border-radius:99px;background:var(--tile2);overflow:hidden}.pr-f{display:block;height:100%;border-radius:99px;background:var(--mid)}.pr-f.g{background:var(--good)}.pr-f.b{background:var(--bad)}.pr-w3{width:30%}.pr-w4{width:40%}.pr-w5{width:50%}.pr-w6{width:60%}.pr-w7{width:70%}.pr-w8{width:80%}.pr-w9{width:90%}.pr-w10{width:96%}.pr-tip{padding:8px 10px;border-radius:10px;background:var(--tile2);margin-top:6px;font-size:var(--fs4);line-height:1.6}.pr-btn{width:100%;padding:10px 12px;border-radius:10px;border:0;background:var(--acc);color:var(--onacc);font-size:var(--fs4);font-weight:700;font-family:inherit;cursor:pointer}.pr-tfull{grid-column:1 / -1}.pr-tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}.pr-tag{font-size:var(--fs6);font-weight:600;padding:4px 8px;border-radius:99px;background:var(--tile2);color:var(--sub);border:1px solid var(--line)}.pr-tag.g{color:var(--good);border-color:var(--good)}.pr-tag.b{color:var(--bad);border-color:var(--bad)}.pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}@media (max-width:520px){.pr-grid{grid-template-columns:1fr}}.pr-col{background:var(--tile2);border-radius:10px;padding:10px;border-top:3px solid var(--line)}.pr-col.g{border-top-color:var(--good)}.pr-col.b{border-top-color:var(--bad)}.pr-ct{font-size:var(--fs5);font-weight:700;color:var(--tx);margin-bottom:6px}.pr-li{font-size:var(--fs5);line-height:1.55;color:var(--sub);margin-top:5px}.pr-sp-list{display:flex;flex-direction:column;gap:7px;margin-top:6px}.pr-sp-item{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.pr-sp-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.pr-sp-ttl{font-weight:700;font-size:var(--fs5);color:var(--ink)}.pr-sp-sub{font-size:var(--fs5);color:var(--sub);margin-top:3px;line-height:1.45}.pr-sp-sub b{color:var(--ink);font-weight:600}.pr-kv{font-size:var(--fs5);line-height:1.6;color:var(--sub);padding:7px 0;border-top:1px solid var(--line)}.pr-kv:first-of-type{border-top:0;padding-top:2px}.pr-kv b{color:var(--tx);font-weight:700}.pr-syn{break-inside:avoid;page-break-inside:avoid}.pr-srow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 8px}@media(max-width:460px){.pr-srow{grid-template-columns:1fr}}.pr-sb{padding:7px 9px;border-radius:9px;background:var(--tile2);font-size:var(--fs6);line-height:1.5;color:var(--sub)}.pr-sb b{display:block;color:var(--tx);font-weight:700;margin-bottom:2px}.ib-tl{display:grid;gap:5px;margin-top:6px}.ib-row{display:grid;grid-template-columns:84px 1fr auto;align-items:center;gap:8px;padding:6px 8px;border-radius:9px;background:var(--tile);border:1px solid var(--line);border-left:3px solid var(--line);font-size:var(--fs5);line-height:1.45}.ib-row.good{border-left-color:var(--good)}.ib-row.bad{border-left-color:var(--bad)}.ib-row.cur{background:color-mix(in srgb,var(--acc) 10%,var(--tile));border-color:var(--acc)}.ib-age{font-size:var(--fs6);font-weight:700;color:var(--tx)}.ib-tag{font-size:var(--fs6);font-weight:600;padding:2px 7px;border-radius:99px;background:var(--tile2);color:var(--sub)}.ib-tag.g{color:var(--good)}.ib-tag.b{color:var(--bad)}
-.zk-wrap{margin:10px 0 6px;break-inside:avoid;page-break-inside:avoid}.zk-ck{display:none}.zk-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:7px}.zk-ttl{font-size:var(--fs5);font-weight:700;color:var(--tx)}.zk-lb{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;font-size:var(--fs6);font-weight:600;background:var(--tile);color:var(--sub);border:1px solid var(--line);cursor:pointer;user-select:none}.zk-ck:checked~.zk-bar .zk-lb,.zk-nwck:checked~.zk-bar .zk-nwlb{background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:700}.zk-nwck{display:none}.zk-btns{display:flex;gap:5px;flex-wrap:wrap}.zk-wheel{display:flex;justify-content:center;align-items:center;padding:4px 0;border-radius:14px;background:var(--tile);border:1px solid var(--line);overflow:hidden;max-width:100%}.zk-svg{width:100%;max-width:460px;height:auto;display:block;font-family:inherit}.zk-svg.zk-svg-nav{display:none}.zk-nwck:checked~.zk-wheel .zk-svg.zk-svg-rasi{display:none}.zk-nwck:checked~.zk-wheel .zk-svg.zk-svg-nav{display:block}.zk-leg-nav{display:none}.zk-nwck:checked~.zk-leg-rasi{display:none}.zk-nwck:checked~.zk-leg-nav{display:flex}.zk-c .zk-seg,.zk-nc .zk-seg{fill:var(--card);stroke:var(--line);stroke-width:1}.zk-c.lak .zk-seg,.zk-nc.lak .zk-seg{fill:color-mix(in srgb,var(--acc) 12%,var(--card));stroke:var(--acc);stroke-width:1.6}.zk-ring{fill:none;stroke:var(--line);stroke-width:.9}.zk-ring-tr{display:none;fill:none;stroke:var(--mid);stroke-width:1;stroke-dasharray:3 3}.zk-ck:checked~.zk-wheel .zk-ring-tr{display:inline}.zk-rn{font-size:var(--fs6);font-weight:700;fill:var(--tx);text-anchor:middle;dominant-baseline:central}.zk-bh{font-size:var(--fs6);font-weight:400;fill:var(--tx3);text-anchor:middle;dominant-baseline:central;opacity:.9}.zk-p rect,.zk-np rect{fill:var(--tile2);stroke:var(--line);stroke-width:.8}.zk-p text,.zk-np text{font-size:var(--fs6);font-weight:700;fill:var(--tx);text-anchor:middle;dominant-baseline:central}.zk-p.g rect,.zk-np.g rect{fill:color-mix(in srgb,var(--good) 16%,var(--card));stroke:color-mix(in srgb,var(--good) 48%,var(--line))}.zk-p.g text,.zk-np.g text{fill:var(--good)}.zk-p.b rect,.zk-np.b rect{fill:color-mix(in srgb,var(--bad) 14%,var(--card));stroke:color-mix(in srgb,var(--bad) 48%,var(--line))}.zk-p.b text,.zk-np.b text{fill:var(--bad)}.zk-p.out rect,.zk-np.out rect{fill:var(--tile);stroke:var(--line)}.zk-p.out text,.zk-np.out text{fill:var(--sub);font-weight:600}.zk-lak rect,.zk-nlak rect{fill:var(--acc)}.zk-lak text,.zk-nlak text{font-size:var(--fs6);font-weight:700;fill:var(--onacc);text-anchor:middle;dominant-baseline:central}.zk-tr{display:none}.zk-tr rect{fill:color-mix(in srgb,var(--mid) 18%,var(--card));stroke:var(--mid);stroke-width:1;stroke-dasharray:2.5 1.5}.zk-tr text{font-size:var(--fs6);font-weight:700;fill:var(--tx);text-anchor:middle;dominant-baseline:central}.zk-ck:checked~.zk-wheel .zk-tr{display:inline}.zk-mid-bg{fill:var(--tile2);stroke:var(--line);stroke-width:1.2}.zk-mid-in{fill:none;stroke:color-mix(in srgb,var(--acc) 38%,var(--line));stroke-width:.9}.zk-mt{font-size:var(--fs5);font-weight:700;fill:var(--tx);text-anchor:middle;dominant-baseline:central}.zk-ms{font-size:var(--fs6);font-weight:700;fill:var(--acc);text-anchor:middle;dominant-baseline:central}.zk-md{font-size:var(--fs6);font-weight:400;fill:var(--sub);text-anchor:middle;dominant-baseline:central}.zk-leg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px;font-size:var(--fs6);color:var(--sub)}.zk-trbar{display:none;margin-top:6px;padding:7px 9px;border-radius:9px;background:color-mix(in srgb,var(--mid) 10%,var(--tile));border:1px solid var(--line);font-size:var(--fs6);line-height:1.55;color:var(--tx)}.zk-ck:checked~.zk-trbar{display:block}
+.zk-wrap{margin:10px 0 6px;break-inside:avoid;page-break-inside:avoid}.zk-ck{display:none}.zk-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:7px}.zk-ttl{font-size:var(--fs5);font-weight:700;color:var(--tx)}.zk-lb{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;font-size:var(--fs6);font-weight:600;background:var(--tile);color:var(--sub);border:1px solid var(--line);cursor:pointer;user-select:none}.zk-ck:checked~.zk-bar .zk-lb,.zk-nwck:checked~.zk-bar .zk-nwlb{background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:700}.zk-nwck{display:none}.zk-btns{display:flex;gap:5px;flex-wrap:wrap}.zk-wheel{display:flex;justify-content:center;align-items:center;padding:4px 0;border-radius:14px;background:var(--tile);border:1px solid var(--line);overflow:hidden;max-width:100%;contain:layout style}.zk-svg{width:100%;max-width:460px;height:auto;display:block;font-family:inherit}.zk-svg.zk-svg-nav{display:none}.zk-nwck:checked~.zk-wheel .zk-svg.zk-svg-rasi{display:none}.zk-nwck:checked~.zk-wheel .zk-svg.zk-svg-nav{display:block}.zk-leg-nav{display:none}.zk-nwck:checked~.zk-leg-rasi{display:none}.zk-nwck:checked~.zk-leg-nav{display:flex}.zk-c .zk-seg,.zk-nc .zk-seg{fill:var(--card);stroke:var(--line);stroke-width:1}.zk-c.lak .zk-seg,.zk-nc.lak .zk-seg{fill:color-mix(in srgb,var(--acc) 12%,var(--card));stroke:var(--acc);stroke-width:1.6}.zk-ring{fill:none;stroke:var(--line);stroke-width:.9}.zk-ring-tr{display:none;fill:none;stroke:var(--mid);stroke-width:1;stroke-dasharray:3 3}.zk-ck:checked~.zk-wheel .zk-ring-tr{display:inline}.zk-rn{font-size:var(--fs6);font-weight:700;fill:var(--tx);text-anchor:middle;dominant-baseline:central}.zk-bh{font-size:var(--fs6);font-weight:400;fill:var(--tx3);text-anchor:middle;dominant-baseline:central;opacity:.9}.zk-p rect,.zk-np rect{fill:var(--tile2);stroke:var(--line);stroke-width:.8}.zk-p text,.zk-np text{font-size:var(--fs6);font-weight:700;fill:var(--tx);text-anchor:middle;dominant-baseline:central}.zk-p.g rect,.zk-np.g rect{fill:color-mix(in srgb,var(--good) 16%,var(--card));stroke:color-mix(in srgb,var(--good) 48%,var(--line))}.zk-p.g text,.zk-np.g text{fill:var(--good)}.zk-p.b rect,.zk-np.b rect{fill:color-mix(in srgb,var(--bad) 14%,var(--card));stroke:color-mix(in srgb,var(--bad) 48%,var(--line))}.zk-p.b text,.zk-np.b text{fill:var(--bad)}.zk-p.out rect,.zk-np.out rect{fill:var(--tile);stroke:var(--line)}.zk-p.out text,.zk-np.out text{fill:var(--sub);font-weight:600}.zk-lak rect,.zk-nlak rect{fill:var(--acc)}.zk-lak text,.zk-nlak text{font-size:var(--fs6);font-weight:700;fill:var(--onacc);text-anchor:middle;dominant-baseline:central}.zk-tr{display:none}.zk-tr rect{fill:color-mix(in srgb,var(--mid) 18%,var(--card));stroke:var(--mid);stroke-width:1;stroke-dasharray:2.5 1.5}.zk-tr text{font-size:var(--fs6);font-weight:700;fill:var(--tx);text-anchor:middle;dominant-baseline:central}.zk-ck:checked~.zk-wheel .zk-tr{display:inline}.zk-mid-bg{fill:var(--tile2);stroke:var(--line);stroke-width:1.2}.zk-mid-in{fill:none;stroke:color-mix(in srgb,var(--acc) 38%,var(--line));stroke-width:.9}.zk-mt{font-size:var(--fs5);font-weight:700;fill:var(--tx);text-anchor:middle;dominant-baseline:central}.zk-ms{font-size:var(--fs6);font-weight:700;fill:var(--acc);text-anchor:middle;dominant-baseline:central}.zk-md{font-size:var(--fs6);font-weight:400;fill:var(--sub);text-anchor:middle;dominant-baseline:central}.zk-leg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px;font-size:var(--fs6);color:var(--sub)}.zk-trbar{display:none;margin-top:6px;padding:7px 9px;border-radius:9px;background:color-mix(in srgb,var(--mid) 10%,var(--tile));border:1px solid var(--line);font-size:var(--fs6);line-height:1.55;color:var(--tx)}.zk-ck:checked~.zk-trbar{display:block}
 .b15c-wrap{margin-top:4px;break-inside:avoid;page-break-inside:avoid}.b15c-r{display:none}.b15c-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0 8px}.b15c-tb{display:block;text-align:center;padding:7px 4px;border-radius:10px;background:var(--tile);border:1px solid var(--line);color:var(--sub);font-size:var(--fs6);font-weight:600;cursor:pointer}#b15cm-0:checked~.b15c-tabs label[for="b15cm-0"],#b15cm-1:checked~.b15c-tabs label[for="b15cm-1"],#b15cm-2:checked~.b15c-tabs label[for="b15cm-2"]{background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:700}.b15c-mp{display:none}#b15cm-0:checked~.b15c-mp0,#b15cm-1:checked~.b15c-mp1,#b15cm-2:checked~.b15c-mp2{display:block}.b15c-sum{margin:2px 0 10px;font-size:var(--fs4);line-height:1.55;color:var(--sub)}.b15c-sum b{display:block;font-size:var(--fs3);font-weight:700;color:var(--tx)}.b15c-wd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:4px;text-align:center;font-size:var(--fs6);font-weight:600;color:var(--tx3)}.b15c-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.b15c-e{min-height:46px}.b15c-d{display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-width:0;width:100%;box-sizing:border-box;overflow:hidden;aspect-ratio:1/1;min-height:44px;padding:0;border-radius:12px;background:var(--tile);border:0;cursor:pointer;text-align:center;font-family:inherit;color:var(--tx)}.b15c-d.g{background:color-mix(in srgb,var(--good) 20%,var(--card))}.b15c-d.g .b15c-dn{color:var(--good)}.b15c-d.b{background:color-mix(in srgb,var(--bad) 15%,var(--card))}.b15c-d.b .b15c-dn{color:var(--bad)}.b15c-d.today{box-shadow:inset 0 0 0 2px var(--acc)}.b15c-d.sel{background:var(--acc);box-shadow:none}.b15c-d.sel .b15c-dn{color:var(--onacc)}.b15c-dn{margin:auto;font-size:var(--fs4);font-weight:600;line-height:1;color:var(--tx);font-variant-numeric:tabular-nums}.b15c-det{display:none;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--tile);border:0}.b15c-det.on{display:block}.b15c-dh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:var(--fs4);font-weight:700;color:var(--tx)}.b15c-det .kv{margin-top:5px;line-height:1.65}.b15c-leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:var(--fs6);color:var(--tx3)}.b15c-leg span{display:inline-flex;align-items:center;gap:6px}.b15c-leg i{display:inline-block;width:14px;height:14px;border-radius:5px;background:var(--tile)}.b15c-leg .g i{background:color-mix(in srgb,var(--good) 35%,var(--card))}.b15c-leg .b i{background:color-mix(in srgb,var(--bad) 30%,var(--card))}
 .zk-dual{margin:8px 0;padding:10px 11px;border-radius:12px;background:var(--tile);border:1px solid var(--line);break-inside:avoid;page-break-inside:avoid}.zk-dh{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:7px}.zk-dh b{font-size:var(--fs5);font-weight:700;color:var(--tx)}.zk-al{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:99px;font-size:var(--fs6);font-weight:700;background:var(--tile2);color:var(--tx)}.zk-al.g{background:color-mix(in srgb,var(--good) 16%,var(--card));color:var(--good)}.zk-al.w{background:color-mix(in srgb,var(--mid) 18%,var(--card));color:var(--acc)}.zk-al.c{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--acc)}.zk-al.b{background:color-mix(in srgb,var(--bad) 16%,var(--card));color:var(--bad)}.zk-d2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.zk-ds{min-width:0;overflow-wrap:anywhere;padding:7px 8px;border-radius:10px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--line)}.zk-ds.g{border-top-color:var(--good)}.zk-ds.m{border-top-color:var(--mid)}.zk-ds.b{border-top-color:var(--bad)}.zk-ds.a{border-top-color:var(--acc)}.zk-ds small{display:block;font-size:var(--fs6);font-weight:600;color:var(--tx3)}.zk-ds b{display:block;font-size:var(--fs3);font-weight:700;color:var(--tx);margin:2px 0}.zk-ds span{display:block;font-size:var(--fs6);color:var(--sub);line-height:1.45}.zk-box2{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:7px 0;break-inside:avoid;page-break-inside:avoid}@media(max-width:460px){.zk-box2{grid-template-columns:1fr}}.zk-bi{min-width:0;overflow-wrap:anywhere;padding:9px 10px;border-radius:10px;background:var(--tile);border:1px solid var(--line);border-left:3px solid var(--acc)}.zk-bi.out{border-left-color:var(--mid)}.zk-bt{font-size:var(--fs5);font-weight:700;color:var(--tx);margin-bottom:3px}.zk-bs{font-size:var(--fs6);font-weight:600;color:var(--acc);margin-bottom:4px}.zk-bd{font-size:var(--fs5);line-height:1.55;color:var(--sub)}.zk-chips{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 8px}.zk-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:99px;font-size:var(--fs6);font-weight:600;background:var(--tile);color:var(--tx);border:1px solid var(--line)}.zk-chip.g{background:color-mix(in srgb,var(--good) 12%,var(--card));color:var(--good);border-color:color-mix(in srgb,var(--good) 35%,var(--line))}.zk-chip.b{background:color-mix(in srgb,var(--bad) 11%,var(--card));color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,var(--line))}.zk-kycur{outline:2px solid var(--acc)}.ph-form{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}.ph-in{flex:1;min-width:170px;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--tile2);color:var(--tx);font-size:var(--fs3);font-weight:600;font-family:inherit;letter-spacing:.06em}.ph-go{flex:none;padding:10px 14px;border-radius:10px;border:0;background:var(--acc);color:var(--onacc);font-size:var(--fs5);font-weight:700;font-family:inherit;cursor:pointer}.ph-pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0}@media(max-width:460px){.ph-pairs{grid-template-columns:1fr}}.ph-pr{min-width:0;padding:8px 10px;border-radius:10px;background:var(--tile);border:1px solid var(--line);border-left:3px solid var(--line)}.ph-pr.g{border-left-color:var(--good)}.ph-pr.b{border-left-color:var(--bad)}.ph-pr.m{border-left-color:var(--mid)}.ph-strip{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 4px;align-items:flex-end}.ph-d{display:inline-flex;flex-direction:column;align-items:center;min-width:26px;padding:4px 5px;border-radius:8px;background:var(--tile);border:1px solid var(--line);font-size:var(--fs3);font-weight:700;color:var(--tx);line-height:1.15}.ph-d.g{background:color-mix(in srgb,var(--good) 14%,var(--card));border-color:color-mix(in srgb,var(--good) 40%,var(--line));color:var(--good)}.ph-d.k{background:color-mix(in srgb,var(--bad) 16%,var(--card));border-color:color-mix(in srgb,var(--bad) 50%,var(--line));color:var(--bad)}.ph-d.pre{opacity:.55}.ph-d small{font-size:var(--fs6);font-weight:600;line-height:1.1;margin-top:2px}.ph-sep{align-self:center;font-size:var(--fs5);font-weight:700;color:var(--tx3);padding:0 2px}.ph-kd{display:inline-block;padding:0 4px;border-radius:5px;background:color-mix(in srgb,var(--bad) 18%,var(--card));color:var(--bad);font-weight:700}.ph-leg{font-size:var(--fs6);color:var(--sub);margin:2px 0 8px}
 .s5-wrap{max-width:100%;overflow-x:clip}.s5-sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 10px}.s5-lb{display:block;text-align:center;padding:9px 8px;border-radius:10px;background:var(--tile);border:1px solid var(--line);color:var(--sub);font-size:var(--fs5);font-weight:600;cursor:pointer;min-width:0}#s5v1:checked~.s5-sw label[for=s5v1],#s5v2:checked~.s5-sw label[for=s5v2],#s5v3:checked~.s5-sw label[for=s5v3]{background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:700}.s5-p1,.s5-p2,.s5-p3{display:none}#s5v1:checked~.s5-p1,#s5v2:checked~.s5-p2,#s5v3:checked~.s5-p3{display:block}.s5-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.s5-tag{padding:4px 9px;border-radius:99px;background:var(--tile2);color:var(--tx);font-size:var(--fs6);font-weight:600}.s5-tri{display:grid;gap:7px;margin-top:6px}.s5-it{padding:8px 10px;border-radius:10px;background:var(--tile2)}.s5-it b{display:block;font-size:var(--fs5);font-weight:700;color:var(--tx);margin-bottom:2px}.s5-it span{font-size:var(--fs4);color:var(--sub);line-height:1.6}.s5-cta{font-size:var(--fs6);color:var(--tx3);text-align:center;padding:6px 4px 2px}.vj-cur{font-weight:700;color:var(--acc);border-left:3px solid var(--acc);padding-left:8px;margin-left:-2px}.sb-w{margin-top:4px}.sb-fbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}.sb-fb{display:inline-block;font-size:var(--fs6);font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--sub);cursor:pointer}#sbf-all:checked~.sb-fbar label[for=sbf-all],#sbf-fin:checked~.sb-fbar label[for=sbf-fin],#sbf-wrk:checked~.sb-fbar label[for=sbf-wrk],#sbf-lov:checked~.sb-fbar label[for=sbf-lov],#sbf-lnd:checked~.sb-fbar label[for=sbf-lnd],#sbf-hlth:checked~.sb-fbar label[for=sbf-hlth],#sbf-law:checked~.sb-fbar label[for=sbf-law]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}#sbf-fin:checked~.spc:not(.sb-fin),#sbf-wrk:checked~.spc:not(.sb-wrk),#sbf-lov:checked~.spc:not(.sb-lov),#sbf-lnd:checked~.spc:not(.sb-lnd),#sbf-hlth:checked~.spc:not(.sb-hlth),#sbf-law:checked~.spc:not(.sb-law){display:none}.s9-ph{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:3px}.s9-ph b{font-size:var(--fs3);font-weight:700;color:var(--tx);line-height:1.35}.s9-pm{font-size:var(--fs6);color:var(--sub);line-height:1.5;margin-bottom:6px}.s9-pt{font-size:var(--fs4);line-height:1.7;color:var(--tx)}.s9-ol{display:flex;flex-direction:column;gap:5px;margin-top:6px}.s9-oi{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 9px;border-radius:9px;background:var(--tile);border:1px solid var(--line);font-size:var(--fs6);color:var(--tx)}.sptr{margin:8px 0 6px;padding:9px 11px;border-radius:10px;background:color-mix(in srgb,var(--acc) 8%,var(--tile));border:1px solid color-mix(in srgb,var(--acc) 24%,var(--line));font-size:var(--fs5);line-height:1.65;color:var(--tx)}.sptr-ev{margin-bottom:4px}.sptr-im{color:var(--tx)}.rm-sec{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}.rm-sec:first-of-type{margin-top:4px;padding-top:0;border-top:0}.rm-sh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}.rm-sh b{font-size:var(--fs4);font-weight:700;color:var(--tx)}.rm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}.rm-c{padding:10px 11px;border-radius:12px;background:var(--tile);border:1px solid var(--line);border-left:4px solid var(--good)}.rm-c.bad{border-left-color:var(--bad)}.rm-ct{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:4px;font-size:var(--fs4);color:var(--tx)}.rm-dot{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.18)}.rm-d1{background:#dc2626}.rm-d2{background:#eab308}.rm-d3{background:#ec4899}.rm-d4{background:#16a34a}.rm-d5{background:#f97316}.rm-d6{background:#2563eb}.rm-d7{background:#7c3aed}.sb-b34{margin-top:6px;padding:6px 9px;border-radius:9px;background:color-mix(in srgb,var(--acc) 7%,var(--tile));border-left:3px solid var(--acc);font-size:var(--fs6);line-height:1.55;color:var(--tx)}.sb-s1g{display:grid;grid-template-columns:1fr;gap:8px;margin-top:6px}.sb-mini{padding:11px 13px;border-radius:12px;background:var(--tile);border:1px solid var(--line);border-left:4px solid var(--line)}.sb-mini.good{border-left-color:var(--good)}.sb-mini.bad{border-left-color:var(--bad)}.sb-mini.mid{border-left-color:var(--mid)}.sb-mh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:var(--fs4);color:var(--tx)}.sb-ms{font-size:var(--fs6);color:var(--sub);margin:3px 0 5px}.sb-mt{font-size:var(--fs5);line-height:1.65;color:var(--tx)}.tleg{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:6px 0 8px;padding:7px 10px;border-radius:10px;background:var(--tile);border:1px solid var(--line);font-size:var(--fs6);color:var(--sub)}.tleg>span{display:inline-flex;align-items:center;gap:4px}.tld{display:inline-block;width:9px;height:9px;border-radius:50%}.tld.g{background:var(--good)}.tld.m{background:var(--mid)}.tld.b{background:var(--bad)}.tp-grid,.stq2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:6px 0 4px}.tp-grid .nrow.tp,.tpc2{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 9px;margin:0;border-radius:11px;border:1px solid var(--line);border-left:4px solid var(--line);background:var(--card);color:var(--tx);text-decoration:none;font-size:var(--fs5);line-height:1.35;min-width:0}.tp-grid .nrow.tp .s7s{display:flex;align-items:center;justify-content:flex-start;gap:6px;width:100%;padding:0;min-width:0}.tp-grid .nrow.tp .s7s:before,.tp-grid .nrow.tp .s7s:after{display:none!important}.tp-grid .nrow.tp .tpc-l{flex:1;min-width:0;justify-content:flex-start;text-align:left}.tp-grid .nrow.tp .tpc-m{margin-left:auto}.tp-grid .nrow.tp.lv-g,.tpc2.lv-g{border-left-color:var(--good);background:color-mix(in srgb,var(--good) 7%,var(--card))}.tp-grid .nrow.tp.lv-m,.tpc2.lv-m{border-left-color:var(--mid);background:color-mix(in srgb,var(--mid) 6%,var(--card))}.tp-grid .nrow.tp.lv-b,.tpc2.lv-b{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 7%,var(--card))}.tpc2.on{outline:2px solid var(--acc);border-color:var(--acc);font-weight:700}.tpc-l{display:flex;align-items:center;gap:5px;min-width:0}.tpc-n{font-size:var(--fs5);font-weight:600;color:var(--tx);overflow-wrap:break-word}.tpc-m{display:inline-flex;align-items:center;gap:3px;flex:none}.tmk{display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:var(--fs6);font-weight:700;line-height:1;padding:2px 4px;border-radius:6px;background:var(--tile);color:var(--sub)}.tmk.g{background:color-mix(in srgb,var(--good) 16%,var(--card));color:var(--good)}.tmk.b{background:color-mix(in srgb,var(--bad) 16%,var(--card));color:var(--bad)}.tmk.sp{background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc)}.tmk.tr{background:color-mix(in srgb,var(--mid) 18%,var(--card));color:var(--tx)}.tr-z1{margin:8px 0 6px;padding:10px 10px 8px;border-radius:13px;background:color-mix(in srgb,var(--acc) 6%,var(--tile));border:1px solid color-mix(in srgb,var(--acc) 26%,var(--line))}.tr-zh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;font-size:var(--fs4);color:var(--tx)}.tr-z2{margin-top:8px}.tr-natx{margin-top:8px;padding:7px 10px;border-radius:9px;background:color-mix(in srgb,var(--acc) 9%,var(--card));border-left:3px solid var(--acc);font-size:var(--fs5);line-height:1.55;color:var(--tx)}.tp-fbar.subnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:0;margin:10px 0 12px;border-radius:0;background:transparent;border:0}.tp-fbar.subnav .tp-fb{display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;line-height:1.3;font-size:var(--fs5);font-weight:700;padding:10px 6px;border-radius:11px;background:var(--card);color:var(--tx);border:1px solid var(--line)}.rm-cl{font-size:var(--fs6);line-height:1.55;color:var(--sub)}.rm-cl b{color:var(--tx);font-weight:600}.rm-note{margin-top:8px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--mid) 10%,var(--tile));border:1px solid var(--line);font-size:var(--fs6);line-height:1.6;color:var(--tx)}.rm-b3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rm-bx{padding:9px 8px;border-radius:11px;background:var(--tile);border:1px solid var(--line);text-align:center}.rm-bx.good{border-top:3px solid var(--good)}.rm-bx.bad{border-top:3px solid var(--bad)}.rm-bx.mid{border-top:3px solid var(--mid)}.rm-bn{font-size:var(--fs4);font-weight:700;color:var(--tx);margin-bottom:4px}.rm-bd{font-size:var(--fs6);color:var(--sub);margin-top:4px;line-height:1.45}.rm-flow{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:6px}.rm-st{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:var(--fs6);color:var(--tx)}.rm-st b{color:var(--acc);font-weight:700}.rm-ar{font-size:var(--fs6);color:var(--sub)}.rm-aw{display:grid;gap:7px}.rm-ac{padding:9px 11px;border-radius:11px;background:var(--tile);border:1px solid var(--line);font-size:var(--fs5);line-height:1.6;color:var(--tx)}.rm-ac>b{display:block;font-weight:700;color:var(--tx);margin-bottom:2px}.rm-ac span b{font-weight:700;color:var(--tx)}.rm-bal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}.rm-bi{padding:9px 11px;border-radius:11px;background:var(--tile);border:1px solid var(--line);font-size:var(--fs6);line-height:1.55;color:var(--sub);min-width:0;overflow-wrap:break-word}.rm-bi>b{display:block;font-size:var(--fs5);font-weight:700;color:var(--tx);margin-bottom:2px}.rm-bi.core{grid-column:1/-1;background:color-mix(in srgb,var(--acc) 10%,var(--tile));border-color:color-mix(in srgb,var(--acc) 35%,var(--line));color:var(--tx)}.ks-wrap{display:grid;grid-template-columns:minmax(0,1fr) 114px;gap:10px;align-items:center}.ks-wrap>.mc-t{min-width:0;overflow-wrap:break-word}@media(max-width:420px){.ks-wrap{grid-template-columns:1fr}}.ks-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:5px;border-radius:10px;background:var(--card);border:1px solid var(--line);width:114px;box-sizing:border-box;flex:none}.ks-c{display:flex;align-items:center;justify-content:center;height:28px;padding:0;border-radius:6px;font-size:var(--fs6);font-weight:700;background:var(--tile);color:var(--sub)}.ks-c.br{background:color-mix(in srgb,var(--acc) 18%,var(--card));color:var(--tx);box-shadow:inset 0 0 0 1.5px var(--acc)}.ks-c.kl{background:color-mix(in srgb,var(--bad) 18%,var(--card));color:var(--bad);box-shadow:inset 0 0 0 1.5px var(--bad)}.ks-c.hp{background:color-mix(in srgb,var(--good) 20%,var(--card));color:var(--good);box-shadow:inset 0 0 0 1.5px var(--good)}.ks-c.ks-ct{background:transparent;color:var(--tx3)}.tk8-wrap{display:flex;flex-direction:column;gap:12px;margin-top:4px}.tk8-intro{font-size:var(--fs5);line-height:1.6;color:var(--sub);padding:9px 11px;border-radius:11px;background:var(--tile);border:1px solid var(--line)}.tk8-intro b{color:var(--tx);font-weight:700}.tk8-hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}@media(max-width:420px){.tk8-hero{grid-template-columns:1fr}}.tk8-hb{padding:9px 10px;border-radius:12px;background:var(--tile);border:1px solid var(--line);border-top:3px solid var(--line);text-align:center}.tk8-hb.g{border-top-color:var(--good);background:color-mix(in srgb,var(--good) 8%,var(--tile))}.tk8-hb.a{border-top-color:var(--acc);background:color-mix(in srgb,var(--acc) 9%,var(--tile))}.tk8-hb.b{border-top-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--tile))}.tk8-hb small{display:block;font-size:var(--fs6);font-weight:600;color:var(--sub);margin-bottom:2px}.tk8-hb b{display:block;font-size:var(--fs4);font-weight:700;color:var(--tx)}.tk8-hb span{display:block;font-size:var(--fs6);color:var(--tx3);margin-top:2px}.tk8-sec{display:flex;flex-direction:column;gap:7px}.tk8-sh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:4px;border-bottom:1px solid var(--line)}.tk8-sh b{font-size:var(--fs4);font-weight:700;color:var(--tx)}.tk8-sh.g b{color:var(--good)}.tk8-sh.b b{color:var(--bad)}.tk8-sh span{font-size:var(--fs6);color:var(--tx3)}.tk8-list{display:flex;flex-direction:column;gap:8px}.tk8-c{padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line)}.tk8-c.g{border-left-color:var(--good)}.tk8-c.m{border-left-color:var(--mid)}.tk8-c.b{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 5%,var(--card))}.tk8-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:4px}.tk8-hl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.tk8-hl b{font-size:var(--fs4);font-weight:700;color:var(--tx)}.tk8-pl{font-size:var(--fs5);font-weight:600;color:var(--sub)}.tk8-hr{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.tk8-dir{font-size:var(--fs6);font-weight:600;color:var(--tx3);padding:2px 7px;border-radius:99px;background:var(--tile);border:1px solid var(--line)}.tk8-st{font-size:var(--fs6);font-weight:600;padding:2px 7px;border-radius:99px}.tk8-st.g{background:color-mix(in srgb,var(--good) 15%,var(--card));color:var(--good)}.tk8-st.b{background:color-mix(in srgb,var(--bad) 15%,var(--card));color:var(--bad)}.tk8-d8{background:#475569}.tk8-def{font-size:var(--fs6);font-weight:600;color:var(--acc);margin-bottom:4px}.tk8-tx{font-size:var(--fs5);line-height:1.65;color:var(--tx)}.tk8-tip{margin-top:6px;padding:6px 9px;border-radius:8px;background:var(--tile);font-size:var(--fs6);line-height:1.5;color:var(--sub)}.tk8-tip b{color:var(--tx);font-weight:600}.pp-wrap{display:flex;flex-direction:column;gap:10px;margin:6px 0 8px}.pp-box{padding:11px 12px;border-radius:13px;background:var(--tile);border:1px solid var(--line)}.pp-bri{border-left:4px solid var(--good)}.pp-bh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:7px}.pp-bh b{font-size:var(--fs4);font-weight:700;color:var(--tx)}.pp-ice3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}@media(max-width:440px){.pp-ice3{grid-template-columns:1fr}}.pp-ic{padding:9px 10px;border-radius:11px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--line)}.pp-ic.top{border-top-color:var(--acc)}.pp-ic.mid{border-top-color:var(--good)}.pp-ic.low{border-top-color:var(--bad)}.pp-ic small{display:block;font-size:var(--fs6);font-weight:600;color:var(--sub);margin-bottom:3px}.pp-ic b{display:flex;align-items:center;gap:5px;font-size:var(--fs4);font-weight:700;color:var(--tx)}.pp-ic span{display:block;font-size:var(--fs6);color:var(--tx3);margin-top:3px;line-height:1.4}.pp-ic .pp-desc{margin-top:6px;font-size:var(--fs5);color:var(--tx);line-height:1.65}.pp-note{margin-top:8px;padding:7px 10px;border-radius:9px;background:var(--card);border:1px solid var(--line);font-size:var(--fs6);line-height:1.55;color:var(--sub)}.pp-note b{color:var(--tx);font-weight:600}.pp-tx{font-size:var(--fs5);line-height:1.6;color:var(--tx)}.pp-tx .rm-dot{display:inline-block;vertical-align:middle;margin:0 4px 1px 2px}.pp-sp27l{display:flex;flex-direction:column;gap:6px}.pp-sp27i{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border-radius:10px;background:var(--card);border:1px solid var(--line)}.pp-sp27k{display:inline-flex;align-items:center;gap:4px;flex:none;padding:3px 8px;border-radius:99px;background:color-mix(in srgb,var(--good) 14%,var(--tile));color:var(--tx);font-size:var(--fs6);font-weight:700}.pp-sp27b{min-width:0;flex:1}.pp-sp27b b{display:block;font-size:var(--fs5);font-weight:700;color:var(--tx);margin-bottom:2px}.pp-sp27b span{display:block;font-size:var(--fs6);line-height:1.5;color:var(--sub)}.pp-tkw{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:8px;padding-top:7px;border-top:1px dashed var(--line)}.pp-tkl{font-size:var(--fs6);font-weight:700;color:var(--tx);margin-right:2px}.pp-tkc{font-size:var(--fs6);font-weight:600;padding:2px 8px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--sub)}.pp-tkc.g{color:var(--good);border-color:color-mix(in srgb,var(--good) 35%,var(--line));background:color-mix(in srgb,var(--good) 10%,var(--card))}.pp-tkc.b{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,var(--line));background:color-mix(in srgb,var(--bad) 10%,var(--card))}.pp-plist{display:flex;flex-direction:column;gap:8px;margin-top:4px}.pp-pc{padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc)}.pp-pch{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:4px}.pp-pcl{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.pp-pcl b{font-size:var(--fs4);font-weight:700;color:var(--tx)}.pp-num{font-size:var(--fs6);font-weight:700;padding:2px 7px;border-radius:99px;background:color-mix(in srgb,var(--acc) 14%,var(--tile));color:var(--acc)}.pp-lb{font-size:var(--fs6);font-weight:600;color:var(--tx3)}.cc-lead{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--acc) 9%,var(--tile));border:1px solid color-mix(in srgb,var(--acc) 28%,var(--line));margin-bottom:8px}.cc-lh{display:flex;align-items:center;gap:7px;font-size:var(--fs4);color:var(--tx);margin-bottom:3px}.cc-lt{font-size:var(--fs5);line-height:1.55;color:var(--sub)}.cc-list{display:flex;flex-direction:column;gap:8px}.cc-c{padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--good)}.cc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px}.cc-top b{font-size:var(--fs4);font-weight:700;color:var(--tx)}.cc-eq{display:inline-block;font-size:var(--fs6);font-weight:600;color:var(--acc);padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--acc) 10%,var(--tile));margin-bottom:5px}.cc-tx{font-size:var(--fs5);line-height:1.6;color:var(--sub)}.cat-sh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 6px;padding:6px 10px;border-radius:9px;background:color-mix(in srgb,var(--acc) 9%,var(--tile));border-left:3.5px solid var(--acc)}.cat-sh:first-child{margin-top:4px}.cat-sh b{font-size:var(--fs5);font-weight:700;color:var(--tx)}.cat-sh span{font-size:var(--fs6);font-weight:600;color:var(--sub)}.rm-st.kl{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}.rm-st.kl b{color:var(--bad)}.rm-st.hp{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--card))}.rm-st.hp b{color:var(--good)}.rm-aw2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}@media(max-width:440px){.rm-aw2{grid-template-columns:1fr}}.mc.soft{border-left-color:var(--line)}
@@ -1996,7 +1996,7 @@ const TOTOP_CSS = `.totop{position:fixed;right:max(12px, calc((100% - var(--wmax
 @media print{html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.totop,.bar.bot{display:none!important}.wrap{padding-bottom:12px!important}.mc-uni,.kb00-it,.occ-it,.mc-d7-row,.mc-d7-cf,.zk-wrap,.b15c-wrap,.pr-syn,.bp-sec,.b15-hero,.b15-sec,.pr-col,.zk-dual,.zk-box2{break-inside:avoid;page-break-inside:avoid}.mc-uni{border:1px solid var(--line);border-inline-start:3px solid var(--acc)}}
 .s7print .totop,.s7print .bar.bot{display:none!important}.s7print .wrap{padding-bottom:12px!important}`;
 const TOTOP_HTML = `<a class="totop" id="s7top" href="satta7://top" title="กลับด้านบน" aria-label="กลับด้านบน">↑</a>`;
-const TOTOP_JS = `;(function(){var b=document.getElementById("s7top");if(b){var f=function(){var y=window.pageYOffset||document.documentElement.scrollTop||0,on=y>(window.innerHeight||600);if(on!==(b.className.indexOf(" on")>0))b.className="totop"+(on?" on":"");};window.addEventListener("scroll",f,{passive:true});f();}document.addEventListener("click",function(e){var t=e.target;if(t&&t.nodeType===3)t=t.parentElement;var s=t&&t.closest?t.closest(".s7d.src-inline > .s7s"):null;if(s&&s.parentElement){s.parentElement.classList.toggle("s7o");e.preventDefault();}var bd=t&&t.closest?t.closest(".b15c-d[data-b15d]"):null;if(bd){var w=bd.closest(".b15c-mp");if(w){w.querySelectorAll(".b15c-d.sel").forEach(function(x){x.classList.remove("sel");});bd.classList.add("sel");try{var bw=bd.closest(".b15c-wrap"),bj=bw._b15||(bw._b15=JSON.parse(bw.getAttribute("data-b15"))),bi=bd.getAttribute("data-b15d"),br=bj.d[bi.slice(5)].map(function(n){var o=0;return bj.s[n].replace(/&(?!amp;|lt;|gt;|quot;|#)/g,"&amp;").replace(/</g,"&lt;").replace(/\\*/g,function(){o=!o;return o?"<b>":"</b>";});}),bh=br[0].split("|"),bx=w.querySelector(".b15c-det");bx.id=bi;bx.innerHTML='<div class="b15c-dh"><span>'+bh[1]+'</span><span class="'+bh[0]+'">'+bh[2]+'</span></div>'+br.slice(1).map(function(t){return '<div class="kv">'+t+'</div>';}).join("");}catch(_e){}}}var ct=t&&t.closest?t.closest(".ct-tb[data-ct]"):null;if(ct){var cw=ct.closest(".ct-wrap");if(cw){var idx=ct.getAttribute("data-ct");cw.querySelectorAll(".ct-tb").forEach(function(x){var on=x===ct;x.classList.toggle("on",on);x.setAttribute("aria-selected",on?"true":"false");});var p0=cw.querySelector(".ct-p0"),p1=cw.querySelector(".ct-p1");if(idx==="1"&&p1&&!p1.getAttribute("data-m")){var tpl=cw.querySelector("template.ct-tpl");if(tpl){p1.innerHTML=tpl.innerHTML;p1.setAttribute("data-m","1");}}if(p0)p0.classList.toggle("on",idx==="0");if(p1)p1.classList.toggle("on",idx==="1");}return;}var tv=t&&t.closest?t.closest(".ta-vb[data-tv]"):null;if(tv){var vw=tv.closest(".ta-vwrap");if(vw){var vi=tv.getAttribute("data-tv");vw.querySelectorAll(".ta-vb").forEach(function(x){var on=x===tv;x.classList.toggle("on",on);x.setAttribute("aria-selected",on?"true":"false");});vw.querySelectorAll(".ta-vp").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-vp")===vi);});}return;}var ta=t&&t.closest?t.closest(".ta-cat[data-ta]"):null;if(ta){var tw=ta.closest(".ta-wrap");if(tw){var tk=ta.getAttribute("data-ta");tw.querySelectorAll(".ta-cat").forEach(function(x){var on=x===ta;x.classList.toggle("on",on);x.setAttribute("aria-selected",on?"true":"false");});var cw=tw.closest(".ct-wrap")||tw,st=tw.querySelector(".ta-stage"),tp=cw.querySelector('template.ta-tpl[data-ta="'+tk+'"]');if(st&&tp){st.innerHTML=tp.innerHTML;st.setAttribute("data-cur",tk);}}return;}var sx=t&&t.closest?t.closest(".s6p-x[data-s6x]"):null;if(sx){var ix=sx.closest(".s6-ix");if(ix){ix.classList.remove("s6-tap");ix.querySelectorAll(".s6-sel,.s6-same,.s6-col,.s6-p.on").forEach(function(x){x.classList.remove("s6-sel","s6-same","s6-col","on");});}return;}var sc=t&&t.closest?t.closest(".s6c-tap[data-s6k]"):null;if(sc){var ix=sc.closest(".s6-ix");if(ix){var was=sc.classList.contains("s6-sel");ix.classList.remove("s6-tap");ix.querySelectorAll(".s6-sel,.s6-same,.s6-col,.s6-p.on").forEach(function(x){x.classList.remove("s6-sel","s6-same","s6-col","on");});if(!was){var k=sc.getAttribute("data-s6k"),n=sc.getAttribute("data-s6n"),c=sc.getAttribute("data-s6c");ix.classList.add("s6-tap");sc.classList.add("s6-sel");if(n){ix.querySelectorAll('.s6c-tap[data-s6n="'+n+'"]').forEach(function(x){if(x!==sc)x.classList.add("s6-same");});var sm=ix.querySelector('.s6c-tap[data-s6k="s-'+c+'"]');if(sm)sm.classList.add("s6-col");}else{ix.querySelectorAll('.s6c-tap[data-s6c="'+c+'"]').forEach(function(x){if(x!==sc)x.classList.add("s6-col");});}var pn=ix.querySelector('.s6-p[data-s6p="'+k+'"]');if(pn)pn.classList.add("on");}}}});document.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){var sc=e.target&&e.target.closest?e.target.closest(".s6c-tap[data-s6k]"):null;if(sc){e.preventDefault();sc.click();}}});var _rpT=0;function _rp(){if(_rpT)cancelAnimationFrame(_rpT);_rpT=requestAnimationFrame(function(){_rpT=0;var y=window.pageYOffset||document.documentElement.scrollTop||0;document.documentElement.style.webkitTransform="scale(1)";void document.body.offsetHeight;document.documentElement.style.webkitTransform="";if(y>0){window.scrollTo(0,y+1);window.scrollTo(0,y);}});}document.addEventListener("toggle",_rp,true);document.addEventListener("change",function(e){if(e.target&&e.target.type==="radio")_rp();},true);})();`;
+const TOTOP_JS = `;(function(){var b=document.getElementById("s7top");if(b){var f=function(){var y=window.pageYOffset||document.documentElement.scrollTop||0,on=y>(window.innerHeight||600);if(on!==(b.className.indexOf(" on")>0))b.className="totop"+(on?" on":"");};window.addEventListener("scroll",f,{passive:true});f();}document.addEventListener("click",function(e){var t=e.target;if(t&&t.nodeType===3)t=t.parentElement;var s=t&&t.closest?t.closest(".s7d.src-inline > .s7s"):null;if(s&&s.parentElement){s.parentElement.classList.toggle("s7o");e.preventDefault();}var bd=t&&t.closest?t.closest(".b15c-d[data-b15d]"):null;if(bd){var w=bd.closest(".b15c-mp");if(w){w.querySelectorAll(".b15c-d.sel").forEach(function(x){x.classList.remove("sel");});bd.classList.add("sel");try{var bw=bd.closest(".b15c-wrap"),bj=bw._b15||(bw._b15=JSON.parse(bw.getAttribute("data-b15"))),bi=bd.getAttribute("data-b15d"),br=bj.d[bi.slice(5)].map(function(n){var o=0;return bj.s[n].replace(/&(?!amp;|lt;|gt;|quot;|#)/g,"&amp;").replace(/</g,"&lt;").replace(/\\*/g,function(){o=!o;return o?"<b>":"</b>";});}),bh=br[0].split("|"),bx=w.querySelector(".b15c-det");bx.id=bi;bx.innerHTML='<div class="b15c-dh"><span>'+bh[1]+'</span><span class="'+bh[0]+'">'+bh[2]+'</span></div>'+br.slice(1).map(function(t){return '<div class="kv">'+t+'</div>';}).join("");}catch(_e){}}}var ct=t&&t.closest?t.closest(".ct-tb[data-ct]"):null;if(ct){var cw=ct.closest(".ct-wrap");if(cw){var idx=ct.getAttribute("data-ct");cw.querySelectorAll(".ct-tb").forEach(function(x){var on=x===ct;x.classList.toggle("on",on);x.setAttribute("aria-selected",on?"true":"false");});var p0=cw.querySelector(".ct-p0"),p1=cw.querySelector(".ct-p1");if(p0)p0.classList.toggle("on",idx==="0");if(p1)p1.classList.toggle("on",idx==="1");if(idx==="1"&&p1&&!p1.getAttribute("data-m")){p1.setAttribute("data-m","1");var tpl=cw.querySelector("template.ct-tpl");if(tpl){var mountCt=function(){if(tpl.content){p1.textContent="";p1.appendChild(tpl.content.cloneNode(true));}else{p1.innerHTML=tpl.innerHTML;}};if(typeof requestAnimationFrame==="function")requestAnimationFrame(mountCt);else mountCt();}}}return;}var tv=t&&t.closest?t.closest(".ta-vb[data-tv]"):null;if(tv){var vw=tv.closest(".ta-vwrap");if(vw){var vi=tv.getAttribute("data-tv");vw.querySelectorAll(".ta-vb").forEach(function(x){var on=x===tv;x.classList.toggle("on",on);x.setAttribute("aria-selected",on?"true":"false");});var cw2=vw.closest(".ct-wrap")||vw;vw.querySelectorAll(".ta-vp").forEach(function(x){var isOn=x.getAttribute("data-vp")===vi;if(isOn&&vi!=="0"&&!x.getAttribute("data-m")){x.setAttribute("data-m","1");var vtp=cw2.querySelector('template.ta-vptpl[data-vpt="'+vi+'"]');if(vtp){if(vtp.content){x.textContent="";x.appendChild(vtp.content.cloneNode(true));}else{x.innerHTML=vtp.innerHTML;}}}x.classList.toggle("on",isOn);});}return;}var ta=t&&t.closest?t.closest(".ta-cat[data-ta]"):null;if(ta){var tw=ta.closest(".ta-wrap");if(tw){var tk=ta.getAttribute("data-ta");tw.querySelectorAll(".ta-cat").forEach(function(x){var on=x===ta;x.classList.toggle("on",on);x.setAttribute("aria-selected",on?"true":"false");});var cw=tw.closest(".ct-wrap")||tw,st=tw.querySelector(".ta-stage"),tp=cw.querySelector('template.ta-tpl[data-ta="'+tk+'"]');if(st&&tp){if(tp.content){st.textContent="";st.appendChild(tp.content.cloneNode(true));}else{st.innerHTML=tp.innerHTML;}st.setAttribute("data-cur",tk);}}return;}var sx=t&&t.closest?t.closest(".s6p-x[data-s6x]"):null;if(sx){var ix=sx.closest(".s6-ix");if(ix){ix.classList.remove("s6-tap");ix.querySelectorAll(".s6-sel,.s6-same,.s6-col,.s6-p.on").forEach(function(x){x.classList.remove("s6-sel","s6-same","s6-col","on");});}return;}var sc=t&&t.closest?t.closest(".s6c-tap[data-s6k]"):null;if(sc){var ix=sc.closest(".s6-ix");if(ix){var was=sc.classList.contains("s6-sel");ix.classList.remove("s6-tap");ix.querySelectorAll(".s6-sel,.s6-same,.s6-col,.s6-p.on").forEach(function(x){x.classList.remove("s6-sel","s6-same","s6-col","on");});if(!was){var k=sc.getAttribute("data-s6k"),n=sc.getAttribute("data-s6n"),c=sc.getAttribute("data-s6c");ix.classList.add("s6-tap");sc.classList.add("s6-sel");if(n){ix.querySelectorAll('.s6c-tap[data-s6n="'+n+'"]').forEach(function(x){if(x!==sc)x.classList.add("s6-same");});var sm=ix.querySelector('.s6c-tap[data-s6k="s-'+c+'"]');if(sm)sm.classList.add("s6-col");}else{ix.querySelectorAll('.s6c-tap[data-s6c="'+c+'"]').forEach(function(x){if(x!==sc)x.classList.add("s6-col");});}var pn=ix.querySelector('.s6-p[data-s6p="'+k+'"]');if(pn)pn.classList.add("on");}}}});document.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){var sc=e.target&&e.target.closest?e.target.closest(".s6c-tap[data-s6k]"):null;if(sc){e.preventDefault();sc.click();}}});var _rpT=0;function _rp(){if(_rpT)cancelAnimationFrame(_rpT);_rpT=requestAnimationFrame(function(){_rpT=0;});}})();`;
 // ================= v5.6.3-r057: ตัวกรองถ้อยคำอ่อนไหวก่อนแสดงผล (โหมดคนทั่วไป · Override เท่านั้น ไม่แตะไฟล์ kb_*.json) =================
 // ห้ามใช้ lookbehind ในส่วนนี้ (iOS ต่ำกว่า 16.4 จะเปิดแอปไม่ได้)
 const SAFE_WORDS = [
@@ -13454,6 +13454,1013 @@ function thaiAstroOverviewOf(items) {
   return picked.slice(0, 3);
 }
 
+// ================= v5.6.3-r092: สกัดกฎโหราศาสตร์ไทย ชุดที่ 1 (หมวดการงาน + การเงินและหนี้ · 36 กฎย่อยใน 10 กลุ่ม) =================
+const TA_CANON_WM = {
+  version: "r092-wm-v1",
+  workStarsIn10: {
+    1: { id: "WM-W01", dir: "แรงหนุน", title: "สไตล์งานเด่นด้านผู้นำและการตัดสินใจ", summary: "ทำงานไว กล้าตัดสินใจและกล้าออกหน้ารับผิดชอบ เหมาะกับบทบาทนำหรือการบริหารจัดการ (ควรระวังจังหวะเร่งร้อนเกินไป)" },
+    2: { id: "WM-W02", dir: "แรงหนุน", title: "สไตล์งานเด่นด้านบริการและการประสานงาน", summary: "เข้าถึงคนง่าย เด่นงานบริการ สื่อสาร ดูแลลูกค้า หรือสร้างภาพลักษณ์ให้องค์กรและทีมงาน" },
+    3: { id: "WM-W03", dir: "แรงหนุน", title: "สไตล์งานเด่นด้านลุยแก้ปัญหาเฉพาะหน้า", summary: "ขยัน ลุยงานหนัก และรับมือสถานการณ์กดดันได้ดี เหมาะกับงานปฏิบัติการ เทคนิค วิศวกรรม หรืองานที่ต้องแข่งขัน" },
+    4: { id: "WM-W04", dir: "แรงหนุน", title: "สไตล์งานเด่นด้านวิเคราะห์ เจรจา และเอกสาร", summary: "คิดเป็นระบบ สื่อสารชัด เหมาะกับงานวิเคราะห์ข้อมูล เจรจาต่อรอง การค้า และงานที่ต้องใช้ทักษะการสื่อสาร" },
+    5: { id: "WM-W05", dir: "แรงหนุน", title: "สไตล์งานเด่นด้านวิชาการและที่ปรึกษา", summary: "ทำงานมีหลักการและน่าเชื่อถือ มักได้รับความไว้วางใจจากผู้ใหญ่หรือเพื่อนร่วมงาน เหมาะกับงานระบบ งานสอน และที่ปรึกษา" },
+    6: { id: "WM-W06", dir: "แรงหนุน", title: "สไตล์งานเด่นด้านสร้างสรรค์และการตลาด", summary: "มีรสนิยมและมนุษยสัมพันธ์ดี เด่นงานสร้างสรรค์ ศิลปะ การตลาด การเงิน หรือบทบาทที่ช่วยสร้างบรรยากาศการทำงานให้น่าอยู่" },
+    7: { id: "WM-W07", dir: "สมดุล", title: "สไตล์งานแบบวางรากฐานระยะยาว", summary: "อดทนรับผิดชอบงานใหญ่และงานโครงสร้างได้ดี ความก้าวหน้ามักมาแบบค่อยเป็นค่อยไปแต่ยืนระยะได้มั่นคง" },
+    8: { id: "WM-W08", dir: "สมดุล", title: "สไตล์งานนอกกรอบและเทคโนโลยี", summary: "กล้าคิดต่างและปรับตัวไวกับความเปลี่ยนแปลง เหมาะกับงานเทคโนโลยี ออนไลน์ ต่างประเทศ หรืองานที่ต้องพลิกแพลง (ควรตรวจกรอบกติกาให้รัดกุม)" }
+  },
+  moneyStarsIn2: {
+    1: { id: "WM-M01", dir: "แรงหนุน", title: "รูปแบบการเงินจากบทบาทนำและชื่อเสียง", summary: "หาเงินได้จากความสามารถเฉพาะตัว การตัดสินใจ และความน่าเชื่อถือ ควรคุมรายจ่ายด้านภาพลักษณ์หรือการตัดสินใจเร็วเกินไป" },
+    2: { id: "WM-M02", dir: "สมดุล", title: "รูปแบบการเงินแบบหมุนเวียนตามงานบริการ", summary: "รายได้มักไหลเข้าจากงานบริการ การดูแลคน หรือการติดต่อประสานงาน ควรกันเงินสำรองเพื่อลดความผันผวนตามรอบเดือน" },
+    3: { id: "WM-M03", dir: "สมดุล", title: "รูปแบบการเงินหาไว–จ่ายไวตามจังหวะลงมือทำ", summary: "ขยันหาเงินและสร้างรายได้เร็วจากการลงมือทำ แต่รายจ่ายฉับพลันก็มาไวเช่นกัน การแยกบัญชีออมอัตโนมัติจะช่วยเก็บเงินอยู่ขึ้นมาก" },
+    4: { id: "WM-M04", dir: "แรงหนุน", title: "รูปแบบการเงินจากการสื่อสารและหลายช่องทาง", summary: "เด่นด้านการสร้างรายได้จากการเจรจา การค้า ข้อมูล หรือทำหลายช่องทางควบคู่กัน การทำบัญชีรับ–จ่ายให้ชัดจะช่วยต่อยอดได้เร็ว" },
+    5: { id: "WM-M05", dir: "แรงหนุน", title: "รูปแบบการเงินมีหลักการและค่อยๆ สะสม", summary: "วางแผนการเงินอย่างมีเหตุผล มีแนวโน้มสร้างความมั่นคงระยะยาวได้ดี และมักได้คำแนะนำที่มีประโยชน์เรื่องการจัดการทรัพย์" },
+    6: { id: "WM-M06", dir: "แรงหนุน", title: "รูปแบบการเงินคล่องตัวแต่ควรคุมงบความสุข", summary: "มีเสน่ห์ดึงดูดรายได้และกระแสเงินสดหมุนเวียนดี เพียงแต่ควรตั้งเพดานรายจ่ายด้านความชอบส่วนตัวให้สมดุลกับเป้าหมายออม" },
+    7: { id: "WM-M07", dir: "สมดุล", title: "รูปแบบการเงินเน้นความรอบคอบและภาระระยะยาว", summary: "เก็บออมแบบค่อยเป็นค่อยไปและระมัดระวัง แต่บางช่วงมักมีภาระผูกพันระยะยาวให้ต้องจัดสรรสภาพคล่องอย่างเป็นระบบ" },
+    8: { id: "WM-M08", dir: "สมดุล", title: "รูปแบบการเงินจากช่องทางใหม่หรือเงินหมุนก้อนใหญ่", summary: "รายได้มักมาจากช่องทางนอกกรอบ ออนไลน์ หรือเงินหมุนเวียนก้อนใหญ่ ควรตรวจเงื่อนไขเอกสารให้รัดกุมและเลี่ยงการเสี่ยงเกินกำลัง" }
+  }
+};
+
+function thaiAstroCanonWMOf(ch, ctx) {
+  if (!ctx || !ctx.L || !ctx.pls || !ctx.addItem) return [];
+  const { pls, bhOf, lordOfBh, dg, addItem } = ctx;
+  const hits = [];
+  const recHit = (id, cat, themeKey) => hits.push({ id, category: cat, themeKey });
+  const tagsOf = p => {
+    const it = dg && Array.isArray(dg.all) ? dg.all.find(x => x.p === p) : null;
+    return it && Array.isArray(it.tags) ? it.tags : [];
+  };
+  const hasTag = (p, keys) => tagsOf(p).some(t => keys.includes(t.key));
+  const tagNames = (p, keys) => tagsOf(p).filter(t => keys.includes(t.key)).map(t => t.name || t.short).join("/");
+
+  const l10 = lordOfBh(10), bh10 = pls[l10] ? bhOf(l10) : 0;
+  const l9 = lordOfBh(9), bh9 = pls[l9] ? bhOf(l9) : 0;
+  const l11 = lordOfBh(11), bh11 = pls[l11] ? bhOf(l11) : 0;
+  const l2 = lordOfBh(2), bh2 = pls[l2] ? bhOf(l2) : 0;
+  const l5 = lordOfBh(5), bh5 = pls[l5] ? bhOf(l5) : 0;
+  const l6 = lordOfBh(6), bh6 = pls[l6] ? bhOf(l6) : 0;
+
+  // ---------- หมวดการงาน (work): 5 กลุ่มหลัก (18 กฎย่อย) ----------
+  // W1: ดาวสถิตภพกัมมะ (๑๐) (WM-W01..W08)
+  const starsIn10 = [1, 2, 3, 4, 5, 6, 7, 8].filter(p => pls[p] && bhOf(p) === 10);
+  if (starsIn10.length) {
+    const first = TA_CANON_WM.workStarsIn10[starsIn10[0]];
+    const dir = starsIn10.some(p => [1, 2, 4, 5, 6].includes(p)) ? "แรงหนุน" : first.dir;
+    const summary = starsIn10.length === 1
+      ? first.summary
+      : starsIn10.map(p => `ดาว${SY_STAR_NAMES[p]}: ${TA_CANON_WM.workStarsIn10[p].summary}`).join(" · ");
+    addItem({
+      category: "work", themeKey: "work-star-in-10", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: dir,
+      title: starsIn10.length === 1 ? first.title : `สไตล์งานเด่นจากดาวในเรือนการงาน (${starsIn10.map(p => SY_STAR_NAMES[p]).join(" · ")})`,
+      summary,
+      evidence: starsIn10.map(p => `${TA_CANON_WM.workStarsIn10[p].id}: ดาว${SY_STAR_NAMES[p]} (${TH(p)}) สถิตภพกัมมะ (๑๐)`)
+    });
+    for (const p of starsIn10) recHit(TA_CANON_WM.workStarsIn10[p].id, "work", "work-star-in-10");
+  }
+
+  // W2: โยคเกณฑ์เชื่อมต่อภพงาน — ปริวรรตเกษตร / กัมมะ–ศุภะ / กัมมะ–ลาภะ (WM-W09..W11)
+  if (bh10 && bh10 !== 10) {
+    const lTarget = lordOfBh(bh10);
+    if (lTarget !== l10 && pls[lTarget] && bhOf(lTarget) === 10) {
+      addItem({
+        category: "work", themeKey: "work-chain-support", scope: "พื้นชะตา",
+        weight: "ประเด็นหลัก", direction: "แรงหนุน",
+        title: "เกณฑ์สลับเรือนหนุนการงานให้พลิกฟื้นและต่อยอดได้",
+        summary: `เรือนการงานและเรื่องภพ${SY_BHAVA_NAMES[bh10 - 1]}เกื้อหนุนกันไปมา แม้เจอบททดสอบก็มักมีทางขยับขยายและตั้งหลักกลับมาได้`,
+        evidence: [`WM-W09: ปริวรรตเกษตร (สลับเรือน) กัมมะ–${SY_BHAVA_NAMES[bh10 - 1]} (ดาว${SY_STAR_NAMES[l10]} ↔ ดาว${SY_STAR_NAMES[lTarget]})`]
+      });
+      recHit("WM-W09", "work", "work-chain-support");
+    }
+  }
+  if ((bh10 === 9 || bh9 === 10 || (l9 !== l10 && bh9 && bh9 === bh10))) {
+    addItem({
+      category: "work", themeKey: "work-chain-support", scope: "พื้นชะตา",
+      weight: "ประเด็นหลัก", direction: "แรงหนุน",
+      title: "แกนการงานเชื่อมความก้าวหน้าและผู้ใหญ่หนุน",
+      summary: "การทำงานมีแนวโน้มเติบโตตามลำดับขั้น สร้างความน่าเชื่อถือได้ดี และมักได้รับการสนับสนุนจากผู้ใหญ่หรือองค์กร",
+      evidence: [`WM-W10: เกณฑ์กัมมะ–ศุภะเชื่อมโยง (เจ้าเรือนกัมมะอยู่ภพ${SY_BHAVA_NAMES[bh10 - 1]} · เจ้าเรือนศุภะอยู่ภพ${SY_BHAVA_NAMES[bh9 - 1]})`]
+    });
+    recHit("WM-W10", "work", "work-chain-support");
+  }
+  if (bh10 === 11 || bh11 === 10) {
+    addItem({
+      category: "work", themeKey: "work-chain-support", scope: "พื้นชะตา",
+      weight: "ประเด็นหลัก", direction: "แรงหนุน",
+      title: "ผลงานมีแรงส่งแปลงเป็นโอกาสและผลตอบแทนชัด",
+      summary: "ความทุ่มเทในงานมักต่อยอดเป็นรายได้ เครือข่าย หรือโอกาสใหม่ได้โดยตรง เหมาะกับการสร้างผลงานให้เห็นชัด",
+      evidence: [`WM-W11: เกณฑ์กัมมะ–ลาภะเชื่อมโยง (เจ้าเรือนกัมมะอยู่ภพ${SY_BHAVA_NAMES[bh10 - 1]} · เจ้าเรือนลาภะอยู่ภพ${SY_BHAVA_NAMES[bh11 - 1]})`]
+    });
+    recHit("WM-W11", "work", "work-chain-support");
+  }
+
+  // W3: กำลังเจ้าเรือนกัมมะ (WM-W12..W14)
+  if (bh10) {
+    const isKaset10 = hasTag(l10, ["kaset"]);
+    const isStrong10 = hasTag(l10, ["kaset", "uch", "mahajak", "rachachok"]);
+    const isWeak10 = !isStrong10 && hasTag(l10, ["nit", "pra"]);
+    if (isKaset10 && [6, 8, 12].includes(bh10)) {
+      addItem({
+        category: "work", themeKey: "work-lord-power", scope: "พื้นชะตา",
+        weight: "ปัจจัยเสริม", direction: "แรงหนุน",
+        title: "เจ้าเรือนการงานเป็นเกษตรช่วยประคองตั้งหลักระยะยาว",
+        summary: "แม้โจทย์งานจะหนักหรือต้องแก้ปัญหาเฉพาะหน้าเป็นระยะ แต่กำลังเกษตรของเจ้าเรือนงานยังทรงพลัง ช่วยให้เอาตัวรอดและตั้งหลักได้มั่นคง",
+        evidence: [`WM-W13: เจ้าเรือนกัมมะ ดาว${SY_STAR_NAMES[l10]} (${TH(l10)}) เป็นเกษตรในภพ${SY_BHAVA_NAMES[bh10 - 1]} (หลักข้อ ๑๔๘๖)`]
+      });
+      recHit("WM-W13", "work", "work-lord-power");
+    } else if (isStrong10) {
+      addItem({
+        category: "work", themeKey: "work-lord-power", scope: "พื้นชะตา",
+        weight: "ประเด็นหลัก", direction: "แรงหนุน",
+        title: "แกนการงานมีกำลังเด่น ยืนระยะได้ด้วยฝีมือตัวเอง",
+        summary: "พื้นฐานด้านการงานแข็งแรง มีความสามารถในการสร้างชื่อเสียงและรับผิดชอบบทบาทสำคัญได้ในระยะยาว",
+        evidence: [`WM-W12: เจ้าเรือนกัมมะ ดาว${SY_STAR_NAMES[l10]} (${TH(l10)}) ได้ตำแหน่ง${tagNames(l10, ["kaset", "uch", "mahajak", "rachachok"])}`]
+      });
+      recHit("WM-W12", "work", "work-lord-power");
+    } else if (isWeak10) {
+      addItem({
+        category: "work", themeKey: "work-lord-watch", scope: "พื้นชะตา",
+        weight: "ปัจจัยเสริม", direction: "เรื่องที่ควรใส่ใจ",
+        title: "การงานควรพึ่งระบบและแผนสำรองมากกว่าแรงฮึด",
+        summary: "ควรจัดระเบียบขั้นตอนงาน เอกสาร และทีมสนับสนุนให้ชัด จะช่วยลดอาการเหนื่อยสะสมและทำให้ผลลัพธ์สม่ำเสมอขึ้น",
+        evidence: [`WM-W14: เจ้าเรือนกัมมะ ดาว${SY_STAR_NAMES[l10]} (${TH(l10)}) ได้ตำแหน่ง${tagNames(l10, ["nit", "pra"])}`]
+      });
+      recHit("WM-W14", "work", "work-lord-watch");
+    }
+  }
+
+  // W4: มิติภพอริ (๖) ด้านการแก้ปัญหาและคู่แข่งในงาน (WM-W15..W16)
+  const ariStrong = [1, 2, 3, 4, 5, 6, 7, 8].filter(p => pls[p] && bhOf(p) === 6 && ([2, 4, 5, 6].includes(p) || hasTag(p, ["kaset", "uch"])));
+  if (ariStrong.length) {
+    addItem({
+      category: "work", themeKey: "work-ari-solve", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: "แรงหนุน",
+      title: "เด่นด้านการแก้โจทย์ยากและเปลี่ยนปัญหาเป็นผลงาน",
+      summary: "รับมือกับอุปสรรค การแข่งขัน หรือการจัดการความเสี่ยงได้ดี มักสร้างคุณค่าให้ทีมได้ชัดเจนเวลาต้องสะสางปัญหา",
+      evidence: ariStrong.map(p => `WM-W15: ดาว${SY_STAR_NAMES[p]} (${TH(p)}) สถิตภพอริ (๖) หนุนทักษะแก้โจทย์`)
+    });
+    recHit("WM-W15", "work", "work-ari-solve");
+  }
+  if (bh10 === 6) {
+    addItem({
+      category: "work", themeKey: "work-ari-solve", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: "เรื่องที่ควรใส่ใจ",
+      title: "ลักษณะงานมักผูกกับการแก้ปัญหาและจัดการภาระ",
+      summary: "งานที่ทำมักเกี่ยวข้องกับการตรวจสอบ แก้ไขปัญหา หรืออยู่ในสนามแข่งขันสูง การจัดลำดับความสำคัญให้ชัดจะช่วยลดความล้า",
+      evidence: [`WM-W16: เจ้าเรือนกัมมะ ดาว${SY_STAR_NAMES[l10]} (${TH(l10)}) สถิตภพอริ (๖)`]
+    });
+    recHit("WM-W16", "work", "work-ari-solve");
+  }
+
+  // W5: แรงเล็งจากภพพันธุ (๔) สู่ภพกัมมะ (๑๐) (WM-W17..W18)
+  if (pls[5] && bhOf(5) === 4) {
+    addItem({
+      category: "work", themeKey: "work-base-aspect", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: "แรงหนุน",
+      title: "ฐานความรู้และหลังบ้านช่วยหนุนการงานโดยตรง",
+      summary: "ความมั่นคงของครอบครัว พื้นฐานความรู้ และหลักคิดที่ดีช่วยส่งแรงหนุนให้การทำงานเดินหน้าได้ราบรื่นขึ้น",
+      evidence: ["WM-W17: ดาวพฤหัสบดี (๕) สถิตภพพันธุ (๔) เล็งภพกัมมะ (๑๐)"]
+    });
+    recHit("WM-W17", "work", "work-base-aspect");
+  }
+  if (pls[7] && bhOf(7) === 4) {
+    addItem({
+      category: "work", themeKey: "work-base-aspect", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: "เรื่องที่ควรใส่ใจ",
+      title: "ภาระหลังบ้านมีผลต่อจังหวะงาน ควรแบ่งขอบเขตให้ชัด",
+      summary: "ความรับผิดชอบด้านบ้านหรือภาระระยะยาวอาจดึงเวลาจากงานเป็นช่วงๆ การแบ่งเวลาและตารางงานให้ชัดเจนจะช่วยประคองได้ทั้งสองฝั่ง",
+      evidence: ["WM-W18: ดาวเสาร์ (๗) สถิตภพพันธุ (๔) เล็งภพกัมมะ (๑๐)"]
+    });
+    recHit("WM-W18", "work", "work-base-aspect");
+  }
+
+  // ---------- หมวดการเงินและหนี้ (money): 5 กลุ่มหลัก (18 กฎย่อย) ----------
+  // M1: ดาวสถิตภพกดุมภะ (๒) (WM-M01..M08)
+  const starsIn2 = [1, 2, 3, 4, 5, 6, 7, 8].filter(p => pls[p] && bhOf(p) === 2);
+  if (starsIn2.length) {
+    const first = TA_CANON_WM.moneyStarsIn2[starsIn2[0]];
+    const dir = starsIn2.some(p => [1, 4, 5, 6].includes(p)) ? "แรงหนุน" : first.dir;
+    const summary = starsIn2.length === 1
+      ? first.summary
+      : starsIn2.map(p => `ดาว${SY_STAR_NAMES[p]}: ${TA_CANON_WM.moneyStarsIn2[p].summary}`).join(" · ");
+    addItem({
+      category: "money", themeKey: "money-star-in-2", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: dir,
+      title: starsIn2.length === 1 ? first.title : `รูปแบบการเงินจากดาวในเรือนการเงิน (${starsIn2.map(p => SY_STAR_NAMES[p]).join(" · ")})`,
+      summary,
+      evidence: starsIn2.map(p => `${TA_CANON_WM.moneyStarsIn2[p].id}: ดาว${SY_STAR_NAMES[p]} (${TH(p)}) สถิตภพกดุมภะ (๒)`)
+    });
+    for (const p of starsIn2) recHit(TA_CANON_WM.moneyStarsIn2[p].id, "money", "money-star-in-2");
+  }
+
+  // M2: โยคการเงินและการต่อยอดทรัพย์ (WM-M09..M11)
+  if (bh2 && bh2 !== 2) {
+    const lTarget2 = lordOfBh(bh2);
+    if (lTarget2 !== l2 && pls[lTarget2] && bhOf(lTarget2) === 2) {
+      addItem({
+        category: "money", themeKey: "money-chain-support", scope: "พื้นชะตา",
+        weight: "ประเด็นหลัก", direction: "แรงหนุน",
+        title: "เกณฑ์สลับเรือนช่วยหมุนและพยุงสภาพคล่องการเงิน",
+        summary: `เรือนการเงินเชื่อมกลับไปมากับเรื่องภพ${SY_BHAVA_NAMES[bh2 - 1]} ช่วยให้หาทางหมุนเงินและฟื้นสภาพคล่องได้เมื่อวางแผนเป็นระบบ`,
+        evidence: [`WM-M09: ปริวรรตเกษตร (สลับเรือน) กดุมภะ–${SY_BHAVA_NAMES[bh2 - 1]} (ดาว${SY_STAR_NAMES[l2]} ↔ ดาว${SY_STAR_NAMES[lTarget2]})`]
+      });
+      recHit("WM-M09", "money", "money-chain-support");
+    }
+  }
+  if (bh2 === 11 || bh11 === 2 || (l11 !== l2 && bh11 && bh11 === bh2)) {
+    addItem({
+      category: "money", themeKey: "money-chain-support", scope: "พื้นชะตา",
+      weight: "ประเด็นหลัก", direction: "แรงหนุน",
+      title: "โครงสร้างรายได้และผลตอบแทนต่อยอดกันได้ดี",
+      summary: "ช่องทางรายได้หลักและผลตอบแทนเสริมเกื้อหนุนกัน มีโอกาสสะสมทรัพย์ได้ต่อเนื่องเมื่อคุมรายจ่ายให้อยู่ในแผน (ไม่รับรองผลลงทุน)",
+      evidence: [`WM-M10: เกณฑ์กดุมภะ–ลาภะเชื่อมโยง (เจ้าเรือนกดุมภะอยู่ภพ${SY_BHAVA_NAMES[bh2 - 1]} · เจ้าเรือนลาภะอยู่ภพ${SY_BHAVA_NAMES[bh11 - 1]})`]
+    });
+    recHit("WM-M10", "money", "money-chain-support");
+  }
+  if (bh2 === 5 || bh2 === 9 || bh5 === 2 || bh9 === 2) {
+    addItem({
+      category: "money", themeKey: "money-chain-support", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: "แรงหนุน",
+      title: "ต่อยอดรายได้ได้ดีจากทักษะใหม่และความรู้เฉพาะทาง",
+      summary: "การพัฒนาทักษะใหม่ โปรเจกต์สร้างสรรค์ หรือความรู้เฉพาะทางช่วยเปิดช่องทางรายได้เสริมได้ชัดเจน",
+      evidence: [`WM-M11: เกณฑ์กดุมภะเชื่อมภพปุตตะ/ศุภะ (กดุมภะ→${SY_BHAVA_NAMES[bh2 - 1]})`]
+    });
+    recHit("WM-M11", "money", "money-chain-support");
+  }
+
+  // M3: กำลังเจ้าเรือนกดุมภะ (WM-M12..M14)
+  if (bh2) {
+    const isKaset2 = hasTag(l2, ["kaset"]);
+    const isStrong2 = hasTag(l2, ["kaset", "uch", "mahajak", "rachachok"]);
+    const isWeak2 = !isStrong2 && hasTag(l2, ["nit", "pra"]);
+    if (isKaset2 && [6, 8, 12].includes(bh2)) {
+      addItem({
+        category: "money", themeKey: "money-lord-power", scope: "พื้นชะตา",
+        weight: "ปัจจัยเสริม", direction: "แรงหนุน",
+        title: "เจ้าเรือนการเงินเป็นเกษตรช่วยประคองให้ตั้งหลักได้",
+        summary: "แม้รายจ่ายหรือภาระหมุนเวียนจะสูงเป็นบางช่วง แต่กำลังเกษตรของเจ้าเรือนการเงินยังช่วยพยุงให้เอาตัวรอดและตั้งตัวได้ในระยะยาว",
+        evidence: [`WM-M13: เจ้าเรือนกดุมภะ ดาว${SY_STAR_NAMES[l2]} (${TH(l2)}) เป็นเกษตรในภพ${SY_BHAVA_NAMES[bh2 - 1]} (หลักข้อ ๑๔๘๖)`]
+      });
+      recHit("WM-M13", "money", "money-lord-power");
+    } else if (isStrong2) {
+      addItem({
+        category: "money", themeKey: "money-lord-power", scope: "พื้นชะตา",
+        weight: "ประเด็นหลัก", direction: "แรงหนุน",
+        title: "ฐานการเงินมีกำลังเด่น สร้างและรักษากระแสเงินสดได้ดี",
+        summary: "พื้นฐานการหาเงินและการรักษามูลค่าทรัพย์แข็งแรง มีศักยภาพในการวางแผนสะสมระยะยาว",
+        evidence: [`WM-M12: เจ้าเรือนกดุมภะ ดาว${SY_STAR_NAMES[l2]} (${TH(l2)}) ได้ตำแหน่ง${tagNames(l2, ["kaset", "uch", "mahajak", "rachachok"])}`]
+      });
+      recHit("WM-M12", "money", "money-lord-power");
+    } else if (isWeak2) {
+      addItem({
+        category: "money", themeKey: "money-lord-watch", scope: "พื้นชะตา",
+        weight: "ปัจจัยเสริม", direction: "เรื่องที่ควรใส่ใจ",
+        title: "ควรเน้นระบบออมอัตโนมัติและกันเงินสำรองก่อนขยายภาระ",
+        summary: "การตัดออมทันทีที่รายได้เข้าและกันเงินสำรองฉุกเฉินไว้ก่อน จะช่วยให้การเงินนิ่งและลดแรงกดดันเวลาเกิดรายจ่ายไม่คาดคิด",
+        evidence: [`WM-M14: เจ้าเรือนกดุมภะ ดาว${SY_STAR_NAMES[l2]} (${TH(l2)}) ได้ตำแหน่ง${tagNames(l2, ["nit", "pra"])}`]
+      });
+      recHit("WM-M14", "money", "money-lord-watch");
+    }
+  }
+
+  // M4: โครงสร้างหนี้สิน ภาระ และเงินหมุน (ภพอริ ๖ · มรณะ ๘ · วินาศ ๑๒ · WM-M15..M18)
+  if (bh2 === 6) {
+    addItem({
+      category: "money", themeKey: "money-debt-flow", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: "เรื่องที่ควรใส่ใจ",
+      title: "รายได้ผูกกับการแก้โจทย์ ควรคุมรายจ่ายประจำเป็นระบบ",
+      summary: "รายได้มักมาจากการแก้ปัญหา จัดการภาระ หรือการแข่งขัน ไม่ได้แปลว่าต้องเป็นหนี้ แต่การคุมรายจ่ายประจำและปิดหนี้ดอกเบี้ยสูงก่อนจะช่วยให้คล่องตัว",
+      evidence: [`WM-M15: เจ้าเรือนกดุมภะ ดาว${SY_STAR_NAMES[l2]} (${TH(l2)}) สถิตภพอริ (๖)`]
+    });
+    recHit("WM-M15", "money", "money-debt-flow");
+  }
+  if (bh2 === 8) {
+    addItem({
+      category: "money", themeKey: "money-debt-flow", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: "สมดุล",
+      title: "การเงินเกี่ยวข้องกับเงินหมุน ต้นทุนร่วม หรือทรัพย์เปลี่ยนมือ",
+      summary: "มักมีเรื่องการจัดการทุนร่วม เงินประกัน มรดก หรือเงินหมุนเป็นก้อน ควรทำเอกสารและสัญญาให้รัดกุมพร้อมเผื่อสภาพคล่องไว้",
+      evidence: [`WM-M16: เจ้าเรือนกดุมภะ ดาว${SY_STAR_NAMES[l2]} (${TH(l2)}) สถิตภพมรณะ (๘)`]
+    });
+    recHit("WM-M16", "money", "money-debt-flow");
+  }
+  if (bh2 === 12) {
+    addItem({
+      category: "money", themeKey: "money-debt-flow", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: "เรื่องที่ควรใส่ใจ",
+      title: "ควรแยกบัญชีออมจากบัญชีใช้จ่ายเพื่อกันรายจ่ายนอกแผน",
+      summary: "มักมีรายจ่ายเบื้องหลัง รายจ่ายเพื่อคนรอบข้าง หรือค่าใช้จ่ายที่ไม่ได้ตั้งงบไว้ล่วงหน้า การแยกบัญชีเก็บแบบไม่ผูกบัตรจะช่วยได้มาก",
+      evidence: [`WM-M17: เจ้าเรือนกดุมภะ ดาว${SY_STAR_NAMES[l2]} (${TH(l2)}) สถิตภพวินาศ (๑๒)`]
+    });
+    recHit("WM-M17", "money", "money-debt-flow");
+  }
+  if (bh6 === 2 && l6 !== l2) {
+    addItem({
+      category: "money", themeKey: "money-debt-flow", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: "เรื่องที่ควรใส่ใจ",
+      title: "มีภาระผ่อนชำระหรือรายจ่ายจุกจิกเดินคู่กับรายได้",
+      summary: "ควรจัดลำดับการจัดการภาระผูกพันและตั้งงบค่าใช้จ่ายประจำเดือนให้ชัด จะช่วยให้เหลือเงินเก็บเพิ่มขึ้นอย่างสม่ำเสมอ",
+      evidence: [`WM-M18: เจ้าเรือนอริ ดาว${SY_STAR_NAMES[l6]} (${TH(l6)}) สถิตภพกดุมภะ (๒)`]
+    });
+    recHit("WM-M18", "money", "money-debt-flow");
+  }
+
+  // M5: แรงเล็งจากภพมรณะ (๘) สู่ภพกดุมภะ (๒)
+  if ((pls[7] && bhOf(7) === 8) || (pls[8] && bhOf(8) === 8)) {
+    const heavy8 = [7, 8].filter(p => pls[p] && bhOf(p) === 8);
+    addItem({
+      category: "money", themeKey: "money-aspect-8", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: "เรื่องที่ควรใส่ใจ",
+      title: "ควรกันเงินสำรองเผื่อรายจ่ายฉับพลันหรือภาระผูกพันระยะยาว",
+      summary: "มีเกณฑ์รายจ่ายนอกแผนหรือภาระที่ต้องจัดการเป็นก้อนในบางจังหวะ การมีเงินสำรองฉุกเฉินและตรวจเงื่อนไขสัญญาก่อนตัดสินใจจะช่วยลดความเสี่ยงได้มาก",
+      evidence: heavy8.map(p => `WM-M19: ดาว${SY_STAR_NAMES[p]} (${TH(p)}) สถิตภพมรณะ (๘) เล็งภพกดุมภะ (๒)`)
+    });
+    recHit("WM-M19", "money", "money-aspect-8");
+  }
+  if (pls[5] && bhOf(5) === 8) {
+    addItem({
+      category: "money", themeKey: "money-aspect-8", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: "แรงหนุน",
+      title: "มีสติและจังหวะประคองเรื่องปรับโครงสร้างการเงินได้ดี",
+      summary: "แม้ต้องจัดการเรื่องทรัพย์เปลี่ยนมือ ประกัน หรือภาระก้อนใหญ่ ก็มักมีหลักคิดและทางออกที่ช่วยประคองให้ลงตัวได้",
+      evidence: ["WM-M20: ดาวพฤหัสบดี (๕) สถิตภพมรณะ (๘) เล็งภพกดุมภะ (๒)"]
+    });
+    recHit("WM-M20", "money", "money-aspect-8");
+  }
+
+  return hits;
+}
+
+// ================= v5.6.3-r093: สกัดกฎโหราศาสตร์ไทย ชุดที่ 2 (หมวดความรัก + ครอบครัว · 38 กฎย่อยใน 10 กลุ่ม) =================
+const TA_CANON_LF = {
+  version: "r093-lf-v1",
+  loveStarsIn7: {
+    1: { id: "LF-L01", dir: "สมดุล", title: "ความรักแบบให้เกียรติกันและชอบคู่ที่มีความเป็นผู้นำ", summary: "ชอบคู่ที่ชัดเจน มีหลักการ และพึ่งพาความคิดเห็นได้ การเว้นพื้นที่ให้ต่างฝ่ายได้แสดงบทบาทจะช่วยให้ความสัมพันธ์ราบรื่น" },
+    2: { id: "LF-L02", dir: "แรงหนุน", title: "ความรักเน้นความอบอุ่นและการดูแลใส่ใจกันใกล้ชิด", summary: "ให้ความสำคัญกับความรู้สึกและความอ่อนโยน ชอบคู่ที่คุยกันนุ่มนวลและดูแลกันสม่ำเสมอในชีวิตประจำวัน" },
+    3: { id: "LF-L03", dir: "สมดุล", title: "ความรักจริงจัง ชัดเจน และพร้อมลุยไปด้วยกัน", summary: "แสดงออกตรงไปตรงมาและพร้อมเคียงข้างเวลาเจอปัญหา เพียงควรลดความใจร้อนหรือคำพูดตรงเกินไปเวลาเห็นต่าง" },
+    4: { id: "LF-L04", dir: "แรงหนุน", title: "ความรักที่เดินหน้าด้วยการสื่อสารและคุยกันรู้เรื่อง", summary: "มักดึงดูดคู่ที่ฉลาด คุยสนุก หรือแลกเปลี่ยนมุมมองกันได้ดี การพูดคุยเปิดใจเป็นกุญแจสำคัญของความสัมพันธ์" },
+    5: { id: "LF-L05", dir: "แรงหนุน", title: "ความรักแบบผู้ใหญ่ จริงใจ และเป็นคู่คิดที่ดีต่อกัน", summary: "ให้คุณค่ากับความซื่อสัตย์ ศีลเสมอกัน และเป้าหมายชีวิตร่วมกัน คู่มักเป็นแรงสนับสนุนและที่ปรึกษาที่ดีให้กัน" },
+    6: { id: "LF-L06", dir: "แรงหนุน", title: "ความรักมีเสน่ห์ อบอุ่น และใส่ใจบรรยากาศร่วมกัน", summary: "ชอบความโรแมนติกและความกลมกลืน การแบ่งเวลาคุณภาพทำกิจกรรมร่วมกันช่วยให้ความผูกพันแน่นแฟ้นขึ้นมาก" },
+    7: { id: "LF-L07", dir: "สมดุล", title: "ความรักคิดระยะยาว เปิดใจช้าแต่มั่นคง", summary: "มองความสัมพันธ์แบบจริงจังและเน้นความยั่งยืน การผ่อนคลายความคาดหวังให้สบายขึ้นจะช่วยให้ใกล้ชิดกันง่ายขึ้น" },
+    8: { id: "LF-L08", dir: "สมดุล", title: "ความรักมีเสน่ห์เฉพาะตัวหรือต่างสไตล์กันอย่างน่าสนใจ", summary: "มักดึงดูดคู่ที่มีเอกลักษณ์ ต่างวัย ต่างสายงาน หรือต่างวัฒนธรรม การสื่อสารความคาดหวังให้ชัดตั้งแต่ต้นจะช่วยให้ลงตัว" }
+  },
+  familyStarsIn4: {
+    1: { id: "LF-F01", dir: "สมดุล", title: "บ้านมีระเบียบและมีผู้ใหญ่ที่เป็นเสาหลักชัดเจน", summary: "ครอบครัวให้ความสำคัญกับหลักการและบทบาทหน้าที่ มักมีผู้ใหญ่ที่มีอิทธิพลต่อการตัดสินใจสำคัญในบ้าน" },
+    2: { id: "LF-F02", dir: "แรงหนุน", title: "บ้านอบอุ่น ผูกพันทางใจ และดูแลกันใกล้ชิด", summary: "บรรยากาศครอบครัวเน้นความห่วงใยและการดูแลกัน โดยเฉพาะความผูกพันกับคุณแม่หรือผู้ใหญ่ในบ้าน" },
+    3: { id: "LF-F03", dir: "สมดุล", title: "คนในบ้านกระฉับกระเฉง พูดตรง และช่วยกันลงมือทำ", summary: "สมาชิกในบ้านมักตัดสินใจไวและพร้อมช่วยกันแก้ปัญหา ควรผ่อนโทนคำพูดให้เย็นลงเวลาคุยเรื่องสำคัญในบ้าน" },
+    4: { id: "LF-F04", dir: "แรงหนุน", title: "บรรยากาศบ้านเน้นการพูดคุยและแลกเปลี่ยนเรียนรู้", summary: "ครอบครัวเปิดรับการสื่อสาร ชอบแลกเปลี่ยนข้อมูล หรือมีผู้คนแวะเวียนติดต่อสม่ำเสมอ" },
+    5: { id: "LF-F05", dir: "แรงหนุน", title: "บ้านเป็นแหล่งพลังใจ หลักคิด และมีผู้ใหญ่คอยหนุน", summary: "รากฐานครอบครัวมีความอบอุ่นและมีเหตุผล มักได้รับคำแนะนำดีๆ จากผู้ใหญ่ในบ้านเป็นเกราะพยุงใจ" },
+    6: { id: "LF-F06", dir: "แรงหนุน", title: "ใส่ใจความน่าอยู่และความกลมกลืนในบ้าน", summary: "ชอบจัดบ้านให้สวยงาม สะดวกสบาย และสร้างบรรยากาศที่คนในครอบครัวอยากใช้เวลาร่วมกัน" },
+    7: { id: "LF-F07", dir: "สมดุล", title: "รับผิดชอบต่อบ้านสูงและค่อยๆ สร้างรากฐานมั่นคง", summary: "มีความผูกพันกับหน้าที่ดูแลบ้านและทรัพย์สินระยะยาว แม้บางช่วงภาระจะมากแต่ช่วยวางฐานชีวิตได้แข็งแรง" },
+    8: { id: "LF-F08", dir: "สมดุล", title: "มีจังหวะปรับเปลี่ยนที่อยู่หรือจัดรูปแบบบ้านใหม่", summary: "มีแนวโน้มโยกย้าย ปรับปรุงที่อยู่อาศัย หรือจัดระบบบ้านต่างจากเดิม ควรตรวจเอกสารทรัพย์สินและข้อตกลงให้ชัดเจน" }
+  }
+};
+
+function thaiAstroCanonLFOf(ch, ctx) {
+  if (!ctx || !ctx.L || !ctx.pls || !ctx.addItem) return [];
+  const { pls, bhOf, lordOfBh, dg, addItem } = ctx;
+  const hits = [];
+  const recHit = (id, cat, themeKey) => hits.push({ id, category: cat, themeKey });
+  const tagsOf = p => {
+    const it = dg && Array.isArray(dg.all) ? dg.all.find(x => x.p === p) : null;
+    return it && Array.isArray(it.tags) ? it.tags : [];
+  };
+  const hasTag = (p, keys) => tagsOf(p).some(t => keys.includes(t.key));
+  const tagNames = (p, keys) => tagsOf(p).filter(t => keys.includes(t.key)).map(t => t.name || t.short).join("/");
+
+  const l1 = lordOfBh(1), bh1 = pls[l1] ? bhOf(l1) : 0;
+  const l2 = lordOfBh(2), bh2 = pls[l2] ? bhOf(l2) : 0;
+  const l4 = lordOfBh(4), bh4 = pls[l4] ? bhOf(l4) : 0;
+  const l5 = lordOfBh(5), bh5 = pls[l5] ? bhOf(l5) : 0;
+  const l7 = lordOfBh(7), bh7 = pls[l7] ? bhOf(l7) : 0;
+  const l9 = lordOfBh(9), bh9 = pls[l9] ? bhOf(l9) : 0;
+  const l11 = lordOfBh(11), bh11 = pls[l11] ? bhOf(l11) : 0;
+
+  // ---------- หมวดความรัก (love): 5 กลุ่มหลัก (19 กฎย่อย) ----------
+  // L1: ดาวสถิตภพปัตนิ (๗) (LF-L01..L08)
+  const starsIn7 = [1, 2, 3, 4, 5, 6, 7, 8].filter(p => pls[p] && bhOf(p) === 7);
+  if (starsIn7.length) {
+    const first = TA_CANON_LF.loveStarsIn7[starsIn7[0]];
+    const dir = starsIn7.some(p => [2, 4, 5, 6].includes(p)) ? "แรงหนุน" : first.dir;
+    const summary = starsIn7.length === 1
+      ? first.summary
+      : starsIn7.map(p => `ดาว${SY_STAR_NAMES[p]}: ${TA_CANON_LF.loveStarsIn7[p].summary}`).join(" · ");
+    addItem({
+      category: "love", themeKey: "love-star-in-7", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: dir,
+      title: starsIn7.length === 1 ? first.title : `ลักษณะความสัมพันธ์จากดาวในเรือนคู่ครอง (${starsIn7.map(p => SY_STAR_NAMES[p]).join(" · ")})`,
+      summary,
+      evidence: starsIn7.map(p => `${TA_CANON_LF.loveStarsIn7[p].id}: ดาว${SY_STAR_NAMES[p]} (${TH(p)}) สถิตภพปัตนิ (๗)`)
+    });
+    for (const p of starsIn7) recHit(TA_CANON_LF.loveStarsIn7[p].id, "love", "love-star-in-7");
+  }
+
+  // L2: โยคเกณฑ์เชื่อมต่อภพคู่ครอง — ปริวรรตเกษตร / ตนุ–ปัตนิ / ปัตนิ–ปุตตะ–ศุภะ–ลาภะ (LF-L09..L11)
+  if (bh7 && bh7 !== 7) {
+    const lTarget7 = lordOfBh(bh7);
+    if (lTarget7 !== l7 && pls[lTarget7] && bhOf(lTarget7) === 7) {
+      addItem({
+        category: "love", themeKey: "love-chain-support", scope: "พื้นชะตา",
+        weight: "ประเด็นหลัก", direction: "แรงหนุน",
+        title: "เกณฑ์สลับเรือนช่วยประคองและปรับจูนความสัมพันธ์ได้ดี",
+        summary: `เรือนคู่ครองเชื่อมเกื้อหนุนกับเรื่องภพ${SY_BHAVA_NAMES[bh7 - 1]} ช่วยให้ต่างฝ่ายต่างเติมเต็มและประคองความสัมพันธ์ผ่านช่วงปรับตัวได้`,
+        evidence: [`LF-L09: ปริวรรตเกษตร (สลับเรือน) ปัตนิ–${SY_BHAVA_NAMES[bh7 - 1]} (ดาว${SY_STAR_NAMES[l7]} ↔ ดาว${SY_STAR_NAMES[lTarget7]})`]
+      });
+      recHit("LF-L09", "love", "love-chain-support");
+    }
+  }
+  if (bh7 === 1 || bh1 === 7 || (l1 !== l7 && bh1 && bh1 === bh7)) {
+    addItem({
+      category: "love", themeKey: "love-chain-support", scope: "พื้นชะตา",
+      weight: "ประเด็นหลัก", direction: "แรงหนุน",
+      title: "ตัวตนและคู่ครองเชื่อมโยงกันใกล้ชิด",
+      summary: "ให้ความสำคัญกับการเดินเคียงข้างกันและการสนับสนุนเป้าหมายชีวิต คู่มักมีบทบาทสำคัญต่อการตัดสินใจและแรงใจของคุณ",
+      evidence: [`LF-L10: เกณฑ์ตนุ–ปัตนิเชื่อมโยง (ตนุลัคน์อยู่ภพ${SY_BHAVA_NAMES[bh1 - 1]} · เจ้าเรือนปัตนิอยู่ภพ${SY_BHAVA_NAMES[bh7 - 1]})`]
+    });
+    recHit("LF-L10", "love", "love-chain-support");
+  }
+  if (bh7 === 5 || bh7 === 9 || bh7 === 11 || bh5 === 7 || bh9 === 7 || bh11 === 7) {
+    addItem({
+      category: "love", themeKey: "love-chain-support", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: "แรงหนุน",
+      title: "คู่ครองและคนรู้ใจช่วยเติมพลังใจและโอกาสดีในชีวิต",
+      summary: "ความสัมพันธ์มักพาความสดใส แนวคิดที่ส่งเสริมกัน หรือเปิดช่องทางโอกาสใหม่ๆ ให้เติบโตไปด้วยกันได้ดี",
+      evidence: [`LF-L11: เกณฑ์ปัตนิเชื่อมภพปุตตะ/ศุภะ/ลาภะ (ปัตนิ→${SY_BHAVA_NAMES[bh7 - 1]})`]
+    });
+    recHit("LF-L11", "love", "love-chain-support");
+  }
+
+  // L3: กำลังเจ้าเรือนปัตนิ (LF-L12..L14)
+  if (bh7) {
+    const isKaset7 = hasTag(l7, ["kaset"]);
+    const isStrong7 = hasTag(l7, ["kaset", "uch", "mahajak", "rachachok"]);
+    const isWeak7 = !isStrong7 && hasTag(l7, ["nit", "pra"]);
+    if (isKaset7 && [6, 8, 12].includes(bh7)) {
+      addItem({
+        category: "love", themeKey: "love-lord-power", scope: "พื้นชะตา",
+        weight: "ปัจจัยเสริม", direction: "แรงหนุน",
+        title: "เจ้าเรือนคู่ครองเป็นเกษตรช่วยประคองรักให้ยืนระยะ",
+        summary: "แม้ความสัมพันธ์จะมีโจทย์เรื่องระยะห่างหรือการปรับตัวเป็นบางช่วง แต่กำลังเกษตรยังช่วยประคองให้ตั้งหลักและอยู่กันได้ยาว",
+        evidence: [`LF-L13: เจ้าเรือนปัตนิ ดาว${SY_STAR_NAMES[l7]} (${TH(l7)}) เป็นเกษตรในภพ${SY_BHAVA_NAMES[bh7 - 1]} (หลักข้อ ๑๔๘๖)`]
+      });
+      recHit("LF-L13", "love", "love-lord-power");
+    } else if (isStrong7) {
+      addItem({
+        category: "love", themeKey: "love-lord-power", scope: "พื้นชะตา",
+        weight: "ประเด็นหลัก", direction: "แรงหนุน",
+        title: "แกนความสัมพันธ์มั่นคง มีศักยภาพสร้างคู่ระยะยาว",
+        summary: "พื้นฐานด้านคู่ครองแข็งแรง มีแนวโน้มสร้างความสัมพันธ์ที่พึ่งพาได้และสนับสนุนกันอย่างต่อเนื่อง",
+        evidence: [`LF-L12: เจ้าเรือนปัตนิ ดาว${SY_STAR_NAMES[l7]} (${TH(l7)}) ได้ตำแหน่ง${tagNames(l7, ["kaset", "uch", "mahajak", "rachachok"])}`]
+      });
+      recHit("LF-L12", "love", "love-lord-power");
+    } else if (isWeak7) {
+      addItem({
+        category: "love", themeKey: "love-lord-watch", scope: "พื้นชะตา",
+        weight: "ปัจจัยเสริม", direction: "เรื่องที่ควรใส่ใจ",
+        title: "การสื่อสารตรงไปตรงมาช่วยลดช่องว่างความเข้าใจในรัก",
+        summary: "ไม่ควรเก็บความน้อยใจหรือคาดหวังให้อีกฝ่ายเดาใจเอง การพูดคุยความต้องการอย่างนุ่มนวลและชัดเจนจะช่วยให้ความรักสบายใจขึ้นมาก",
+        evidence: [`LF-L14: เจ้าเรือนปัตนิ ดาว${SY_STAR_NAMES[l7]} (${TH(l7)}) ได้ตำแหน่ง${tagNames(l7, ["nit", "pra"])}`]
+      });
+      recHit("LF-L14", "love", "love-lord-watch");
+    }
+  }
+
+  // L4: มิติการปรับตัวของความสัมพันธ์ (อริ ๖ · มรณะ ๘ · วินาศ ๑๒ · LF-L15..L17)
+  if (bh7 === 6) {
+    addItem({
+      category: "love", themeKey: "love-adjust-pattern", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: "เรื่องที่ควรใส่ใจ",
+      title: "การตกลงกติการ่วมกันชัดๆ ช่วยลดการเห็นต่างเรื่องจุกจิก",
+      summary: "มักมีมุมมองต่างกันในรายละเอียดชีวิตประจำวันได้ง่าย การแบ่งหน้าที่ให้ชัดและคุยกันด้วยเหตุผลจะช่วยให้ราบรื่นขึ้นมาก",
+      evidence: [`LF-L15: เจ้าเรือนปัตนิ ดาว${SY_STAR_NAMES[l7]} (${TH(l7)}) สถิตภพอริ (๖)`]
+    });
+    recHit("LF-L15", "love", "love-adjust-pattern");
+  }
+  if (bh7 === 8) {
+    addItem({
+      category: "love", themeKey: "love-adjust-pattern", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: "สมดุล",
+      title: "ความรักเหมาะกับพื้นที่ส่วนตัวหรือคู่ที่ต่างวัย/ต่างถิ่น",
+      summary: "ความสัมพันธ์มักลงตัวเมื่อมีจังหวะให้ต่างฝ่ายมีพื้นที่ส่วนตัว หรือเป็นคู่ที่ต่างสายงาน ต่างวัย หรือผ่านการปรับจูนกันอย่างเข้าใจ",
+      evidence: [`LF-L16: เจ้าเรือนปัตนิ ดาว${SY_STAR_NAMES[l7]} (${TH(l7)}) สถิตภพมรณะ (๘)`]
+    });
+    recHit("LF-L16", "love", "love-adjust-pattern");
+  }
+  if (bh7 === 12) {
+    addItem({
+      category: "love", themeKey: "love-adjust-pattern", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: "สมดุล",
+      title: "ชอบความรักแบบเรียบง่ายเป็นส่วนตัว ควรหมั่นเช็กใจกัน",
+      summary: "มักถนัดความสัมพันธ์ที่ไม่หวือหวาหรือมีช่วงที่ต่างฝ่ายต้องจัดการภาระส่วนตัว การสื่อสารสม่ำเสมอช่วยรักษาความใกล้ชิดได้ดี",
+      evidence: [`LF-L17: เจ้าเรือนปัตนิ ดาว${SY_STAR_NAMES[l7]} (${TH(l7)}) สถิตภพวินาศ (๑๒)`]
+    });
+    recHit("LF-L17", "love", "love-adjust-pattern");
+  }
+
+  // L5: ดาวศุกร์ (๖) ตัวแทนความรักและเสน่ห์ (LF-L18..L19)
+  if (pls[6]) {
+    const bh6Star = bhOf(6);
+    const vStrong = hasTag(6, ["kaset", "uch", "mahajak", "rachachok"]);
+    const vWeak = !vStrong && (hasTag(6, ["nit", "pra"]) || [6, 8, 12].includes(bh6Star));
+    if (vStrong) {
+      addItem({
+        category: "love", themeKey: "love-venus-style", scope: "พื้นชะตา",
+        weight: "ปัจจัยเสริม", direction: "แรงหนุน",
+        title: "พลังเสน่ห์และความอบอุ่นทางใจโดดเด่นตามพื้นชะตา",
+        summary: "มีเสน่ห์น่าคบหาและสร้างบรรยากาศความสัมพันธ์ให้น่าอยู่ได้ดี ดึงดูดมิตรภาพและความรักที่เกื้อหนุนกัน",
+        evidence: [`LF-L18: ดาวศุกร์ (๖) ได้ตำแหน่ง${tagNames(6, ["kaset", "uch", "mahajak", "rachachok"])} (ภพ${SY_BHAVA_NAMES[bh6Star - 1]})`]
+      });
+      recHit("LF-L18", "love", "love-venus-style");
+    } else if (vWeak) {
+      addItem({
+        category: "love", themeKey: "love-venus-style", scope: "พื้นชะตา",
+        weight: "ปัจจัยเสริม", direction: "เรื่องที่ควรใส่ใจ",
+        title: "ดูแลสมดุลระหว่างการให้และการรับในความรัก",
+        summary: "อาจทุ่มเทให้คนรักมากหรือเก็บความคาดหวังไว้เงียบๆ การดูแลใจตัวเองควบคู่ไปกับการสื่อสารอย่างเปิดเผยช่วยให้รักมั่นคงขึ้น",
+        evidence: [`LF-L19: ดาวศุกร์ (๖) สถิตภพ${SY_BHAVA_NAMES[bh6Star - 1]} (${TH(bh6Star)})${hasTag(6, ["nit", "pra"]) ? " · ตำแหน่ง" + tagNames(6, ["nit", "pra"]) : ""}`]
+      });
+      recHit("LF-L19", "love", "love-venus-style");
+    }
+  }
+
+  // ---------- หมวดครอบครัว (family): 5 กลุ่มหลัก (19 กฎย่อย) ----------
+  // F1: ดาวสถิตภพพันธุ (๔) (LF-F01..F08)
+  const starsIn4 = [1, 2, 3, 4, 5, 6, 7, 8].filter(p => pls[p] && bhOf(p) === 4);
+  if (starsIn4.length) {
+    const first = TA_CANON_LF.familyStarsIn4[starsIn4[0]];
+    const dir = starsIn4.some(p => [2, 4, 5, 6].includes(p)) ? "แรงหนุน" : first.dir;
+    const summary = starsIn4.length === 1
+      ? first.summary
+      : starsIn4.map(p => `ดาว${SY_STAR_NAMES[p]}: ${TA_CANON_LF.familyStarsIn4[p].summary}`).join(" · ");
+    addItem({
+      category: "family", themeKey: "family-star-in-4", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: dir,
+      title: starsIn4.length === 1 ? first.title : `บรรยากาศบ้านจากดาวในเรือนครอบครัว (${starsIn4.map(p => SY_STAR_NAMES[p]).join(" · ")})`,
+      summary,
+      evidence: starsIn4.map(p => `${TA_CANON_LF.familyStarsIn4[p].id}: ดาว${SY_STAR_NAMES[p]} (${TH(p)}) สถิตภพพันธุ (๔)`)
+    });
+    for (const p of starsIn4) recHit(TA_CANON_LF.familyStarsIn4[p].id, "family", "family-star-in-4");
+  }
+
+  // F2: โยคเกณฑ์เชื่อมต่อภพพันธุ — ปริวรรตเกษตร / ตนุ–พันธุ / พันธุ–กดุมภะ–ศุภะ–ลาภะ (LF-F09..F11)
+  if (bh4 && bh4 !== 4) {
+    const lTarget4 = lordOfBh(bh4);
+    if (lTarget4 !== l4 && pls[lTarget4] && bhOf(lTarget4) === 4) {
+      addItem({
+        category: "family", themeKey: "family-chain-support", scope: "พื้นชะตา",
+        weight: "ประเด็นหลัก", direction: "แรงหนุน",
+        title: "เกณฑ์สลับเรือนช่วยพยุงรากฐานบ้านและครอบครัว",
+        summary: `เรื่องบ้านและครอบครัวเชื่อมเกื้อหนุนกับภพ${SY_BHAVA_NAMES[bh4 - 1]} ช่วยให้มีแรงพยุงและตั้งหลักเรื่องที่อยู่อาศัยได้มั่นคง`,
+        evidence: [`LF-F09: ปริวรรตเกษตร (สลับเรือน) พันธุ–${SY_BHAVA_NAMES[bh4 - 1]} (ดาว${SY_STAR_NAMES[l4]} ↔ ดาว${SY_STAR_NAMES[lTarget4]})`]
+      });
+      recHit("LF-F09", "family", "family-chain-support");
+    }
+  }
+  if (bh4 === 1 || bh1 === 4 || (l1 !== l4 && bh1 && bh1 === bh4)) {
+    addItem({
+      category: "family", themeKey: "family-chain-support", scope: "พื้นชะตา",
+      weight: "ประเด็นหลัก", direction: "แรงหนุน",
+      title: "ผูกพันกับบ้านและครอบครัวเป็นพื้นที่ปลอดภัยหลัก",
+      summary: "ความสงบสุขของบ้านและความสัมพันธ์กับคนในครอบครัวมีผลโดยตรงต่อพลังใจและความมั่นใจในชีวิตประจำวัน",
+      evidence: [`LF-F10: เกณฑ์ตนุ–พันธุเชื่อมโยง (ตนุลัคน์อยู่ภพ${SY_BHAVA_NAMES[bh1 - 1]} · เจ้าเรือนพันธุอยู่ภพ${SY_BHAVA_NAMES[bh4 - 1]})`]
+    });
+    recHit("LF-F10", "family", "family-chain-support");
+  }
+  if (bh4 === 2 || bh4 === 9 || bh4 === 11 || bh2 === 4 || bh9 === 4 || bh11 === 4) {
+    addItem({
+      category: "family", themeKey: "family-chain-support", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: "แรงหนุน",
+      title: "บ้านและทรัพย์สินรากฐานเชื่อมโยงความมั่นคงระยะยาว",
+      summary: "ครอบครัว ที่อยู่อาศัย หรือทรัพย์สินมั่นคงมีส่วนช่วยต่อยอดฐานะและสร้างความอุ่นใจในระยะยาวได้ดี",
+      evidence: [`LF-F11: เกณฑ์พันธุเชื่อมภพกดุมภะ/ศุภะ/ลาภะ (พันธุ→${SY_BHAVA_NAMES[bh4 - 1]})`]
+    });
+    recHit("LF-F11", "family", "family-chain-support");
+  }
+
+  // F3: กำลังเจ้าเรือนพันธุ (LF-F12..F14)
+  if (bh4) {
+    const isKaset4 = hasTag(l4, ["kaset"]);
+    const isStrong4 = hasTag(l4, ["kaset", "uch", "mahajak", "rachachok"]);
+    const isWeak4 = !isStrong4 && hasTag(l4, ["nit", "pra"]);
+    if (isKaset4 && [6, 8, 12].includes(bh4)) {
+      addItem({
+        category: "family", themeKey: "family-lord-power", scope: "พื้นชะตา",
+        weight: "ปัจจัยเสริม", direction: "แรงหนุน",
+        title: "เจ้าเรือนพันธุเป็นเกษตรช่วยประคองให้มีหลักแหล่งมั่นคง",
+        summary: "แม้จะมีช่วงต้องย้ายถิ่นหรือช่วยแก้โจทย์ในบ้าน แต่กำลังเกษตรยังช่วยประคองให้มีรากฐานและที่พึ่งทางใจที่มั่นคงในระยะยาว",
+        evidence: [`LF-F13: เจ้าเรือนพันธุ ดาว${SY_STAR_NAMES[l4]} (${TH(l4)}) เป็นเกษตรในภพ${SY_BHAVA_NAMES[bh4 - 1]} (หลักข้อ ๑๔๘๖)`]
+      });
+      recHit("LF-F13", "family", "family-lord-power");
+    } else if (isStrong4) {
+      addItem({
+        category: "family", themeKey: "family-lord-power", scope: "พื้นชะตา",
+        weight: "ประเด็นหลัก", direction: "แรงหนุน",
+        title: "รากฐานครอบครัวและทรัพย์สินที่อยู่อาศัยแข็งแรง",
+        summary: "มีพื้นฐานที่ดีด้านบ้าน ที่อยู่อาศัย และแรงสนับสนุนจากครอบครัว ช่วยให้ตั้งหลักชีวิตได้มั่นคง",
+        evidence: [`LF-F12: เจ้าเรือนพันธุ ดาว${SY_STAR_NAMES[l4]} (${TH(l4)}) ได้ตำแหน่ง${tagNames(l4, ["kaset", "uch", "mahajak", "rachachok"])}`]
+      });
+      recHit("LF-F12", "family", "family-lord-power");
+    } else if (isWeak4) {
+      addItem({
+        category: "family", themeKey: "family-lord-watch", scope: "พื้นชะตา",
+        weight: "ปัจจัยเสริม", direction: "เรื่องที่ควรใส่ใจ",
+        title: "ควรแบ่งบทบาทดูแลในบ้านให้ชัดเพื่อลดความเหนื่อยสะสม",
+        summary: "การวางแผนเรื่องที่อยู่อาศัยและตกลงหน้าที่รับผิดชอบในครอบครัวร่วมกันจะช่วยให้บรรยากาศในบ้านเบาสบายขึ้น",
+        evidence: [`LF-F14: เจ้าเรือนพันธุ ดาว${SY_STAR_NAMES[l4]} (${TH(l4)}) ได้ตำแหน่ง${tagNames(l4, ["nit", "pra"])}`]
+      });
+      recHit("LF-F14", "family", "family-lord-watch");
+    }
+  }
+
+  // F4: โครงสร้างภาระและระยะห่างในบ้าน (อริ ๖ · มรณะ ๘ · วินาศ ๑๒ · LF-F15..F17)
+  if (bh4 === 6) {
+    addItem({
+      category: "family", themeKey: "family-care-pattern", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: "เรื่องที่ควรใส่ใจ",
+      title: "มักต้องช่วยจัดการธุระและแก้โจทย์จุกจิกในครอบครัว",
+      summary: "มักเป็นคนที่คนในบ้านนึกถึงเวลาต้องจัดการปัญหา การแบ่งหน้าที่และขอความร่วมมือกันในบ้านจะช่วยให้ไม่แบกไว้คนเดียว",
+      evidence: [`LF-F15: เจ้าเรือนพันธุ ดาว${SY_STAR_NAMES[l4]} (${TH(l4)}) สถิตภพอริ (๖)`]
+    });
+    recHit("LF-F15", "family", "family-care-pattern");
+  }
+  if (bh4 === 8) {
+    addItem({
+      category: "family", themeKey: "family-care-pattern", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: "สมดุล",
+      title: "มีเกณฑ์อยู่ห่างบ้าน ปรับปรุงที่อยู่ หรือจัดการทรัพย์สินร่วม",
+      summary: "มักมีช่วงย้ายที่อยู่ ปรับปรุงบ้าน หรือช่วยดูแลเรื่องทรัพย์สิน/มรดกในครอบครัว ควรจัดทำเอกสารและข้อตกลงให้เรียบร้อย",
+      evidence: [`LF-F16: เจ้าเรือนพันธุ ดาว${SY_STAR_NAMES[l4]} (${TH(l4)}) สถิตภพมรณะ (๘)`]
+    });
+    recHit("LF-F16", "family", "family-care-pattern");
+  }
+  if (bh4 === 12) {
+    addItem({
+      category: "family", themeKey: "family-care-pattern", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: "สมดุล",
+      title: "ชอบพื้นที่ส่วนตัวในบ้านหรือมีช่วงต้องอยู่ไกลครอบครัว",
+      summary: "การมีมุมสงบส่วนตัวช่วยให้พักใจได้ดี และหากอยู่ห่างบ้านการโทรคุยหรือสื่อสารกันสม่ำเสมอจะช่วยรักษาความอบอุ่นได้ดีมาก",
+      evidence: [`LF-F17: เจ้าเรือนพันธุ ดาว${SY_STAR_NAMES[l4]} (${TH(l4)}) สถิตภพวินาศ (๑๒)`]
+    });
+    recHit("LF-F17", "family", "family-care-pattern");
+  }
+
+  // F5: มิติบุตร บริวาร และแรงเล็งจากภพกัมมะ (๑๐) สู่ภพพันธุ (๔) (LF-F18..F19)
+  const goodPutta = [5, 6].filter(p => pls[p] && bhOf(p) === 5);
+  if (goodPutta.length) {
+    addItem({
+      category: "family", themeKey: "family-putta-aspect", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: "แรงหนุน",
+      title: "ความสัมพันธ์กับลูกหลาน บริวาร หรือคนรุ่นน้องอบอุ่น",
+      summary: "มักได้รับความร่วมมือ ความสดใส และกำลังใจจากลูกหลาน บริวาร หรือคนอายุน้อยกว่าในบ้านและทีมงาน",
+      evidence: goodPutta.map(p => `LF-F18: ดาว${SY_STAR_NAMES[p]} (${TH(p)}) สถิตภพปุตตะ (๕)`)
+    });
+    recHit("LF-F18", "family", "family-putta-aspect");
+  }
+  if (pls[5] && bhOf(5) === 10) {
+    addItem({
+      category: "family", themeKey: "family-putta-aspect", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: "แรงหนุน",
+      title: "ความก้าวหน้าในหน้าที่การงานช่วยยกระดับความมั่นคงของบ้าน",
+      summary: "ความน่าเชื่อถือและผลงานในสายงานช่วยส่งแรงหนุนกลับมาเสริมความอุ่นใจและฐานะของครอบครัวโดยตรง",
+      evidence: ["LF-F19: ดาวพฤหัสบดี (๕) สถิตภพกัมมะ (๑๐) เล็งภพพันธุ (๔)"]
+    });
+    recHit("LF-F19", "family", "family-putta-aspect");
+  }
+
+  return hits;
+}
+
+// ================= v5.6.3-r094: สกัดกฎโหราศาสตร์ไทย ชุดที่ 3 (หมวดลาภและโอกาส + พื้นฐานชีวิต · 38 กฎย่อยใน 10 กลุ่ม · ปิดครบ 6 หมวด) =================
+const TA_CANON_LL = {
+  version: "r094-ll-v1",
+  luckStarsIn11: {
+    1: { id: "LL-K01", dir: "แรงหนุน", title: "โอกาสและผลตอบแทนมาจากบทบาทนำและชื่อเสียง", summary: "มักได้โอกาสดีจากผลงานที่ออกหน้า ความเชื่อมั่น หรือการสนับสนุนจากผู้ใหญ่และผู้มีอำนาจตัดสินใจ" },
+    2: { id: "LL-K02", dir: "แรงหนุน", title: "โอกาสและลาภผลมาจากเครือข่ายและความเอ็นดู", summary: "เข้ากับคนง่ายและมักได้รับความช่วยเหลือหรือคำแนะนำโอกาสใหม่ๆ จากเพื่อนฝูง ลูกค้า หรือผู้คนรอบตัว" },
+    3: { id: "LL-K03", dir: "แรงหนุน", title: "โอกาสเปิดชัดเมื่อกล้าลงมือทำและลุยก่อน", summary: "ลาภผลมักเกิดจากความขยัน การตัดสินใจไว และการคว้าจังหวะแข่งขัน ไม่ใช่การรอคอยเฉยๆ" },
+    4: { id: "LL-K04", dir: "แรงหนุน", title: "โอกาสใหม่เกิดจากการสื่อสาร ข้อมูล และคอนเนกชัน", summary: "การพูดคุย แลกเปลี่ยนไอเดีย หรือทำงานด้านข้อมูลและการค้าช่วยเปิดช่องทางผลตอบแทนได้หลายทาง" },
+    5: { id: "LL-K05", dir: "แรงหนุน", title: "โอกาสดีและแรงหนุนจากผู้รู้หรือผู้ใหญ่สม่ำเสมอ", summary: "มักได้จังหวะดีจากการเรียนรู้ ความน่าเชื่อถือ และคำแนะนำที่มีคุณค่าจากผู้มีประสบการณ์" },
+    6: { id: "LL-K06", dir: "แรงหนุน", title: "โอกาสและผลตอบแทนไหลมาพร้อมเสน่ห์และงานสร้างสรรค์", summary: "มิตรภาพที่ดี รสนิยม และงานที่สร้างความสุขให้ผู้คนมักดึงดูดผลตอบแทนและโอกาสใหม่เข้ามาได้ง่าย" },
+    7: { id: "LL-K07", dir: "สมดุล", title: "ผลตอบแทนและโอกาสก้อนใหญ่มาจากการยืนระยะ", summary: "ความสำเร็จและผลลัพธ์อาจไม่ได้มาแบบฉาบฉวย แต่มักงอกเงยชัดเจนเมื่อสะสมผลงานและเครือข่ายอย่างต่อเนื่อง" },
+    8: { id: "LL-K08", dir: "สมดุล", title: "โอกาสแปลกใหม่จากเทคโนโลยี ต่างแดน หรือช่องทางนอกกรอบ", summary: "มักเจอจังหวะดีในงานออนไลน์ ต่างประเทศ หรือแนวทางใหม่ที่คนอื่นยังมองไม่เห็น (ควรตรวจเงื่อนไขให้รอบคอบก่อนรับ)" }
+  },
+  lifeStarsIn1: {
+    1: { id: "LL-I01", dir: "แรงหนุน", title: "บุคลิกมั่นใจ ชัดเจน และมีความเป็นผู้นำในตัว", summary: "กล้าคิดกล้าตัดสินใจ มีศักดิ์ศรีและเป้าหมายชัด ควรเปิดรับฟังมุมมองรอบข้างควบคู่กันจะยิ่งเสริมบารมี" },
+    2: { id: "LL-I02", dir: "แรงหนุน", title: "บุคลิกอ่อนโยน เข้าใจอารมณ์คน และปรับตัวเก่ง", summary: "รับรู้ความรู้สึกคนรอบข้างไว มีเสน่ห์เป็นมิตร ควรดูแลจังหวะอารมณ์ไม่ให้แบกความกังวลของคนอื่นมากเกินไป" },
+    3: { id: "LL-I03", dir: "สมดุล", title: "พลังลงมือทำสูง กล้าลุย และไม่ยอมแพ้ง่าย", summary: "เป็นคนตรงไปตรงมา กระฉับกระเฉง และกล้าเผชิญหน้าปัญหา เพียงคุมจังหวะความเร่งร้อนให้พอดีจะไปได้ไกลมาก" },
+    4: { id: "LL-I04", dir: "แรงหนุน", title: "ช่างคิด ช่างสังเกต และสื่อสารเชื่อมโยงเก่ง", summary: "เรียนรู้ไว ชอบตั้งคำถามและวิเคราะห์ข้อมูลก่อนตัดสินใจ เหมาะกับการพัฒนาทักษะใหม่ๆ ตลอดเวลา" },
+    5: { id: "LL-I05", dir: "แรงหนุน", title: "มีหลักคิด สติปัญญา และความน่าเชื่อถือติดตัว", summary: "มองภาพรวมอย่างมีเหตุผลและยุติธรรม มักเป็นที่ปรึกษาให้คนรอบข้างและมีผู้ใหญ่คอยเอ็นดู" },
+    6: { id: "LL-I06", dir: "แรงหนุน", title: "มีเสน่ห์ รักความกลมกลืน และใส่ใจสุนทรียะ", summary: "เข้ากับผู้คนได้ดี ชอบบรรยากาศที่เป็นมิตรและสวยงาม ช่วยสร้างพลังบวกให้ทีมและคนใกล้ตัว" },
+    7: { id: "LL-I07", dir: "สมดุล", title: "คิดรอบคอบ อดทนสูง และรับผิดชอบหนักแน่น", summary: "มองการณ์ไกลและพร้อมลงแรงระยะยาวเพื่อความมั่นคง ควรให้เวลาพักผ่อนและผ่อนคลายความตึงเครียดให้ตัวเองบ้าง" },
+    8: { id: "LL-I08", dir: "สมดุล", title: "กล้าคิดต่าง ปรับตัวไว และมีสัญชาตญาณจับจังหวะดี", summary: "ไม่ยึดติดกรอบเดิม กล้าทดลองสิ่งใหม่และเรียนรู้จากประสบการณ์จริงได้ดี การวางกรอบวินัยส่วนตัวจะช่วยต่อยอดพลังนี้ได้มาก" }
+  }
+};
+
+function thaiAstroCanonLLOf(ch, ctx) {
+  if (!ctx || !ctx.L || !ctx.pls || !ctx.addItem) return [];
+  const { pls, bhOf, lordOfBh, dg, addItem } = ctx;
+  const hits = [];
+  const recHit = (id, cat, themeKey) => hits.push({ id, category: cat, themeKey });
+  const tagsOf = p => {
+    const it = dg && Array.isArray(dg.all) ? dg.all.find(x => x.p === p) : null;
+    return it && Array.isArray(it.tags) ? it.tags : [];
+  };
+  const hasTag = (p, keys) => tagsOf(p).some(t => keys.includes(t.key));
+  const tagNames = (p, keys) => tagsOf(p).filter(t => keys.includes(t.key)).map(t => t.name || t.short).join("/");
+
+  const l1 = lordOfBh(1), bh1 = pls[l1] ? bhOf(l1) : 0;
+  const l9 = lordOfBh(9), bh9 = pls[l9] ? bhOf(l9) : 0;
+  const l10 = lordOfBh(10), bh10 = pls[l10] ? bhOf(l10) : 0;
+  const l11 = lordOfBh(11), bh11 = pls[l11] ? bhOf(l11) : 0;
+
+  // ---------- หมวดลาภและโอกาส (luck): 5 กลุ่มหลัก (19 กฎย่อย) ----------
+  // K1: ดาวสถิตภพลาภะ (๑๑) (LL-K01..K08)
+  const starsIn11 = [1, 2, 3, 4, 5, 6, 7, 8].filter(p => pls[p] && bhOf(p) === 11);
+  if (starsIn11.length) {
+    const first = TA_CANON_LL.luckStarsIn11[starsIn11[0]];
+    const dir = starsIn11.some(p => [1, 2, 4, 5, 6].includes(p)) ? "แรงหนุน" : first.dir;
+    const summary = starsIn11.length === 1
+      ? first.summary
+      : starsIn11.map(p => `ดาว${SY_STAR_NAMES[p]}: ${TA_CANON_LL.luckStarsIn11[p].summary}`).join(" · ");
+    addItem({
+      category: "luck", themeKey: "luck-star-in-11", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: dir,
+      title: starsIn11.length === 1 ? first.title : `ช่องทางโอกาสจากดาวในเรือนลาภะ (${starsIn11.map(p => SY_STAR_NAMES[p]).join(" · ")})`,
+      summary,
+      evidence: starsIn11.map(p => `${TA_CANON_LL.luckStarsIn11[p].id}: ดาว${SY_STAR_NAMES[p]} (${TH(p)}) สถิตภพลาภะ (๑๑)`)
+    });
+    for (const p of starsIn11) recHit(TA_CANON_LL.luckStarsIn11[p].id, "luck", "luck-star-in-11");
+  }
+
+  // K2: โยคเกณฑ์เชื่อมต่อภพลาภะ — ปริวรรตเกษตร / ตนุ–ลาภะ / ศุภะ–ลาภะ (LL-K09..K11)
+  if (bh11 && bh11 !== 11) {
+    const lTarget11 = lordOfBh(bh11);
+    if (lTarget11 !== l11 && pls[lTarget11] && bhOf(lTarget11) === 11) {
+      addItem({
+        category: "luck", themeKey: "luck-chain-support", scope: "พื้นชะตา",
+        weight: "ประเด็นหลัก", direction: "แรงหนุน",
+        title: "เกณฑ์สลับเรือนหนุนช่องทางโอกาสและผลตอบแทนต่อเนื่อง",
+        summary: `เรือนลาภะเชื่อมเกื้อหนุนกับเรื่องภพ${SY_BHAVA_NAMES[bh11 - 1]} ช่วยให้ต่อยอดโอกาสและเก็บเกี่ยวผลลัพธ์ได้สม่ำเสมอ`,
+        evidence: [`LL-K09: ปริวรรตเกษตร (สลับเรือน) ลาภะ–${SY_BHAVA_NAMES[bh11 - 1]} (ดาว${SY_STAR_NAMES[l11]} ↔ ดาว${SY_STAR_NAMES[lTarget11]})`]
+      });
+      recHit("LL-K09", "luck", "luck-chain-support");
+    }
+  }
+  if (bh11 === 1 || bh1 === 11 || (l1 !== l11 && bh1 && bh1 === bh11)) {
+    addItem({
+      category: "luck", themeKey: "luck-chain-support", scope: "พื้นชะตา",
+      weight: "ประเด็นหลัก", direction: "แรงหนุน",
+      title: "ตัวตนดึงดูดโอกาสและผลลัพธ์จากสิ่งที่ลงมือทำได้ดี",
+      summary: "มักมีจังหวะเจอโอกาสดีๆ ด้วยตัวเอง หรือเปลี่ยนความสามารถเฉพาะตัวให้เป็นผลลัพธ์ที่จับต้องได้ชัดเจน",
+      evidence: [`LL-K10: เกณฑ์ตนุ–ลาภะเชื่อมโยง (ตนุลัคน์อยู่ภพ${SY_BHAVA_NAMES[bh1 - 1]} · เจ้าเรือนลาภะอยู่ภพ${SY_BHAVA_NAMES[bh11 - 1]})`]
+    });
+    recHit("LL-K10", "luck", "luck-chain-support");
+  }
+  if (bh11 === 9 || bh9 === 11 || (l9 !== l11 && bh9 && bh9 === bh11)) {
+    addItem({
+      category: "luck", themeKey: "luck-chain-support", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: "แรงหนุน",
+      title: "แรงหนุนจากผู้ใหญ่และความก้าวหน้าช่วยเปิดโอกาสใหญ่",
+      summary: "ชื่อเสียง ความน่าเชื่อถือ หรือเครือข่ายผู้ใหญ่มีส่วนช่วยพาโอกาสดีๆ และความสำเร็จระยะยาวเข้ามา",
+      evidence: [`LL-K11: เกณฑ์ศุภะ–ลาภะเชื่อมโยง (เจ้าเรือนศุภะอยู่ภพ${SY_BHAVA_NAMES[bh9 - 1]} · เจ้าเรือนลาภะอยู่ภพ${SY_BHAVA_NAMES[bh11 - 1]})`]
+    });
+    recHit("LL-K11", "luck", "luck-chain-support");
+  }
+
+  // K3: กำลังเจ้าเรือนลาภะ (LL-K12..K14)
+  if (bh11) {
+    const isKaset11 = hasTag(l11, ["kaset"]);
+    const isStrong11 = hasTag(l11, ["kaset", "uch", "mahajak", "rachachok"]);
+    const isWeak11 = !isStrong11 && hasTag(l11, ["nit", "pra"]);
+    if (isKaset11 && [6, 8, 12].includes(bh11)) {
+      addItem({
+        category: "luck", themeKey: "luck-lord-power", scope: "พื้นชะตา",
+        weight: "ปัจจัยเสริม", direction: "แรงหนุน",
+        title: "เจ้าเรือนลาภะเป็นเกษตรช่วยประคองผลลัพธ์ระยะยาว",
+        summary: "แม้โอกาสบางอย่างต้องฝ่าโจทย์หรือรอจังหวะก่อน แต่กำลังเกษตรยังช่วยประคองให้ได้ผลตอบแทนคุ้มค่าในระยะยาว",
+        evidence: [`LL-K13: เจ้าเรือนลาภะ ดาว${SY_STAR_NAMES[l11]} (${TH(l11)}) เป็นเกษตรในภพ${SY_BHAVA_NAMES[bh11 - 1]} (หลักข้อ ๑๔๘๖)`]
+      });
+      recHit("LL-K13", "luck", "luck-lord-power");
+    } else if (isStrong11) {
+      addItem({
+        category: "luck", themeKey: "luck-lord-power", scope: "พื้นชะตา",
+        weight: "ประเด็นหลัก", direction: "แรงหนุน",
+        title: "ฐานโชคลาภและเครือข่ายผู้สนับสนุนมีกำลังเด่น",
+        summary: "มีจังหวะเปิดรับโอกาส ความร่วมมือ และผลตอบแทนจากการลงมือทำได้อย่างต่อเนื่อง",
+        evidence: [`LL-K12: เจ้าเรือนลาภะ ดาว${SY_STAR_NAMES[l11]} (${TH(l11)}) ได้ตำแหน่ง${tagNames(l11, ["kaset", "uch", "mahajak", "rachachok"])}`]
+      });
+      recHit("LL-K12", "luck", "luck-lord-power");
+    } else if (isWeak11) {
+      addItem({
+        category: "luck", themeKey: "luck-lord-watch", scope: "พื้นชะตา",
+        weight: "ปัจจัยเสริม", direction: "เรื่องที่ควรใส่ใจ",
+        title: "โอกาสเด่นจากการลงมือทำจริงมากกว่าการเสี่ยงดวง",
+        summary: "ควรเน้นสร้างผลงานและเครือข่ายที่จับต้องได้ แทนการหวังลาภลอยหรือการเสี่ยงที่คาดเดาผลไม่ได้",
+        evidence: [`LL-K14: เจ้าเรือนลาภะ ดาว${SY_STAR_NAMES[l11]} (${TH(l11)}) ได้ตำแหน่ง${tagNames(l11, ["nit", "pra"])}`]
+      });
+      recHit("LL-K14", "luck", "luck-lord-watch");
+    }
+  }
+
+  // K4: เจ้าเรือนลาภะตกอริ ๖ / มรณะ ๘ / วินาศ ๑๒ (LL-K15..K17)
+  if (bh11 === 6) {
+    addItem({
+      category: "luck", themeKey: "luck-effort-pattern", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: "สมดุล",
+      title: "ผลตอบแทนเด่นเมื่อรับหน้าที่แก้โจทย์หรือแข่งขัน",
+      summary: "โอกาสมักเปิดชัดจากงานที่ต้องแก้ปัญหา การประมูล หรือการพัฒนาสิ่งที่คนอื่นมองว่ายาก",
+      evidence: [`LL-K15: เจ้าเรือนลาภะ ดาว${SY_STAR_NAMES[l11]} (${TH(l11)}) สถิตภพอริ (๖)`]
+    });
+    recHit("LL-K15", "luck", "luck-effort-pattern");
+  }
+  if (bh11 === 8) {
+    addItem({
+      category: "luck", themeKey: "luck-effort-pattern", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: "สมดุล",
+      title: "โอกาสดีมักมาจากต่างถิ่น งานออนไลน์ หรือการปรับเปลี่ยน",
+      summary: "จังหวะได้ผลลัพธ์ดีมักเชื่อมกับการเดินทาง ธุรกิจข้ามพื้นที่ งานปรับปรุงของเดิม หรือช่องทางนอกกระแสหลัก",
+      evidence: [`LL-K16: เจ้าเรือนลาภะ ดาว${SY_STAR_NAMES[l11]} (${TH(l11)}) สถิตภพมรณะ (๘)`]
+    });
+    recHit("LL-K16", "luck", "luck-effort-pattern");
+  }
+  if (bh11 === 12) {
+    addItem({
+      category: "luck", themeKey: "luck-effort-pattern", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: "สมดุล",
+      title: "ได้ผลดีจากงานเบื้องหลัง ต่างประเทศ หรือโอกาสแบบไม่เปิดเผย",
+      summary: "การทำงานวางแผนเบื้องหลัง งานต่างประเทศ หรือการค่อยๆ สะสมผลงานแบบเงียบๆ มักให้ผลตอบแทนดีกว่าการออกหน้า",
+      evidence: [`LL-K17: เจ้าเรือนลาภะ ดาว${SY_STAR_NAMES[l11]} (${TH(l11)}) สถิตภพวินาศ (๑๒)`]
+    });
+    recHit("LL-K17", "luck", "luck-effort-pattern");
+  }
+
+  // K5: ดาวศุภเคราะห์ (๕ · ๖) สถิตภพศุภะ (๙) (LL-K18..K19)
+  if (pls[5] && bhOf(5) === 9) {
+    addItem({
+      category: "luck", themeKey: "luck-supha-boost", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: "แรงหนุน",
+      title: "มีผู้ใหญ่ ครูอาจารย์ และความน่าเชื่อถือคอยเปิดทาง",
+      summary: "จังหวะชีวิตมักได้รับคำแนะนำหรือแรงหนุนจากผู้รู้ ผู้ใหญ่ หรือโอกาสด้านการเรียนต่อและงานต่างประเทศ",
+      evidence: ["LL-K18: ดาวพฤหัสบดี (๕) สถิตภพศุภะ (๙)"]
+    });
+    recHit("LL-K18", "luck", "luck-supha-boost");
+  }
+  if (pls[6] && bhOf(6) === 9) {
+    addItem({
+      category: "luck", themeKey: "luck-supha-boost", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: "แรงหนุน",
+      title: "เสน่ห์และมิตรภาพช่วยเปิดโอกาสความก้าวหน้าได้ราบรื่น",
+      summary: "บุคลิกน่าคบหาและรสนิยมที่ดีช่วยสร้างความประทับใจให้ผู้ใหญ่และคู่ค้า ทำให้ได้รับโอกาสดีๆ ได้ง่ายขึ้น",
+      evidence: ["LL-K19: ดาวศุกร์ (๖) สถิตภพศุภะ (๙)"]
+    });
+    recHit("LL-K19", "luck", "luck-supha-boost");
+  }
+
+  // ---------- หมวดพื้นฐานชีวิต (life): 5 กลุ่มหลัก (19 กฎย่อย) ----------
+  // I1: ดาวกุมลัคนา (ภพตนุ ๑) (LL-I01..I08)
+  const starsIn1 = [1, 2, 3, 4, 5, 6, 7, 8].filter(p => pls[p] && bhOf(p) === 1);
+  if (starsIn1.length) {
+    const first = TA_CANON_LL.lifeStarsIn1[starsIn1[0]];
+    const dir = starsIn1.some(p => [1, 2, 4, 5, 6].includes(p)) ? "แรงหนุน" : first.dir;
+    const summary = starsIn1.length === 1
+      ? first.summary
+      : starsIn1.map(p => `ดาว${SY_STAR_NAMES[p]}: ${TA_CANON_LL.lifeStarsIn1[p].summary}`).join(" · ");
+    addItem({
+      category: "life", themeKey: "life-star-in-1", scope: "พื้นชะตา",
+      weight: "ประเด็นหลัก", direction: dir,
+      title: starsIn1.length === 1 ? first.title : `บุคลิกและแรงขับเด่นจากดาวกุมลัคนา (${starsIn1.map(p => SY_STAR_NAMES[p]).join(" · ")})`,
+      summary,
+      evidence: starsIn1.map(p => `${TA_CANON_LL.lifeStarsIn1[p].id}: ดาว${SY_STAR_NAMES[p]} (${TH(p)}) กุมลัคนา (ภพตนุ ๑)`)
+    });
+    for (const p of starsIn1) recHit(TA_CANON_LL.lifeStarsIn1[p].id, "life", "life-star-in-1");
+  }
+
+  // I2: โยคเกณฑ์เชื่อมต่อภพตนุ — ปริวรรตเกษตร / ตนุ–ศุภะ / ตนุ–กัมมะ (LL-I09..I11)
+  if (bh1 && bh1 !== 1) {
+    const lTarget1 = lordOfBh(bh1);
+    if (lTarget1 !== l1 && pls[lTarget1] && bhOf(lTarget1) === 1) {
+      addItem({
+        category: "life", themeKey: "life-chain-support", scope: "พื้นชะตา",
+        weight: "ประเด็นหลัก", direction: "แรงหนุน",
+        title: "เกณฑ์สลับเรือนเสริมความยืดหยุ่นและการตั้งหลักชีวิต",
+        summary: `แกนตัวตนเชื่อมเกื้อหนุนกับเรื่องภพ${SY_BHAVA_NAMES[bh1 - 1]} ช่วยให้ปรับตัวเก่งและฟื้นตัวจากอุปสรรคได้ไว`,
+        evidence: [`LL-I09: ปริวรรตเกษตร (สลับเรือน) ตนุ–${SY_BHAVA_NAMES[bh1 - 1]} (ดาว${SY_STAR_NAMES[l1]} ↔ ดาว${SY_STAR_NAMES[lTarget1]})`]
+      });
+      recHit("LL-I09", "life", "life-chain-support");
+    }
+  }
+  if (bh1 === 9 || bh9 === 1 || (l1 !== l9 && bh1 && bh1 === bh9)) {
+    addItem({
+      category: "life", themeKey: "life-chain-support", scope: "พื้นชะตา",
+      weight: "ประเด็นหลัก", direction: "แรงหนุน",
+      title: "พื้นชะตามีแรงหนุนด้านหลักคิด ความก้าวหน้า และผู้ใหญ่เมตตา",
+      summary: "ตัวตนเชื่อมโยงกับเรื่องความรู้ เป้าหมายระยะยาว และความน่าเชื่อถือ มักมีจังหวะได้คำแนะนำดีเวลาตัดสินใจสำคัญ",
+      evidence: [`LL-I10: เกณฑ์ตนุ–ศุภะเชื่อมโยง (ตนุลัคน์อยู่ภพ${SY_BHAVA_NAMES[bh1 - 1]} · เจ้าเรือนศุภะอยู่ภพ${SY_BHAVA_NAMES[bh9 - 1]})`]
+    });
+    recHit("LL-I10", "life", "life-chain-support");
+  }
+  if (bh1 === 10 || bh10 === 1 || (l1 !== l10 && bh1 && bh1 === bh10)) {
+    addItem({
+      category: "life", themeKey: "life-chain-support", scope: "พื้นชะตา",
+      weight: "ประเด็นหลัก", direction: "แรงหนุน",
+      title: "เป็นคนให้คุณค่ากับการลงมือทำและสร้างตัวจากผลงาน",
+      summary: "ความภาคภูมิใจและทิศทางชีวิตผูกกับความก้าวหน้าในหน้าที่การงานและการสร้างคุณค่าให้คนรอบข้าง",
+      evidence: [`LL-I11: เกณฑ์ตนุ–กัมมะเชื่อมโยง (ตนุลัคน์อยู่ภพ${SY_BHAVA_NAMES[bh1 - 1]} · เจ้าเรือนกัมมะอยู่ภพ${SY_BHAVA_NAMES[bh10 - 1]})`]
+    });
+    recHit("LL-I11", "life", "life-chain-support");
+  }
+
+  // I3: กำลังตนุลัคน์ (LL-I12..I14)
+  if (bh1) {
+    const isKaset1 = hasTag(l1, ["kaset"]);
+    const isStrong1 = hasTag(l1, ["kaset", "uch", "mahajak", "rachachok"]);
+    const isWeak1 = !isStrong1 && hasTag(l1, ["nit", "pra"]);
+    if (isKaset1 && [6, 8, 12].includes(bh1)) {
+      addItem({
+        category: "life", themeKey: "life-lord-power", scope: "พื้นชะตา",
+        weight: "ปัจจัยเสริม", direction: "แรงหนุน",
+        title: "ตนุลัคน์เป็นเกษตรช่วยประคองให้เอาตัวรอดและตั้งหลักได้เสมอ",
+        summary: "แม้เส้นทางชีวิตจะมีโจทย์ท้าทายให้ต้องแก้ไข แต่กำลังเกษตรของดาวประจำตัวยังทรงพลัง ช่วยให้ยืนหยัดได้ในระยะยาว",
+        evidence: [`LL-I13: ตนุลัคน์ ดาว${SY_STAR_NAMES[l1]} (${TH(l1)}) เป็นเกษตรในภพ${SY_BHAVA_NAMES[bh1 - 1]} (หลักข้อ ๑๔๘๖)`]
+      });
+      recHit("LL-I13", "life", "life-lord-power");
+    } else if (isStrong1) {
+      addItem({
+        category: "life", themeKey: "life-lord-power", scope: "พื้นชะตา",
+        weight: "ประเด็นหลัก", direction: "แรงหนุน",
+        title: "ดาวประจำตัวมีกำลังเด่น พึ่งพาตัวเองและตั้งหลักชีวิตได้มั่นคง",
+        summary: "มีพลังใจ ความมั่นใจ และศักยภาพในการขับเคลื่อนเป้าหมายสำคัญด้วยความสามารถของตัวเอง",
+        evidence: [`LL-I12: ตนุลัคน์ ดาว${SY_STAR_NAMES[l1]} (${TH(l1)}) ได้ตำแหน่ง${tagNames(l1, ["kaset", "uch", "mahajak", "rachachok"])}`]
+      });
+      recHit("LL-I12", "life", "life-lord-power");
+    } else if (isWeak1) {
+      addItem({
+        category: "life", themeKey: "life-lord-watch", scope: "พื้นชะตา",
+        weight: "ปัจจัยเสริม", direction: "เรื่องที่ควรใส่ใจ",
+        title: "การเลือกสภาพแวดล้อมและทีมสนับสนุนที่ดีช่วยยกระดับพลังชีวิต",
+        summary: "การทำงานร่วมกับทีมที่เข้าขาและวางกิจวัตรดูแลสุขภาพ–พลังใจให้สม่ำเสมอจะช่วยเสริมความมั่นใจได้มาก",
+        evidence: [`LL-I14: ตนุลัคน์ ดาว${SY_STAR_NAMES[l1]} (${TH(l1)}) ได้ตำแหน่ง${tagNames(l1, ["nit", "pra"])}`]
+      });
+      recHit("LL-I14", "life", "life-lord-watch");
+    }
+  }
+
+  // I4: ตนุลัคน์ตกอริ ๖ / มรณะ ๘ / วินาศ ๑๒ (LL-I15..I17)
+  if (bh1 === 6) {
+    addItem({
+      category: "life", themeKey: "life-resilience-pattern", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: "สมดุล",
+      title: "เติบโตแข็งแกร่งขึ้นจากการลงมือแก้โจทย์และฝ่าอุปสรรค",
+      summary: "เป็นคนสู้ปัญหาและพัฒนาตัวเองได้ดีเวลาเจอเรื่องท้าทาย ควรแบ่งเวลาพักผ่อนเพื่อไม่ให้ร่างกายและใจล้าสะสม",
+      evidence: [`LL-I15: ตนุลัคน์ ดาว${SY_STAR_NAMES[l1]} (${TH(l1)}) สถิตภพอริ (๖)`]
+    });
+    recHit("LL-I15", "life", "life-resilience-pattern");
+  }
+  if (bh1 === 8) {
+    addItem({
+      category: "life", themeKey: "life-resilience-pattern", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: "สมดุล",
+      title: "ปรับตัวเก่งกับความเปลี่ยนแปลงและเหมาะกับงานต่างถิ่น/เบื้องลึก",
+      summary: "มักได้เรียนรู้และเติบโตผ่านจุดเปลี่ยนสำคัญ ชอบศึกษาเรื่องเชิงลึก หรืองานที่เกี่ยวข้องกับต่างจังหวัด–ต่างประเทศ",
+      evidence: [`LL-I16: ตนุลัคน์ ดาว${SY_STAR_NAMES[l1]} (${TH(l1)}) สถิตภพมรณะ (๘)`]
+    });
+    recHit("LL-I16", "life", "life-resilience-pattern");
+  }
+  if (bh1 === 12) {
+    addItem({
+      category: "life", themeKey: "life-resilience-pattern", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: "สมดุล",
+      title: "โลกส่วนตัวสูง คิดลึก และทำผลงานได้ดีในบทบาทเบื้องหลัง",
+      summary: "มีสมาธิดีเวลาได้ทำงานอย่างสงบ เหมาะกับงานวางแผน วิจัย งานออนไลน์ หรือการทำงานข้ามพื้นที่",
+      evidence: [`LL-I17: ตนุลัคน์ ดาว${SY_STAR_NAMES[l1]} (${TH(l1)}) สถิตภพวินาศ (๑๒)`]
+    });
+    recHit("LL-I17", "life", "life-resilience-pattern");
+  }
+
+  // I5: ศูนย์พาหะ (ศุภเคราะห์นำหน้าลัคนาในภพ ๒) และพฤหัสบดี (๕) ตรีโกณ/เล็งลัคนา (ภพ ๕ · ๗ · ๙) (LL-I18..I19)
+  const goodFront = [2, 4, 5, 6].filter(p => pls[p] && bhOf(p) === 2);
+  if (goodFront.length) {
+    addItem({
+      category: "life", themeKey: "life-front-carry", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: "แรงหนุน",
+      title: "ภาพลักษณ์เป็นมิตร เข้าหาคนง่าย และมักได้รับความเอ็นดู",
+      summary: "มีดาวศุภเคราะห์นำหน้าลัคนา (ศูนย์พาหะ) ช่วยเสริมบุคลิกให้น่าคบหาและได้เปรียบเวลาติดต่อเจรจา",
+      evidence: [`LL-I18: ศูนย์พาหะ ดาวศุภเคราะห์นำหน้าลัคนา (${goodFront.map(p => SY_STAR_NAMES[p]).join(", ")})`]
+    });
+    recHit("LL-I18", "life", "life-front-carry");
+  }
+  if (pls[5] && [5, 7, 9].includes(bhOf(5))) {
+    const bhJ = bhOf(5);
+    addItem({
+      category: "life", themeKey: "life-front-carry", scope: "พื้นชะตา",
+      weight: "ปัจจัยเสริม", direction: "แรงหนุน",
+      title: "ดาวพฤหัสบดีส่องแสงหนุนสติปัญญาและการตัดสินใจ",
+      summary: "มีสติและหลักคิดช่วยประคองเวลาต้องเลือกทางสำคัญ มักเจอผู้รู้หรือผู้ใหญ่ให้คำชี้แนะที่ตรงจังหวะ",
+      evidence: [`LL-I19: ดาวพฤหัสบดี (๕) สถิตภพ${SY_BHAVA_NAMES[bhJ - 1]} (${TH(bhJ)}) ส่องถึงลัคนา`]
+    });
+    recHit("LL-I19", "life", "life-front-carry");
+  }
+
+  return hits;
+}
+
 function thaiAstroSynthOf(ch, now) {
   const dt = now || appNow();
   const refDate = dateTH(dt);
@@ -13726,6 +14733,11 @@ function thaiAstroSynthOf(ch, now) {
       evidence: [pr.label]
     });
   }
+
+  // 6.5 สกัดกฎโหราศาสตร์ไทยครบทั้ง 3 ชุด (r092–r094 · ครบ 6 หมวด · รวมเรื่องซ้ำด้วย themeKey)
+  thaiAstroCanonWMOf(ch, { L, pls, bhOf, lordOfBh, dg, addItem });
+  thaiAstroCanonLFOf(ch, { L, pls, bhOf, lordOfBh, dg, addItem });
+  thaiAstroCanonLLOf(ch, { L, pls, bhOf, lordOfBh, dg, addItem });
 
   // 7. "ช่วงนี้" — ขึ้นเฉพาะเมื่อดาวใหญ่จร (๕ · ๗ · ๘) โยงเข้าภพของหมวดนั้นจริง พร้อมวันย้ายราศีที่คำนวณได้
   if (mt && mt.items) {
@@ -14145,8 +15157,8 @@ ${inthaTransitCard(ch, now)}
     <button type="button" class="ta-vb" data-tv="2" role="tab" aria-selected="false">🔭 ดาว ๑๐ ดวง &amp; จร</button>
   </div>
   <div class="ta-vp on" data-vp="0">${taReaderCard}</div>
-  <div class="ta-vp" data-vp="1">${card2 + card4}</div>
-  <div class="ta-vp" data-vp="2">${card3 + card5}</div>
+  <div class="ta-vp" data-vp="1"></div>
+  <div class="ta-vp" data-vp="2"></div>
 </div>`;
 
   return `${headerHtml}
@@ -14158,6 +15170,8 @@ ${inthaTransitCard(ch, now)}
   <div class="ct-p ct-p0 on">${paneIntha}</div>
   <div class="ct-p ct-p1"></div>
   <template class="ct-tpl">${paneThai}</template>
+  <template class="ta-vptpl" data-vpt="1">${card2 + card4}</template>
+  <template class="ta-vptpl" data-vpt="2">${card3 + card5}</template>
   ${TA_CATS.map(c => `<template class="ta-tpl" data-ta="${c.key}">${renderCatPane(c.key)}</template>`).join("")}
 </div>`;
 }
@@ -24271,7 +25285,7 @@ async function openApp() {
 }
 
 if (NODE) {
-  module.exports = { codeClean, cdText, plainPage, plainBody, plText, plHit, PL_JX, aiSaveForm, aiCfgGet, aiCfgClear, settingsHTML, TOTOP_JS, usrMonth, usrMonthAt, usrQ, withPro, KID_TP, TRU_H, TRU_BADRX, truWhy, truKb, safeWords, kidPage, foldNumberPage, kidHit, kidChart, kidFilterHTML, safeUserHTML, S7V6r57: S7V6, mcCheck, dupCheck, dupCssDead, dupCssRules, gbCheck, mpBuild, mpRender, scoringOverlay, topicSupplement, scoreTransit, scoringHTML, r43Check, trNow, s6DsRead, s6Bh8, s6SnJt, s6G, S6_HS, s6Cls, s6BaseCard, s6ChartH, s6BhH, s6nCheck, s6Tub, s6W3, s6AgeOf, s6YuIns, s6K9Read, s6X9, s6xCheck, S6K9, s6NxH, nxCheck, s6KjCard, CHON_PLAIN, tpPlainOf, tpFacH, twinCheck, tpWordCheck, tpFactors, TR_MIX_LV, SIM_MODES, SIM_G16, simDay, simParse, simRound, simNext, simPrev, LV_MK, mkS, mkW, mkCheck, mechLine, mechParts, mechCheck, GLOSS, glossAll, glossFind, glossCard, glossMine, termHTML, glossCheck, appNow, withSim, simCheck, TERM_STD, termCheck, s7N, S6L4, S6Q_ON, s6YuCalc, s6DyCalc, s6Yu, s6Dy, s6Ask, s6AskCard, s6dCheck, s6SupaS6, s6SupaM, s6SupaDiff, s6Supa, s6SxLine, S6C, S6C_ON, s6PsStar, s6Ps, s6SnCalc, s6Sn, s6PsCard, s6SnCard, s6RefCard, s6cCheck, S6B, S6B_ON, s6Bhumi, s6Seq9, s6Pairs, s6Dr, s6DrKind, s6Ds, s6Kj, s6PairCard, s6DsCard, s6bCheck, profOf, S6, S6APP_ON, s6Vibak, s6Jati, s6Of, s6Card, s6Check, calExtraOf, csOf, buddhaDayOf, wanTypeOf, dayNoteOf, rerkTxt, RERK_SYM, LUN, RL3, RL3_ON, rl3Keys, rl3Card, rl3Check, satRule, satRowH, tkYearAdj, s7Hits, s7Card, s7Badges, S7E, S7BG, S7_TRIG, TR_12OK, TR_12BAD, mpSplit, mpXPage, mpChart, mpExplode, mpHLLinks, sexRead, selfSexH, SELF_SEX, starX, PSTRONG_X, patniSex, patniRow, PATNI_SEX, starsOf, starOf, starRow, starCheck, STAR_GOOD, hlTopic, hlRule, hlSeer, hlSeerItem, hlTr, hlBB, hlPl, hlCell, hlNum, hlJoin, RULE_HL, topicDetail, tpSlots, NTOPICS, natTopics, seer6, SEER6, ruleHits, NAT_RULE, tsCard, starBaseCard, mtCard, tkCard, bbHealthCard, bbHealth, seerCard, topicsCard, VERSION, BUILD_AT, UPDATE, updParse, updNewer, updBanner, updTH, APP, CFG, REF_BOOKS, refTag, refIndexBox, secSummaryOf, secTopicsCard, aboutHTML, natalCards, srcSplit, CHK, CHK_RES, natalChart, supNatal, base59, lunarTbl, lunarTblInfo, lunarLabel, naksatFor, taksaOf, goldenCheck, scoreCheck, houseScore, houseRead, natalRead, pakRead, SC_LV, VW5, extrasOf, extrasCard, dithOff, KALA30, RERK7x30, DSTAT7x30, RERK_GOOD, GOLDEN, formHTML, listHTML, pairNaksatOf, pairLaknaOf, pairRoofOf, pairSynastryOf, pairAnalyze, pairHTML, s5EasyView, proOn, modeSet, S7V6, pinHash, pinVerify, pinValid, pinNorm, DEFAULT_PIN_HASH, chartTable, chartPanes, numPane, sumPane, chRowVals, oldBE, beOfAD, dateTH, dateOfProfile, validProfile, HOUSES, H8, H9, SUMGRP, sumName, chonOf, chonTxt, linksOf, TH, NAKSAT, trYear, trMonth, trDay, trYam, trEval, trCard, trScore, ageYang, ageYMD, ageYMDText, trCheck, TR_GOOD, TR_MIDG, TR_SUM, TR_MIX, TR_LV, pdRead, pdCard, yamRead, yamCard, dithiRead, dithiCard, pdCheck, PD_YAM, PD_YM, PD_YD, PD_DAY, PD_MON, PD_YR, DG_DAY, DG_MASUN, LMON_TH, pdPair, BB_BADH, BB_ROWS, bbOcc, bbLevel, bbLevelCard, BB_ELEM, BB_DIS, BB_MIN, bbCheck, BB_GOLD, TW_PREV, twElder, namChart, twNumOf, twCell, twDiff, twAltMon, twAltNak, twCard, TW_GOLD, TSUM, TSUM_X, TSUM_MOD, tsMod, tsRead, tsCheck, PSUM, mtRows, mtAt, mtSpan, mtYMD, mtDur, ageExactY, dateAtAge, tkTransit, tkCheck, carOf, carCard, carCheck, CAR_BADSUM, MT_PWR, MT_HRY, MT_EV, MT_GOLD, TK_NAT, TK_NAT_ROLE, TK_TR, TK_DEF, TAKSA_ORDER, TAKSA_ROLE, TAKSA_GRP, chartOf, trTopics, soonSibOf, specRulesOf, yamWisetCalc, saiThianCalc, yamDecideCalc, extra3HTML, tqNatal, tqCheck, TQ, TQ_GOLD, NTOPIC_GRP, NAT_TXT, NAT_BB, NAT_BB_WIDE, BB_RULE_GOLD, seerVerdict, SEER_GOLD, seerCheck, SEER_W, chingCheck, CHING_GOLD, cellPane, cell89Pane, trPane, chingGroups, chingSay, trSay, tbFlat, topicScore, TCAL, TLV, distCheck, ruleCheck, numHTML, isTypeC, planetBen, cellBen, trRoute, trNavBar, trTq, trsOf, TK_TOPIC, tkApply, tkTopicDir, occEval, occForTopic, kb00RelOf, kb00ForTopic, kb00TrOf, kb00InlineHTML, MASTER_CANON_META, kb00DimSummary, masterDim7HTML, masterDim7Card, masterProfileOf, masterProfileHTML, masterDedupSec, masterCanonAboutCard, masterTopicSynth, masterBridgeLine, masterTopicBox, masterTrBox, masterTrOverviewHTML, S11_REMEDY, s11RulesOf, s11RulesCard, s11PairProfileCard, vayajornOf, s11TransitSignalsOf, vayajornCard, s11MantraCard, mahaphutiOf, mahaphutiCard, S11_PH147_DATA, s11Ph147Of, s11Ph147ItemsForHouses, S11_CAREER_COMBO, s11CareerComboOf, S11_TONG, s11TongOf, S11_RERK9, s11Yam9RerkOf, S11_RULE_TOPICS, s11RulesForTopic, S11_B3B4, s11B4GradeOf, S11_SURROUND, s11YearDeepOf, S11_PAIR28, s11Pair28Of, s11Phase3ProfileOf, B15_ST, B15_UBAKONG, B15_FORBID_MON, B15_TRADE_DAY, B15_PILLOW, b15EvalDay, b15UbakongAt, b15DirOf, b15DailyColorOf, b15TodayCard, b15MonthCalOf, b15MonthCalCard, b15PersonalCard, suriyaYat, lakna12Of, lakna7Of, inthaBatjanFromSY, inthaBatjanOf, inthaTransitAt, inthaTimelineOf, inthaLaknaNawangAt, inthaSpecial6Of, inthaChokKhat7Of, tanuSesKasetOf, laknaConjunctOf, inthaHitNatalStarsOf, starDignityOf, specialYogasOf, kalayokLaknaOf, natalAspectsOf, majorTransitsOf, navamsaOf, luckyNumsOf, phoneAnalyze, luckyPhoneCard, phoneHTML, parseSimCode, simChartHTML, zodiacInthaScoreOf, zodiacWheelHTML, laknaSummaryCard, laknaInthaFullCard, inthaTransitCard, triyangOf, lord4Of, thaiAstroExtrasOf, thaiAstroSynthOf, thaiAstroOverviewOf, chakraDeepaniCard, nextMajorIngressOf, KB_LAKNA, KB_INTHA, KB_DELTA7, taksa168Of, taksa168Card, delta7Of, delta7InsightCard, INTHA_TOPIC_MAP, inthaTopicModOf, inthaCrossFlag, inthaScoreModOf, inthaCompositeStripHTML, karmaAnalyze, karmaTabCards, aiHubHTML, YAM_YATRA, RERK_MONGKOL7, yamYatraOf, rerkMongkolOf, yamYatraRerkCard, AI_Q_BANK };
+  module.exports = { codeClean, cdText, plainPage, plainBody, plText, plHit, PL_JX, aiSaveForm, aiCfgGet, aiCfgClear, settingsHTML, TOTOP_JS, usrMonth, usrMonthAt, usrQ, withPro, KID_TP, TRU_H, TRU_BADRX, truWhy, truKb, safeWords, kidPage, foldNumberPage, kidHit, kidChart, kidFilterHTML, safeUserHTML, S7V6r57: S7V6, mcCheck, dupCheck, dupCssDead, dupCssRules, gbCheck, mpBuild, mpRender, scoringOverlay, topicSupplement, scoreTransit, scoringHTML, r43Check, trNow, s6DsRead, s6Bh8, s6SnJt, s6G, S6_HS, s6Cls, s6BaseCard, s6ChartH, s6BhH, s6nCheck, s6Tub, s6W3, s6AgeOf, s6YuIns, s6K9Read, s6X9, s6xCheck, S6K9, s6NxH, nxCheck, s6KjCard, CHON_PLAIN, tpPlainOf, tpFacH, twinCheck, tpWordCheck, tpFactors, TR_MIX_LV, SIM_MODES, SIM_G16, simDay, simParse, simRound, simNext, simPrev, LV_MK, mkS, mkW, mkCheck, mechLine, mechParts, mechCheck, GLOSS, glossAll, glossFind, glossCard, glossMine, termHTML, glossCheck, appNow, withSim, simCheck, TERM_STD, termCheck, s7N, S6L4, S6Q_ON, s6YuCalc, s6DyCalc, s6Yu, s6Dy, s6Ask, s6AskCard, s6dCheck, s6SupaS6, s6SupaM, s6SupaDiff, s6Supa, s6SxLine, S6C, S6C_ON, s6PsStar, s6Ps, s6SnCalc, s6Sn, s6PsCard, s6SnCard, s6RefCard, s6cCheck, S6B, S6B_ON, s6Bhumi, s6Seq9, s6Pairs, s6Dr, s6DrKind, s6Ds, s6Kj, s6PairCard, s6DsCard, s6bCheck, profOf, S6, S6APP_ON, s6Vibak, s6Jati, s6Of, s6Card, s6Check, calExtraOf, csOf, buddhaDayOf, wanTypeOf, dayNoteOf, rerkTxt, RERK_SYM, LUN, RL3, RL3_ON, rl3Keys, rl3Card, rl3Check, satRule, satRowH, tkYearAdj, s7Hits, s7Card, s7Badges, S7E, S7BG, S7_TRIG, TR_12OK, TR_12BAD, mpSplit, mpXPage, mpChart, mpExplode, mpHLLinks, sexRead, selfSexH, SELF_SEX, starX, PSTRONG_X, patniSex, patniRow, PATNI_SEX, starsOf, starOf, starRow, starCheck, STAR_GOOD, hlTopic, hlRule, hlSeer, hlSeerItem, hlTr, hlBB, hlPl, hlCell, hlNum, hlJoin, RULE_HL, topicDetail, tpSlots, NTOPICS, natTopics, seer6, SEER6, ruleHits, NAT_RULE, tsCard, starBaseCard, mtCard, tkCard, bbHealthCard, bbHealth, seerCard, topicsCard, VERSION, BUILD_AT, UPDATE, updParse, updNewer, updBanner, updTH, APP, CFG, REF_BOOKS, refTag, refIndexBox, secSummaryOf, secTopicsCard, aboutHTML, natalCards, srcSplit, CHK, CHK_RES, natalChart, supNatal, base59, lunarTbl, lunarTblInfo, lunarLabel, naksatFor, taksaOf, goldenCheck, scoreCheck, houseScore, houseRead, natalRead, pakRead, SC_LV, VW5, extrasOf, extrasCard, dithOff, KALA30, RERK7x30, DSTAT7x30, RERK_GOOD, GOLDEN, formHTML, listHTML, pairNaksatOf, pairLaknaOf, pairRoofOf, pairSynastryOf, pairAnalyze, pairHTML, s5EasyView, proOn, modeSet, S7V6, pinHash, pinVerify, pinValid, pinNorm, DEFAULT_PIN_HASH, chartTable, chartPanes, numPane, sumPane, chRowVals, oldBE, beOfAD, dateTH, dateOfProfile, validProfile, HOUSES, H8, H9, SUMGRP, sumName, chonOf, chonTxt, linksOf, TH, NAKSAT, trYear, trMonth, trDay, trYam, trEval, trCard, trScore, ageYang, ageYMD, ageYMDText, trCheck, TR_GOOD, TR_MIDG, TR_SUM, TR_MIX, TR_LV, pdRead, pdCard, yamRead, yamCard, dithiRead, dithiCard, pdCheck, PD_YAM, PD_YM, PD_YD, PD_DAY, PD_MON, PD_YR, DG_DAY, DG_MASUN, LMON_TH, pdPair, BB_BADH, BB_ROWS, bbOcc, bbLevel, bbLevelCard, BB_ELEM, BB_DIS, BB_MIN, bbCheck, BB_GOLD, TW_PREV, twElder, namChart, twNumOf, twCell, twDiff, twAltMon, twAltNak, twCard, TW_GOLD, TSUM, TSUM_X, TSUM_MOD, tsMod, tsRead, tsCheck, PSUM, mtRows, mtAt, mtSpan, mtYMD, mtDur, ageExactY, dateAtAge, tkTransit, tkCheck, carOf, carCard, carCheck, CAR_BADSUM, MT_PWR, MT_HRY, MT_EV, MT_GOLD, TK_NAT, TK_NAT_ROLE, TK_TR, TK_DEF, TAKSA_ORDER, TAKSA_ROLE, TAKSA_GRP, chartOf, trTopics, soonSibOf, specRulesOf, yamWisetCalc, saiThianCalc, yamDecideCalc, extra3HTML, tqNatal, tqCheck, TQ, TQ_GOLD, NTOPIC_GRP, NAT_TXT, NAT_BB, NAT_BB_WIDE, BB_RULE_GOLD, seerVerdict, SEER_GOLD, seerCheck, SEER_W, chingCheck, CHING_GOLD, cellPane, cell89Pane, trPane, chingGroups, chingSay, trSay, tbFlat, topicScore, TCAL, TLV, distCheck, ruleCheck, numHTML, isTypeC, planetBen, cellBen, trRoute, trNavBar, trTq, trsOf, TK_TOPIC, tkApply, tkTopicDir, occEval, occForTopic, kb00RelOf, kb00ForTopic, kb00TrOf, kb00InlineHTML, MASTER_CANON_META, kb00DimSummary, masterDim7HTML, masterDim7Card, masterProfileOf, masterProfileHTML, masterDedupSec, masterCanonAboutCard, masterTopicSynth, masterBridgeLine, masterTopicBox, masterTrBox, masterTrOverviewHTML, S11_REMEDY, s11RulesOf, s11RulesCard, s11PairProfileCard, vayajornOf, s11TransitSignalsOf, vayajornCard, s11MantraCard, mahaphutiOf, mahaphutiCard, S11_PH147_DATA, s11Ph147Of, s11Ph147ItemsForHouses, S11_CAREER_COMBO, s11CareerComboOf, S11_TONG, s11TongOf, S11_RERK9, s11Yam9RerkOf, S11_RULE_TOPICS, s11RulesForTopic, S11_B3B4, s11B4GradeOf, S11_SURROUND, s11YearDeepOf, S11_PAIR28, s11Pair28Of, s11Phase3ProfileOf, B15_ST, B15_UBAKONG, B15_FORBID_MON, B15_TRADE_DAY, B15_PILLOW, b15EvalDay, b15UbakongAt, b15DirOf, b15DailyColorOf, b15TodayCard, b15MonthCalOf, b15MonthCalCard, b15PersonalCard, suriyaYat, lakna12Of, lakna7Of, inthaBatjanFromSY, inthaBatjanOf, inthaTransitAt, inthaTimelineOf, inthaLaknaNawangAt, inthaSpecial6Of, inthaChokKhat7Of, tanuSesKasetOf, laknaConjunctOf, inthaHitNatalStarsOf, starDignityOf, specialYogasOf, kalayokLaknaOf, natalAspectsOf, majorTransitsOf, navamsaOf, luckyNumsOf, phoneAnalyze, luckyPhoneCard, phoneHTML, parseSimCode, simChartHTML, zodiacInthaScoreOf, zodiacWheelHTML, laknaSummaryCard, laknaInthaFullCard, inthaTransitCard, triyangOf, lord4Of, thaiAstroExtrasOf, TA_CANON_WM, thaiAstroCanonWMOf, TA_CANON_LF, thaiAstroCanonLFOf, TA_CANON_LL, thaiAstroCanonLLOf, thaiAstroSynthOf, thaiAstroOverviewOf, chakraDeepaniCard, nextMajorIngressOf, KB_LAKNA, KB_INTHA, KB_DELTA7, taksa168Of, taksa168Card, delta7Of, delta7InsightCard, INTHA_TOPIC_MAP, inthaTopicModOf, inthaCrossFlag, inthaScoreModOf, inthaCompositeStripHTML, karmaAnalyze, karmaTabCards, aiHubHTML, YAM_YATRA, RERK_MONGKOL7, yamYatraOf, rerkMongkolOf, yamYatraRerkCard, AI_Q_BANK };
 } else {
   // v1.0.1: ถ้าพลาดตอนเปิด ให้ขึ้นกล่องข้อความ ไม่ปล่อยให้จบเงียบ ๆ
   openApp().then(() => Script.complete()).catch(async e => {

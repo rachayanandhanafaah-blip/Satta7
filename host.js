@@ -2190,7 +2190,7 @@ ${JSON.stringify(slimMo)}`
             };
           }))
         ];
-        const qBaseKey = `${cfg.provider}|${cfg.tier || "free"}|${cfg.model}|aihub563r91|quarter|${isDeep ? "deep" : "std"}|${pro ? "pro" : "user"}|${ctx.uid || ""}|${m1}-${m3}`;
+        const qBaseKey = `${cfg.provider}|${cfg.tier || "free"}|${cfg.model}|aihub563r94|quarter|${isDeep ? "deep" : "std"}|${pro ? "pro" : "user"}|${ctx.uid || ""}|${m1}-${m3}`;
         const renderProgress = async (doneCount, curLabel, partialTexts, isErr) => {
           if (!boxId || !A.evalPage) return;
           const pct = Math.round((doneCount / stages.length) * 100);
@@ -2263,7 +2263,7 @@ ${JSON.stringify(slim)}`;
       const pairKeyPart = (k === "pair" && typeof globalThis !== "undefined" && globalThis.__S7_PAIR_CTX) ? `${globalThis.__S7_PAIR_CTX.nameA}x${globalThis.__S7_PAIR_CTX.nameB}|${globalThis.__S7_PAIR_CTX.md}` : `${ctx.name}|${ctx.age}`;
       const histTag = priorHistory.length ? `|h${priorHistory.length}` : "";
       const quickChoices = [];
-      const cacheKey = `${cfg.provider}|${cfg.tier || "free"}|${cfg.model}|aihub563r91|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}|${ctx.uid || ""}|${aiPromptSig(sysPrompt, usrPrompt)}${histTag}`;
+      const cacheKey = `${cfg.provider}|${cfg.tier || "free"}|${cfg.model}|aihub563r94|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}|${ctx.uid || ""}|${aiPromptSig(sysPrompt, usrPrompt)}${histTag}`;
       const retryUrl = `${baseRunUrl}&deep=${isDeep ? "1" : "0"}&force=1`;
       const expandBtn = (k === "qa" || k === "quarter" || k === "pair")
         ? (isDeep
@@ -2937,7 +2937,7 @@ ${JSON.stringify(slim)}`;
         const bCopy = doc.createElement("button"); bCopy.type = "button"; bCopy.className = "v6-ai-btn"; bCopy.textContent = "คัดลอก";
         bCopy.onclick = () => copySafe(plain, bCopy);
         const stripProEvidence = txt => String(txt || "")
-          .replace(/\s*\([^)]*(?:โหราไทย|ภพ|ดาว|ฐาน|วัยจร|ปีจร|ทักษา|กาลี|ศรี|เดช|มนตรี|มูละ|อุตสาหะ|บริวาร|อายุ|รังสี|คู่ชิ่ง|คู่ล็อก|คู่แท้|คู่ผ่าน|สายชิ่ง|อินทภาส|บาทจันทร์|ลัคนา|ราศี|นวางค์|ตรียางค์|ลูกพิษ|พินทุบาทว์|ธนโยค|กมุทเกณฑ์|องค์เกณฑ์|อุดมเกณฑ์|วรโคตม|มหาจักร|เกษตร|อุจจ์|นิจ|ประ|เจ้าเรือน|ดาวย้าย|ตนุลัคน์|กดุมภะ|สหัชชะ|วินาศ|ปัตนิ|กัมมะ|ธนัง|ลาภะ|มรณะ|อริ|พยายะ|หินะ|ศุภะ|สุภะ|ปุตตะ|โภคา|พันธุ|เคหัง|อัตตะ|ตนุ|ปิตา|มาตา|ไส้ชะตา|แนวโน้มสามปี|เส้นแบ่งเวลา|เกณฑ์รูปลักษณ์|เดือนจังหวะดี|เดือนที่ควรระวัง)[^)]*\)/g, "")
+          .replace(/\s*\([^)]*(?:โหราไทย|ภพ|ดาว|ฐาน|วัยจร|ปีจร|ทักษา|กาลี|ศรี|เดช|มนตรี|มูละ|อุตสาหะ|บริวาร|อายุ|รังสี|คู่ชิ่ง|คู่ล็อก|คู่แท้|คู่ผ่าน|สายชิ่ง|อินทภาส|บาทจันทร์|ลัคนา|ราศี|นวางค์|ตรียางค์|ลูกพิษ|พินทุบาทว์|ธนโยค|กมุทเกณฑ์|องค์เกณฑ์|อุดมเกณฑ์|วรโคตม|มหาจักร|ราชาโชค|ปริวรรต|สลับเรือน|ศูนย์พาหะ|เกษตร|อุจจ์|นิจ|ประ|เจ้าเรือน|ดาวย้าย|ตนุลัคน์|กดุมภะ|สหัชชะ|วินาศ|ปัตนิ|กัมมะ|ธนัง|ลาภะ|มรณะ|อริ|พยายะ|หินะ|ศุภะ|สุภะ|ปุตตะ|โภคา|พันธุ|เคหัง|อัตตะ|ตนุ|ปิตา|มาตา|ไส้ชะตา|แนวโน้มสามปี|เส้นแบ่งเวลา|เกณฑ์รูปลักษณ์|เดือนจังหวะดี|เดือนที่ควรระวัง)[^)]*\)/g, "")
           .replace(/⚖️\s*มุมมองต่างศาสตร์(?:\s*\([^)]*\))?\s*[:：]?\s*/g, "อีกมุมหนึ่งที่ควรเผื่อใจไว้คือ ")
           .replace(/(^|[\n•\-–]\s*)(?:โหราไทย|เลข\s*[๗7]\s*ตัว|เวลาเกิด)\s*[:：]\s*/g, "$1")
           .replace(/[ \t]{2,}/g, " ")
