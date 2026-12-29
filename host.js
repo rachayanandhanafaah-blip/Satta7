@@ -349,7 +349,7 @@
       return out;
     }
     // หัวข้อที่ AI เขียนเป็นประโยค (… คือ) หรือลืมใส่ : ให้กลับเป็นหัวข้อจริง
-    const HEADS = "ด้านดีและโอกาสที่กำลังเข้ามา|เรื่องที่ควรระวังให้ดี|เรื่องที่ควรรู้ทันให้ดี|จังหวะเวลาและเดือนสำคัญ|จังหวะเวลาและเดือนที่ควรจับตา|คำแนะนำที่ทำตามได้ทันที|คำแนะนำที่นำไปใช้ได้จริงในชีวิตประจำวัน|จุดที่เข้ากับคุณที่สุด|จุดเด่นและเสน่ห์ที่เข้ากันได้จริง|จุดที่ควรรู้ทันและมักเผลอพลาดซ้ำ|แนวทางดูแลและปรับใช้ในชีวิตจริง";
+    const HEADS = "ด้านดีและโอกาสที่กำลังเข้ามา|เรื่องที่ควรระวังให้ดี|เรื่องที่ควรรู้ทันให้ดี|จังหวะเวลาและเดือนสำคัญ|จังหวะเวลาและเดือนที่ควรจับตา|มุมสอบยันโหราศาสตร์ไทย|คำแนะนำที่ทำตามได้ทันที|คำแนะนำที่นำไปใช้ได้จริงในชีวิตประจำวัน|จุดที่เข้ากับคุณที่สุด|จุดเด่นและเสน่ห์ที่เข้ากันได้จริง|จุดที่ควรรู้ทันและมักเผลอพลาดซ้ำ|แนวทางดูแลและปรับใช้ในชีวิตจริง";
     const HEAD_KUE = new RegExp(`^[ \\t]*((?:${HEADS})[^\\n:]{0,34}?)[ \\t]*คือ[ \\t]*:?[ \\t]*(?=\\S)`, "gm"), HEAD_BARE = new RegExp(`^[ \\t]*(${HEADS})[ \\t]*:?[ \\t]*\\n+(?=\\S)`, "gm"), HEAD_LINE = new RegExp(`([^\\n])\\n(?=(?:${HEADS})[^\\n:]{0,34}:)`, "g");
     const fixHeads = t => t.replace(HEAD_KUE, "$1: ").replace(HEAD_BARE, "$1:\n").replace(HEAD_LINE, "$1\n\n");
     function aiHistMessages(key) {
@@ -1493,8 +1493,9 @@
         const pastList = o.pastList || null;
         const synthObj = o.synthObj || null;
         const inthaShaped = shapeIntha(ctx.intha_cross_check, o.matchedKeys, natalOnly);
-        const shapeThaiAstroProPaid = (raw, matchedKeys, isNatal, domIn) => {
-          if (!outPro || isFreeTier || !raw || typeof raw !== "object") return null;
+        const shapeThaiAstroProPaid = (raw, matchedKeys, isNatal, domIn, taOpts) => {
+          if (!outPro || !raw || typeof raw !== "object") return null;
+          if (isFreeTier && taOpts && taOpts.skipFree) return null;
           const out = {};
           const l4 = raw["เจ้าเรือน๔ภพ"] || {};
           const mk = Array.isArray(matchedKeys) ? matchedKeys : [];
@@ -1504,7 +1505,6 @@
           if (!mk.length || mk.some(k => /รัก|แต่งงาน|คู่/.test(k))) pickKeys.push("patni");
           const pickedL4 = {};
           for (const pk of [...new Set(pickKeys)]) if (l4[pk]) pickedL4[pk] = l4[pk];
-          if (Object.keys(pickedL4).length) out["เจ้าเรือนตรงเรื่อง"] = pickedL4;
           const sCats = [];
           if (mk.some(k => /งาน|ธุรกิจ|เรียน|สอบ/.test(k))) sCats.push("work");
           if (mk.some(k => /เงิน|สินเชื่อ|หนี้|ลงทุน/.test(k))) sCats.push("money");
@@ -1526,15 +1526,6 @@
           } else if (Array.isArray(raw["ภาพรวม๓ประเด็น"])) {
             rawPicked.push(...raw["ภาพรวม๓ประเด็น"].filter(x => !isNatal || x.scope !== "ช่วงนี้").slice(0, 3));
           }
-          if (rawPicked.length) {
-            out["ประเด็นสังเคราะห์ตรงเรื่อง"] = rawPicked.map(x => ({
-              "ช่วง": x.scope,
-              "ทิศทาง": x.dir,
-              "ประเด็น": x.title,
-              "สรุป": x.summary,
-              ...(x.evidence && x.evidence.length ? { "หลักฐาน": x.evidence.join(" · ") } : {})
-            }));
-          }
           let corePos = 0, coreNeg = 0;
           const relD = (domIn && domIn.relevant_domains && typeof domIn.relevant_domains === "object") ? Object.values(domIn.relevant_domains) : [];
           for (const d of relD) {
@@ -1544,11 +1535,40 @@
           }
           const taPos = rawPicked.filter(x => x.dir === "แรงหนุน").length;
           const taNeg = rawPicked.filter(x => x.dir === "เรื่องที่ควรใส่ใจ").length;
-          if ((corePos > coreNeg && taNeg > taPos) || (coreNeg > corePos && taPos > taNeg)) {
+          const stCode = ((corePos > coreNeg && taNeg > taPos) || (coreNeg > corePos && taPos > taNeg))
+            ? "ขัดกัน_ต่างศาสตร์"
+            : ((corePos > coreNeg && taPos > 0) || (coreNeg > corePos && taNeg > 0))
+              ? "พ้องหนุน"
+              : (rawPicked.length ? "เสริมมิติ" : "");
+          if (isFreeTier) {
+            const mainLordKey = pickKeys.length > 1 ? pickKeys[1] : "tanu";
+            const lordLine = l4[mainLordKey] || l4.tanu || "";
+            const top1 = rawPicked[0];
+            const trShort = !isNatal && Array.isArray(raw["ดาวใหญ่จรปัจจุบัน"])
+              ? raw["ดาวใหญ่จรปัจจุบัน"].slice(0, 2).map(x => String(x || "").replace(/\s*\([^)]*\)/g, "").trim()).filter(Boolean).join(", ")
+              : "";
+            const bits = [];
+            if (stCode) bits.push(stCode);
+            if (lordLine) bits.push(String(lordLine).replace(/\s*:\s*/, " — ").slice(0, 95));
+            if (top1) bits.push(`${top1.dir}: ${top1.title}`);
+            if (trShort) bits.push(`จร: ${trShort}`);
+            return bits.length ? { "โหราไทยสรุป": bits.join(" | ") } : null;
+          }
+          if (Object.keys(pickedL4).length) out["เจ้าเรือนตรงเรื่อง"] = pickedL4;
+          if (rawPicked.length) {
+            out["ประเด็นสังเคราะห์ตรงเรื่อง"] = rawPicked.map(x => ({
+              "ช่วง": x.scope,
+              "ทิศทาง": x.dir,
+              "ประเด็น": x.title,
+              "สรุป": x.summary,
+              ...(x.evidence && x.evidence.length ? { "หลักฐาน": x.evidence.map(e => String(e || "").replace(/^(?:WM|LF|LL)-[A-Z]\d+:\s*/, "")).join(" · ") } : {})
+            }));
+          }
+          if (stCode === "ขัดกัน_ต่างศาสตร์") {
             out["สถานะเทียบแกนหลัก"] = "ขัดกัน_ต่างศาสตร์ (ยึดเลข ๗ ตัว+อินทภาสเป็นแกนหลัก · แสดงโหราไทยด้วยป้าย ⚖️ มุมมองต่างศาสตร์)";
-          } else if ((corePos > coreNeg && taPos > 0) || (coreNeg > corePos && taNeg > 0)) {
+          } else if (stCode === "พ้องหนุน") {
             out["สถานะเทียบแกนหลัก"] = "พ้องหนุน (ไปทางเดียวกับเลข ๗ ตัว+อินทภาส)";
-          } else if (rawPicked.length) {
+          } else if (stCode === "เสริมมิติ") {
             out["สถานะเทียบแกนหลัก"] = "เสริมมิติ (ปิดจุดอ่อนหรือเน้นย้ำรายละเอียดเฉพาะทาง)";
           }
           if (raw["เปลือกนอก_เนื้อใน"]) out["เปลือกนอก_เนื้อใน"] = raw["เปลือกนอก_เนื้อใน"].slice(0, 2);
@@ -1556,16 +1576,16 @@
           if (raw["เกณฑ์มาตรฐานเสริม"]) out["เกณฑ์มาตรฐานเสริม"] = raw["เกณฑ์มาตรฐานเสริม"].slice(0, 2);
           if (!isNatal && raw["ดาวใหญ่จรปัจจุบัน"]) out["ดาวใหญ่จรปัจจุบัน"] = raw["ดาวใหญ่จรปัจจุบัน"].slice(0, 3);
           if (!isNatal && raw["ดาวย้ายครั้งถัดไป"]) out["ดาวย้ายครั้งถัดไป"] = raw["ดาวย้ายครั้งถัดไป"].slice(0, 2);
-          return Object.keys(out).length ? out : null;
+          return Object.keys(out).length ? { "โหราศาสตร์ไทยเสริม_สายจัดเต็ม": out } : null;
         };
-        const thaiAstroShaped = shapeThaiAstroProPaid(ctx.thai_astro_pro_paid, o.matchedKeys, natalOnly, domObj);
+        const thaiAstroShaped = shapeThaiAstroProPaid(ctx.thai_astro_pro_paid, o.matchedKeys, natalOnly, domObj, { skipFree: !!o.skipFreeThaiAstro });
 
         const isKarmaQ = /(กรรม|แก้เคล็ด|อดีตชาติ|บุญ|เวร|ขอขมา|เจ้ากรรม|พยากรณ์กรรม|สะเดาะ|ทำบุญ)/.test(String(qText || "").replace(/(?:พฤติ|อุตสาห|กิจ|เกษตร|วิศว|สถาปัตย|นวัต|ศิลป|พาณิชย|หัตถ|วรรณ|ทันต|เภสัช|ศัลย|นิติ|ธุร|จิตร|ประติมา|คห|อาชญา|โจร|อายุร|เวช)กรรม|กรรม(?:การ|กร|สิทธิ์|สิทธิ|วิธี|พันธุ์|พันธ์|าธิการ)|เวร(?:ดึก|เช้า|บ่าย)|เข้าเวร/g, ""));
         if (natalOnly) {
           const baseNatal = {
             "ชื่อเจ้าชะตา": ctx.name,
             ...(inthaShaped ? { "ข้อมูลสอบยันเวลาเกิด": inthaShaped } : {}),
-            ...(thaiAstroShaped ? { "โหราศาสตร์ไทยเสริม_สายจัดเต็ม": thaiAstroShaped } : {}),
+            ...(thaiAstroShaped || {}),
             ...(ctx.deep_star_mechanics ? { "กลไกคู่ดาวและฐานกำลัง": ctx.deep_star_mechanics } : {}),
             "อายุย่าง": ctx.age,
             ...(ctx.gender_profile ? { "เพศและบุคลิกตามพื้นดวง": ctx.gender_profile } : {}),
@@ -1633,7 +1653,7 @@
         const baseObj = {
           "ชื่อเจ้าชะตา": ctx.name,
           ...(inthaShaped ? { "ข้อมูลสอบยันเวลาเกิด": inthaShaped } : {}),
-          ...(thaiAstroShaped ? { "โหราศาสตร์ไทยเสริม_สายจัดเต็ม": thaiAstroShaped } : {}),
+          ...(thaiAstroShaped || {}),
             ...(ctx.deep_star_mechanics ? { "กลไกคู่ดาวและฐานกำลัง": ctx.deep_star_mechanics } : {}),
             ...(ctx.engine_v2 ? { "สายชิ่งและผลปลายทางฐาน๔": ctx.engine_v2 } : {}),
           "อายุย่าง": ctx.age,
@@ -1864,15 +1884,15 @@
               }).join("");
               el.innerHTML='<div class="v6-ai-hd" style="border-bottom:2px solid var(--acc,#9a6b32);padding-bottom:8px;"><span>ขอถามเพิ่มอีกนิด</span></div>'
                 +'<div style="padding:10px 2px 4px;">'
-                +'<div style="font-size:.86em;opacity:.85;margin-bottom:8px;padding:7px 10px;border-radius:9px;background:var(--tile,rgba(0,0,0,.04));">คำถามของคุณ: <b>“'+esc(qOrig)+'”</b></div>'
-                +'<div style="font-size:1.02em;font-weight:700;margin-bottom:4px;line-height:1.45;">'+esc(hd)+'</div>'
-                +'<div style="font-size:.84em;opacity:.8;margin-bottom:10px;">แตะข้อที่ใกล้เคียงที่สุด จะได้ตอบตรงเรื่องของคุณ</div>'
+                +'<div style="font-size:var(--fs5);opacity:.85;margin-bottom:8px;padding:7px 10px;border-radius:9px;background:var(--tile,rgba(0,0,0,.04));">คำถามของคุณ: <b>“'+esc(qOrig)+'”</b></div>'
+                +'<div style="font-size:var(--fs3);font-weight:700;margin-bottom:4px;line-height:1.45;">'+esc(hd)+'</div>'
+                +'<div style="font-size:var(--fs6);opacity:.8;margin-bottom:10px;">แตะข้อที่ใกล้เคียงที่สุด จะได้ตอบตรงเรื่องของคุณ</div>'
                 +'<div style="display:flex;flex-direction:column;gap:8px;">'+btns+'</div>'
                 +'<div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line,#d6c8b4);">'
-                +'<div style="font-size:.82em;font-weight:700;margin-bottom:6px;opacity:.9;">ไม่ตรงข้อไหน พิมพ์เองได้เลย</div>'
+                +'<div style="font-size:var(--fs6);font-weight:700;margin-bottom:6px;opacity:.9;">ไม่ตรงข้อไหน พิมพ์เองได้เลย</div>'
                 +'<div style="display:flex;gap:6px;align-items:center;">'
-                +'<input id="s7-pre-custom" type="text" maxlength="120" placeholder="เช่น จะเปิดร้านกาแฟกับพี่สาวเดือนหน้า..." style="flex:1;min-width:0;padding:9px 11px;border-radius:10px;border:1.5px solid var(--line,#cfc2ae);background:var(--card,#fff);color:var(--tx,#222);font-size:.9em;box-sizing:border-box;">'
-                +'<a id="s7-pre-go" class="v6-ai-btn" href="#" style="padding:9px 13px;border-radius:10px;text-decoration:none;font-size:.88em;font-weight:700;white-space:nowrap;background:var(--acc,#8b5a2b);color:var(--onacc,#fff);border:1.5px solid var(--acc,#784a20);">ส่ง</a>'
+                +'<input id="s7-pre-custom" type="text" maxlength="120" placeholder="เช่น จะเปิดร้านกาแฟกับพี่สาวเดือนหน้า..." style="flex:1;min-width:0;padding:9px 11px;border-radius:10px;border:1.5px solid var(--line,#cfc2ae);background:var(--card,#fff);color:var(--tx,#222);font-size:var(--fs4);box-sizing:border-box;">'
+                +'<a id="s7-pre-go" class="v6-ai-btn" href="#" style="padding:9px 13px;border-radius:10px;text-decoration:none;font-size:var(--fs5);font-weight:700;white-space:nowrap;background:var(--acc,#8b5a2b);color:var(--onacc,#fff);border:1.5px solid var(--acc,#784a20);">ส่ง</a>'
                 +'</div></div>'
                 +'</div>';
               el.querySelectorAll("a[data-qn]").forEach(function(a){
@@ -1962,9 +1982,13 @@
           + (outPro ? "\nกติกา Playbook นักพยากรณ์: ยึดหลัก 'ทักษากำเนิด คือ เจตนาและแรงขับภายใน, คู่ดาวกับฐาน ๔ คือ การตอบรับของโลกและผลลัพธ์จริง' ให้ตรวจ 'คู่แนวดิ่งปีจร' และ 'ข้อมูลสายชิ่งเฉพาะเรื่องที่ถาม' ควบคู่เสมอ (สำหรับความรักต้องแยก 'คู่แท้ (ปัตนิ)' ออกจาก 'คู่ผ่าน (ภริยัง/มหาโจร/มหาอุบาทว์)' ชัดเจน) และหากอายุย่าง ๓๕ ปีขึ้นไปให้นำ 'ไส้ชะตาฐาน๕ถึง๗_เกร็ดเสริม' มาเสริมมิติโดยคง ปาก–ใจ–ที่นั่ง ฐาน ๑–๓ เป็นแกนหลัก" : "")
           + inthaRule;
         const isMindReadQ = (keys[0] === "ความรัก–แต่งงาน" || !matchedKeys.length) && /((เค้า|เขา|เธอ|อีกฝ่าย|คนคุย|แฟน|คนที่ชอบ).*(ชอบ|รู้สึก|คิดยังไง|คิดกับ|คิดถึง|รัก|สนใจ|จริงจัง|เบื่อ|โกรธ|หึง|นอกใจ)|(ชอบเรา|รู้สึกกับเรา|คิดยังไงกับเรา|คิดกับเรา|แอบชอบเรา|ใจเขา|ใจเค้า))/.test(q);
-        const thaiAstroProPaidRule = (!isMicroQ && outPro && !isFreeTier && ctx.thai_astro_pro_paid)
-          ? "\nกติกาใช้โหราศาสตร์ไทยเสริม (บังคับสำหรับโหมด Pro + สายจัดเต็ม): ระบบแนบก้อน 'โหราศาสตร์ไทยเสริม_สายจัดเต็ม' (รวมประเด็นสังเคราะห์ตรงเรื่องและสถานะเทียบแกนหลัก) มาให้แล้ว ยึดลำดับน้ำหนักชัดเจนว่า เลข ๗ ตัว ๙ ฐาน + อินทภาส–บาทจันทร์ คือแกนหลักในการฟันธง ส่วนโหราศาสตร์ไทยเป็นตัวเสริมช่วยเน้นย้ำ ปิดจุดอ่อน หรือเติมจังหวะดาวใหญ่ย้ายราศี บังคับหยิบหลักฐานที่ตรงกับคำถามอย่างน้อย ๑–๒ จุด (เช่น ประเด็นสังเคราะห์ตรงเรื่อง, เจ้าเรือนตรงเรื่อง, ดาวใหญ่จร ๕/๗/๘, ดาวย้ายครั้งถัดไป หรือเปลือกนอก–เนื้อใน/ลูกพิษ) มาช่วยสอบยัน โดยเขียนอธิบายภาษาคนแล้วใส่เหตุผลทางโหราศาสตร์ไว้ในวงเล็บแบบเดียวกับเลข ๗ ตัว พร้อมติดป้ายนำหน้า 'โหราไทย: ...' ในวงเล็บนั้น (เช่น '(โหราไทย: เจ้าเรือนกัมมะอยู่ภพลาภะ · พฤหัสจรเข้าภพกัมมะ)') และหาก 'สถานะเทียบแกนหลัก' ระบุว่าขัดกันหรือทิศทางโหราไทยสวนทางกับเลข ๗ ตัวและอินทภาส ให้ขึ้นป้ายสัญลักษณ์ชัดเจนว่า '⚖️ มุมมองต่างศาสตร์ (โหราไทย):' พร้อมชี้ว่ายังยึดแกนหลักเลข ๗ ตัวและอินทภาสเป็นน้ำหนักหลัก แต่นำมุมโหราไทยมาช่วยเผื่อใจหรือปิดจุดอ่อน ห้ามนำภพ ๑๒ ราศีมาปนกับดาวเลข ๗ ตัวเด็ดขาด"
-          : "";
+        const hasTaAsk = (!isMicroQ && outPro && !!ctx.thai_astro_pro_paid);
+        const thaiAstroProPaidRule = !hasTaAsk ? "" : isFreeTier
+          ? "\nมุมสอบยันโหราศาสตร์ไทย: สรุปสั้น ๑–๒ ประโยคจาก 'โหราไทยสรุป' (ถ้าขัดกันให้ระบุว่าต่างศาสตร์ และยึดเลข ๗ ตัวเป็นหลัก)"
+          : "\nกติกาใช้โหราศาสตร์ไทยเสริม (บังคับสำหรับโหมด Pro + สายจัดเต็ม): ระบบแนบก้อน 'โหราศาสตร์ไทยเสริม_สายจัดเต็ม' มาให้แล้ว ยึดลำดับน้ำหนักชัดเจนว่า เลข ๗ ตัว ๙ ฐาน + อินทภาส–บาทจันทร์ คือแกนหลักในการฟันธง และบังคับเขียนหัวข้อ 'มุมสอบยันโหราศาสตร์ไทย:' แยกต่างหากก่อนคำแนะนำ (๒–๔ ประโยค) โดยบังคับหยิบหลักฐานที่ตรงกับคำถามอย่างน้อย ๑–๒ จุด ใส่เหตุผลไว้ในวงเล็บพร้อมติดป้ายนำหน้า 'โหราไทย: ...' และหากสถานะระบุขัดกันให้ขึ้นป้าย '⚖️ มุมมองต่างศาสตร์ (โหราไทย):' ห้ามนำภพ ๑๒ ราศีมาปนกับดาวเลข ๗ ตัวเด็ดขาด";
+        const taHeadLine = !hasTaAsk ? "" : isFreeTier
+          ? "\nมุมสอบยันโหราศาสตร์ไทย: สรุปสั้น ๑–๒ ประโยคจาก 'โหราไทยสรุป' พร้อมวงเล็บ '(โหราไทย: ...)' (ถ้าขัดกับแกนหลักให้ระบุว่าต่างศาสตร์)"
+          : "\nมุมสอบยันโหราศาสตร์ไทย: สอบยันด้วยโหราศาสตร์ไทย ๒–๔ ประโยคจาก 'โหราศาสตร์ไทยเสริม_สายจัดเต็ม' ระบุสถานะพ้องหนุน/เสริมมิติ/⚖️ มุมมองต่างศาสตร์ พร้อมหลักฐานในวงเล็บ '(โหราไทย: ...)'";
         const isOutcomeQ = !isMicroQ && !isNatalQ && !isMindReadQ && !isMedQ && /(สัมภาษณ์|จะได้งาน|ได้งานมั้ย|ได้งานไหม|สอบติด|สอบผ่าน|ผ่านมั้ย|ผ่านไหม|ปิดดีล|กู้ผ่าน|อนุมัติมั้ย|อนุมัติไหม|จะสำเร็จ|สำเร็จมั้ย|สำเร็จไหม|มีโอกาสได้|จะชนะ|จะได้มั้ย|จะได้ไหม|จะกลับมามั้ย|จะกลับมาไหม)/.test(q);
         const outcomeRule = isOutcomeQ
           ? "\nกติกาตอบคำถามลุ้นผล (สำคัญมาก): ผู้ใช้ต้องการทราบแนวโน้มและวิธีปิดเกมจากดวง ห้ามขึ้นต้นคำตอบด้วยคำปฏิเสธหรือประโยคกั๊กว่า 'ขึ้นอยู่กับปัจจัยภายนอก' หรือ 'ไม่สามารถฟันธงได้' เด็ดขาด — ให้ตอบเรียง ๔ ขั้นดังนี้: (๑) เปิดประโยคแรกด้วยการฟันธงแนวโน้ม ๑ ใน ๔ ระดับตามฐานดวงจริง (เกณฑ์เปิดสูงมีโอกาสผ่านเด่น / จังหวะกึ่งกลางลุ้นได้สูสีต้องปิดจุดอ่อน / จังหวะยังตึงคู่แข่งสูงต้องออกแรงเพิ่ม / เกณฑ์ชะลอหรือเลื่อนกำหนดควรเผื่อแผนสำรอง) (๒) อธิบายเหตุผลจากจังหวะดวงเรื่องที่ถาม + เวลาเกิดให้เห็นภาพชัด (๓) เปลี่ยนปัจจัยภายนอกให้เป็น 'จุดชี้ขาดหน้างาน' ที่เจ้าชะตาเตรียมและลงมือทำได้ทันที (๔) วางหมายเหตุสั้นเพียง ๑ บรรทัดไว้ตอนท้ายสุดของคำตอบเท่านั้น (เช่น 'หมายเหตุ: เป็นการประเมินแนวโน้มตามจังหวะดวงเพื่อช่วยเตรียมตัว ผลจริงยังขึ้นอยู่กับความพร้อมหน้างานและเงื่อนไขรอบนั้น')"
@@ -1992,7 +2016,7 @@ ${modeRule}${genderRule}${ageStageRule}${physicalTraitRule}${dailyRule}${pastRul
 กติกาเฉพาะคำถามพื้นดวง: ผู้ใช้ถามเรื่องลักษณะพื้นฐาน/ตัวตน/สเปก/แนวทางที่เหมาะกับดวง ไม่ได้ถามเรื่องดวงจรหรือเดือนไหน ห้ามใส่หัวข้อเดือนจังหวะดี/เดือนระวังหรือพูดเรื่องปีนี้ จงวิเคราะห์เจาะลึกจาก "พื้นดวงเฉพาะเรื่องที่ถาม" และ "พื้นดวงสามจุด" ตาม 4 หัวข้อนี้ (เว้นบรรทัดระหว่างหัวข้อ):
 คำตอบชัดๆ ตามพื้นดวงของคุณ: เล่า 4–5 ประโยคให้เห็นภาพชัดเจนตรงคำถาม (เช่น สเปกคู่ครองจริง, สายงานที่เข้าทาง, นิสัยการเงิน หรือระบบร่างกายที่ควรดูแล)
 จุดเด่นและเสน่ห์ที่เข้ากันได้จริง: อธิบาย 4–5 ประโยคว่าทำไมลักษณะแบบนี้จึงเข้ากับนิสัยลึกๆ ของเจ้าชะตา และจะส่งเสริมกันในชีวิตจริงอย่างไร
-จุดที่ควรรู้ทันและมักเผลอพลาดซ้ำ: ยกตัวอย่างเหตุการณ์จริง 4–5 ประโยคที่เจ้าชะตามักเจอซ้ำในเรื่องนี้จากนิสัยเดิมหรือจุดเปราะบางในผัง
+จุดที่ควรรู้ทันและมักเผลอพลาดซ้ำ: ยกตัวอย่างเหตุการณ์จริง 4–5 ประโยคที่เจ้าชะตามักเจอซ้ำในเรื่องนี้จากนิสัยเดิมหรือจุดเปราะบางในผัง${taHeadLine}
 แนวทางดูแลและปรับใช้ในชีวิตจริง: แนะนำ 4–5 ข้อแบบอบอุ่น จริงใจ และทำได้ทันทีในชีวิตประจำวัน`
               : `คุณคือหมอดูและผู้ให้คำปรึกษาชีวิตด้วยวิชาเลข 7 ตัว 9 ฐาน ระบบมาตรฐาน ที่พูดจาอบอุ่น จริงใจ และตอบตรงคำถามพื้นดวง
 ${ethics}
@@ -2001,7 +2025,7 @@ ${modeRule}${genderRule}${ageStageRule}${physicalTraitRule}${dailyRule}${pastRul
 ${shapeRule || `กติกาเฉพาะคำถามพื้นดวง: ผู้ใช้ถามเรื่องพื้นฐานดวง (ไม่ได้ถามเรื่องเดือนไหนหรือปีนี้) ห้ามใส่หัวข้อเดือนจังหวะดี/เดือนระวัง จงตอบตรงประเด็นจาก "พื้นดวงเฉพาะเรื่องที่ถาม" อ่านจบสบายๆ ใน 45 วินาที ตาม 4 หัวข้อนี้ (เว้นบรรทัดระหว่างหัวข้อ):
 คำตอบตรงประเด็น: ตอบชัดๆ ทันทีใน 2 ประโยค (เช่น สเปกคู่ครองจริงคือคนแบบไหน, งานไหนเข้าทาง, นิสัยการเงินเป็นยังไง หรือสุขภาพจุดไหนต้องดูแล)
 จุดที่เข้ากับคุณที่สุด: เล่าให้เห็นภาพชัด 2–3 ประโยคกระชับว่าทำไมแนวนี้ถึงลงตัวกับตัวตนของคุณ
-เรื่องที่ควรรู้ทันให้ดี: บอกตรงๆ ว่าจะเจอเหตุการณ์หรือนิสัยแบบไหนที่อาจทำให้สะดุด (ห้ามใช้คำกว้างลอยๆ) 2–3 ประโยคกระชับ
+เรื่องที่ควรรู้ทันให้ดี: บอกตรงๆ ว่าจะเจอเหตุการณ์หรือนิสัยแบบไหนที่อาจทำให้สะดุด (ห้ามใช้คำกว้างลอยๆ) 2–3 ประโยคกระชับ${taHeadLine}
 คำแนะนำที่ทำตามได้ทันที: สรุป 3 ข้อสั้นๆ (ข้อละ 1 ประโยค) ที่นำไปใช้ในชีวิตประจำวันได้เลย`}`)
           : (isDeep
           ? `คุณคือหมอดูและผู้ให้คำปรึกษาชีวิตด้วยวิชาเลข 7 ตัว 9 ฐาน ระบบมาตรฐาน ในโหมด "อ่านดวงเจาะลึกอย่างละเอียด"
@@ -2013,7 +2037,7 @@ ${modeRule}${genderRule}${ageStageRule}${physicalTraitRule}${dailyRule}${pastRul
 เบื้องหลังนิสัยและจังหวะดวงที่ทำให้เกิดเรื่องนี้: เล่า 4–5 ประโยคว่าทำไมเรื่องนี้จึงเข้ามาในช่วงนี้ มีนิสัยเดิม ความรู้สึกลึกๆ หรือจังหวะชีวิตอะไรที่ส่งผลต่อเรื่องนี้โดยตรง
 เหตุการณ์จริงที่มักเจอและเรื่องที่เผลอพลาดบ่อย: ยกตัวอย่างสถานการณ์จริงที่เจ้าชะตามักเจอในชีวิตประจำวัน 4–5 ประโยค ทั้งด้านดีที่จะมีคนหรือโอกาสเข้ามาช่วย และด้านที่ต้องระวัง (บอกชัดเลยว่าเหตุการณ์อะไร ห้ามพูดลอยๆ)
 เทียบสองทางเลือก ถ้าทำเลย vs ถ้ารอจังหวะก่อน: เปรียบเทียบ 4–5 ประโยคให้เห็นภาพชัดว่าถ้าตัดสินใจทำตอนนี้จะเจออะไรบ้าง เทียบกับถ้ารอช่วงที่จังหวะเปิดกว่านี้หรือค่อยๆ ปรับตัวก่อนจะต่างกันอย่างไร พร้อมชี้ชัดว่าแบบไหนเหมาะกว่า
-จังหวะเวลาและเดือนที่ควรจับตา: ไล่เรียงชื่อเดือนสากลไทยพร้อมปี พ.ศ. 4–5 ประโยค แยกชัดว่าเดือนไหนจังหวะเปิดน่าลงมือ เดือนไหนควรใจเย็น ระวังคำพูด อารมณ์ หรือเรื่องที่เฉพาะเจาะจงตามคำถาม
+จังหวะเวลาและเดือนที่ควรจับตา: ไล่เรียงชื่อเดือนสากลไทยพร้อมปี พ.ศ. 4–5 ประโยค แยกชัดว่าเดือนไหนจังหวะเปิดน่าลงมือ เดือนไหนควรใจเย็น ระวังคำพูด อารมณ์ หรือเรื่องที่เฉพาะเจาะจงตามคำถาม${taHeadLine}
 คำแนะนำที่นำไปใช้ได้จริงในชีวิตประจำวัน: แนะนำ 4–5 ข้อแบบเข้าใจง่าย ทำได้จริงทันที พร้อมตัวอย่างคำพูดหรือวิธีรับมือเวลาเจอสถานการณ์นั้นจริงๆ`
           : `คุณคือหมอดูและผู้ให้คำปรึกษาชีวิตด้วยวิชาเลข 7 ตัว 9 ฐาน ระบบมาตรฐาน ที่พูดจาอบอุ่น จริงใจ ตรงประเด็น และเข้าใจชีวิตคนจริงๆ
 ${ethics}
@@ -2025,7 +2049,7 @@ ${shapeRule || `โครงสร้างคำตอบ (แบ่งย่�
 คำตอบตรงประเด็น: ตอบคำถามทันทีใน 1–2 ประโยคสั้นชัด ตามระดับการฟันธงของคำถามนี้ และเพราะอะไร
 ด้านดีและโอกาสที่กำลังเข้ามา: เล่าให้เห็นภาพชัดว่ามีอะไรดีๆ หรือแรงหนุนเรื่องไหนเข้ามาช่วย 2–3 ประโยคกระชับ
 เรื่องที่ควรระวังให้ดี: บอกตรงๆ เลยว่าจะเจอเหตุการณ์หรือเรื่องกวนใจแบบไหนในชีวิตจริง (ห้ามใช้คำกว้างลอยๆ) และควรรับมืออย่างไร 2–3 ประโยคกระชับ
-จังหวะเวลาและเดือนสำคัญ: ระบุเดือนจังหวะดีไม่เกิน ๓ เดือน และเดือนที่ควรใจเย็นไม่เกิน ๒–๓ เดือน (เฉพาะใน ๑๒ เดือนข้างหน้า รวบเดือนติดกันเป็นช่วง) แยกบรรทัดสั้นชัด
+จังหวะเวลาและเดือนสำคัญ: ระบุเดือนจังหวะดีไม่เกิน ๓ เดือน และเดือนที่ควรใจเย็นไม่เกิน ๒–๓ เดือน (เฉพาะใน ๑๒ เดือนข้างหน้า รวบเดือนติดกันเป็นช่วง) แยกบรรทัดสั้นชัด${taHeadLine}
 คำแนะนำที่ทำตามได้ทันที: สรุป 3 ข้อสั้นๆ (ข้อละ 1 ประโยค) ที่นำไปใช้ในชีวิตประจำวันได้เลย`}`);
         if (isDeep) sysPrompt += levelRule + dateRule + scopeGuard;
         qaGuardMeta = { levels, isMindReadQ, isMedQ, multiSameMonth };
@@ -2091,15 +2115,15 @@ ${JSON.stringify(slim)}`;
               }).join("");
               el.innerHTML='<div class="v6-ai-hd" style="border-bottom:2px solid var(--acc,#9a6b32);padding-bottom:8px;"><span>ขอถามเพิ่มอีกนิด</span></div>'
                 +'<div style="padding:10px 2px 4px;">'
-                +'<div style="font-size:.86em;opacity:.85;margin-bottom:8px;padding:7px 10px;border-radius:9px;background:var(--tile,rgba(0,0,0,.04));">คู่ที่เทียบ: <b>'+esc(nA)+' × '+esc(nB)+'</b></div>'
-                +'<div style="font-size:1.02em;font-weight:700;margin-bottom:4px;line-height:1.45;">ความสัมพันธ์ของคู่นี้อยู่ในสถานะไหนครับ?</div>'
-                +'<div style="font-size:.84em;opacity:.8;margin-bottom:10px;">เลือกให้ตรงกับความจริง เพื่อให้ AI อ่านเคมีตรงบริบท (ไม่เอาเรื่องรักไปปนตอนเทียบหุ้นส่วนหรือครอบครัว):</div>'
+                +'<div style="font-size:var(--fs5);opacity:.85;margin-bottom:8px;padding:7px 10px;border-radius:9px;background:var(--tile,rgba(0,0,0,.04));">คู่ที่เทียบ: <b>'+esc(nA)+' × '+esc(nB)+'</b></div>'
+                +'<div style="font-size:var(--fs3);font-weight:700;margin-bottom:4px;line-height:1.45;">ความสัมพันธ์ของคู่นี้อยู่ในสถานะไหนครับ?</div>'
+                +'<div style="font-size:var(--fs6);opacity:.8;margin-bottom:10px;">เลือกให้ตรงกับความจริง เพื่อให้ AI อ่านเคมีตรงบริบท (ไม่เอาเรื่องรักไปปนตอนเทียบหุ้นส่วนหรือครอบครัว):</div>'
                 +'<div style="display:flex;flex-direction:column;gap:8px;">'+btns+'</div>'
                 +'<div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line,#d6c8b4);">'
-                +'<div style="font-size:.82em;font-weight:700;margin-bottom:6px;opacity:.9;">ไม่ตรงข้อไหน พิมพ์เองได้เลย</div>'
+                +'<div style="font-size:var(--fs6);font-weight:700;margin-bottom:6px;opacity:.9;">ไม่ตรงข้อไหน พิมพ์เองได้เลย</div>'
                 +'<div style="display:flex;gap:6px;align-items:center;">'
-                +'<input id="s7-pair-pre-custom" type="text" maxlength="120" placeholder="เช่น แฟนเก่าที่กลับมาคุยกัน / ลูกค้ารายใหญ่..." style="flex:1;min-width:0;padding:9px 11px;border-radius:10px;border:1.5px solid var(--line,#cfc2ae);background:var(--card,#fff);color:var(--tx,#222);font-size:.9em;box-sizing:border-box;">'
-                +'<a id="s7-pair-pre-go" class="v6-ai-btn" href="#" style="padding:9px 13px;border-radius:10px;text-decoration:none;font-size:.88em;font-weight:700;white-space:nowrap;background:var(--acc,#8b5a2b);color:var(--onacc,#fff);border:1.5px solid var(--acc,#784a20);">ส่ง</a>'
+                +'<input id="s7-pair-pre-custom" type="text" maxlength="120" placeholder="เช่น แฟนเก่าที่กลับมาคุยกัน / ลูกค้ารายใหญ่..." style="flex:1;min-width:0;padding:9px 11px;border-radius:10px;border:1.5px solid var(--line,#cfc2ae);background:var(--card,#fff);color:var(--tx,#222);font-size:var(--fs4);box-sizing:border-box;">'
+                +'<a id="s7-pair-pre-go" class="v6-ai-btn" href="#" style="padding:9px 13px;border-radius:10px;text-decoration:none;font-size:var(--fs5);font-weight:700;white-space:nowrap;background:var(--acc,#8b5a2b);color:var(--onacc,#fff);border:1.5px solid var(--acc,#784a20);">ส่ง</a>'
                 +'</div></div>'
                 +'</div>';
               el.querySelectorAll("a[data-qn]").forEach(function(a){
@@ -2145,7 +2169,7 @@ ${modeRule}${ageStageRule}${calSciRule}
 คำตอบตรงประเด็น: สรุปสถานะชี้ขาดของดวงนี้ใน 2 ประโยค (เลข ๗ ตัว vs เวลาเกิด พ้องหนุน/สวนทาง/พ้องเตือน)
 คำถามสอบทานอดีต ๒ ปีก่อน: ตั้ง 2–3 คำถามสั้นตรงจุดให้หมอดูใช้ถามลูกดวงเพื่อเช็กความแม่นยำของเวลาเกิดและพื้นดวง
 จุดชี้ขาดรหัสซ้ำในปีนี้: เทียบน้ำหนักเลข ๗ ตัว กับ อินทภาส–บาทจันทร์ ลัคนาจรนวางค์ และเกณฑ์โชคฆาตที่ทำงานจริง (หากไม่มีเวลาเกิดให้ระบุชัดเจนว่าต้องขอเวลาเกิดเพิ่ม)
-เรื่องที่ควรระวังให้ดี: ชี้จุดเปราะบางสำคัญของปีนี้ที่หมอดูต้องเตือนลูกดวงเป็นพิเศษ
+เรื่องที่ควรระวังให้ดี: ชี้จุดเปราะบางสำคัญของปีนี้ที่หมอดูต้องเตือนลูกดวงเป็นพิเศษ${(outPro && ctx.thai_astro_pro_paid) ? (isFreeTier ? "\nมุมสอบยันโหราศาสตร์ไทย: สรุปสั้น ๑–๒ ประโยคจาก 'โหราไทยสรุป' พร้อมวงเล็บ '(โหราไทย: ...)'" : "\nมุมสอบยันโหราศาสตร์ไทย: เทียบสอบยันจาก 'โหราศาสตร์ไทยเสริม_สายจัดเต็ม' ๒–๓ ประโยค พร้อมวงเล็บ '(โหราไทย: ...)' หากขัดกันให้ขึ้น ⚖️ มุมมองต่างศาสตร์") : ""}
 แนวทางวางแผน ๓ ปีข้างหน้า: ชี้ปี พ.ศ. ที่เปิดเด่นและจุดเปลี่ยนไทม์ไลน์ถัดไป`;
         usrPrompt = `ข้อมูลดวงสำหรับสอบทานและชี้ขาดรหัสซ้ำ (Compact JSON):
 ${JSON.stringify(slimCal)}`;
@@ -2157,7 +2181,7 @@ ${JSON.stringify(slimCal)}`;
         const m3 = m3List[2] ? m3List[2].label : "เดือนที่ 3";
         title = `เจาะลึก 3 เดือนข้างหน้า (${m1} – ${m3})`;
         const allKeys = Object.keys(ctx.domains || {});
-        const slim = buildSlim({ domains: pickDomainMap(allKeys) });
+        const slim = buildSlim({ domains: pickDomainMap(allKeys) }, null, { skipFreeThaiAstro: true });
         const quarterSciRule = outPro ? "\nกติกาแยกระบบศาสตร์ (บังคับ): ยึดเลข ๗ ตัว ๙ ฐานเป็นแกนหลัก ห้ามนำชื่อภพ ๑๒ ราศี (เช่น ภพวินาศ, มหาจักร, ทับจร) มาแปะปนกับดาวเลข ๗ ตัว หากจะอ้าง 'ข้อมูลสอบยันเวลาเกิด' ให้ระบุชื่อศาสตร์นำหน้าชัดเจนเสมอ (เช่น อินทภาส ภพวัฒนะ / บาทจันทร์ ภพเสื่อม)" : "";
         const qBaseSys = `คุณคือหมอดูและผู้ให้คำปรึกษาชีวิตด้วยวิชาเลข 7 ตัว 9 ฐาน ระบบมาตรฐาน ที่เล่าดวงอย่างละเอียด อบอุ่น จริงใจ และเห็นภาพชีวิตจริง
 ${ethics}
@@ -2171,7 +2195,7 @@ ${modeRule}${ageStageRule}${quarterSciRule}`;
 โจทย์รอบที่ 1/4: สรุปภาพรวม 3 เดือนข้างหน้า (${m1}, ${m2}, ${m3}) แบบเจาะลึกชัดเจนตาม 3 หัวข้อนี้:
 ภาพรวม ๓ เดือนข้างหน้า: บอกทิศทางหลักของ 90 วันนี้ พร้อมฟันธงเรื่องที่เด่นที่สุดและเรื่องที่ต้องประคองที่สุด (3–4 ประโยค)
 เรื่องที่ดีที่สุดและโอกาสที่เข้ามา: เล่าชัดๆ ว่าด้านไหนเปิดทางที่สุด จะเจอโอกาสแบบไหน และควรคว้าอย่างไร (3 ประโยค)
-เรื่องที่ต้องระวังเป็นพิเศษ: ชี้เหตุการณ์หรือปัญหาที่ต้องระวังจริงใน 90 วันนี้ พร้อมวิธีกันพลาด (3 ประโยค)`,
+เรื่องที่ต้องระวังเป็นพิเศษ: ชี้เหตุการณ์หรือปัญหาที่ต้องระวังจริงใน 90 วันนี้ พร้อมวิธีกันพลาด (3 ประโยค)${(outPro && !isFreeTier && ctx.thai_astro_pro_paid) ? "\nมุมสอบยันโหราศาสตร์ไทย: สอบยันจังหวะดาวใหญ่จรและเจ้าเรือนจาก 'โหราศาสตร์ไทยเสริม_สายจัดเต็ม' ๒–๓ ประโยค พร้อมวงเล็บ '(โหราไทย: ...)'" : ""}`,
             usr: `ข้อมูลดวงสำหรับภาพรวม 3 เดือนข้างหน้า (${m1} – ${m3}) (Compact JSON):
 ${JSON.stringify(slim)}`
           },
@@ -2190,7 +2214,7 @@ ${JSON.stringify(slimMo)}`
             };
           }))
         ];
-        const qBaseKey = `${cfg.provider}|${cfg.tier || "free"}|${cfg.model}|aihub563r94|quarter|${isDeep ? "deep" : "std"}|${pro ? "pro" : "user"}|${ctx.uid || ""}|${m1}-${m3}`;
+        const qBaseKey = `${cfg.provider}|${cfg.tier || "free"}|${cfg.model}|aihub563r96|quarter|${isDeep ? "deep" : "std"}|${pro ? "pro" : "user"}|${ctx.uid || ""}|${m1}-${m3}`;
         const renderProgress = async (doneCount, curLabel, partialTexts, isErr) => {
           if (!boxId || !A.evalPage) return;
           const pct = Math.round((doneCount / stages.length) * 100);
@@ -2250,7 +2274,7 @@ ${JSON.stringify(slimMo)}`
 ${ethics}
 ${timeRule}
 ${modeRule}${ageStageRule}
-โทนภาษา: อบอุ่น จริงใจ สุภาพ อ่านจบใน 30 วินาที แบ่งเป็น 3 ย่อหน้าสั้น (ภาพรวม + จุดเด่นพร้อมชื่อเดือนสากล + เรื่องที่ควรระวังแบบเห็นภาพจริงและคำแนะนำ) พร้อมส่งต่อได้ทันทีโดยไม่ต้องแก้`;
+โทนภาษา: อบอุ่น จริงใจ สุภาพ อ่านจบใน 30 วินาที แบ่งเป็น 3 ย่อหน้าสั้น (ภาพรวม + จุดเด่นพร้อมชื่อเดือนสากล + เรื่องที่ควรระวังแบบเห็นภาพจริงและคำแนะนำ) พร้อมส่งต่อได้ทันทีโดยไม่ต้องแก้${(outPro && ctx.thai_astro_pro_paid) ? " (ใช้ข้อมูลโหราไทยที่แนบมาช่วยเสริมความแม่นยำเป็นภาษาคน ห้ามใส่ศัพท์วิชาการในข้อความส่งลูกดวง)" : ""}`;
         usrPrompt = `หัวข้อที่ต้องการส่งให้ลูกดวง: ${tp}
 
 ข้อมูลดวง (Compact JSON):
@@ -2263,7 +2287,7 @@ ${JSON.stringify(slim)}`;
       const pairKeyPart = (k === "pair" && typeof globalThis !== "undefined" && globalThis.__S7_PAIR_CTX) ? `${globalThis.__S7_PAIR_CTX.nameA}x${globalThis.__S7_PAIR_CTX.nameB}|${globalThis.__S7_PAIR_CTX.md}` : `${ctx.name}|${ctx.age}`;
       const histTag = priorHistory.length ? `|h${priorHistory.length}` : "";
       const quickChoices = [];
-      const cacheKey = `${cfg.provider}|${cfg.tier || "free"}|${cfg.model}|aihub563r94|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}|${ctx.uid || ""}|${aiPromptSig(sysPrompt, usrPrompt)}${histTag}`;
+      const cacheKey = `${cfg.provider}|${cfg.tier || "free"}|${cfg.model}|aihub563r96|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}|${ctx.uid || ""}|${aiPromptSig(sysPrompt, usrPrompt)}${histTag}`;
       const retryUrl = `${baseRunUrl}&deep=${isDeep ? "1" : "0"}&force=1`;
       const expandBtn = (k === "qa" || k === "quarter" || k === "pair")
         ? (isDeep
@@ -2317,7 +2341,7 @@ ${JSON.stringify(slim)}`;
         }
         if (qs.get("chat") === "1") { chatCall("clear"); return true; }
         if (box && A.evalPage) {
-          pgEval(`(function(id){var el=document.getElementById(id);if(el){el.classList.add("show");el.innerHTML='<div class="v6-ai-hd"><span>🧹 เริ่มบทสนทนาใหม่แล้ว</span></div><div style="font-size:.92em;opacity:.85">ล้างประวัติการคุยต่อเนื่องของดวงนี้เรียบร้อย พิมพ์คำถามเรื่องใหม่ด้านบนได้เลยครับ</div>';}})(${JSON.stringify(box)})`);
+          pgEval(`(function(id){var el=document.getElementById(id);if(el){el.classList.add("show");el.innerHTML='<div class="v6-ai-hd"><span>🧹 เริ่มบทสนทนาใหม่แล้ว</span></div><div style="font-size:var(--fs5);opacity:.85">ล้างประวัติการคุยต่อเนื่องของดวงนี้เรียบร้อย พิมพ์คำถามเรื่องใหม่ด้านบนได้เลยครับ</div>';}})(${JSON.stringify(box)})`);
         }
         return true;
       }
@@ -2842,7 +2866,7 @@ ${JSON.stringify(slim)}`;
           const tone = kind === "good" ? "pos" : kind === "warn" ? "neg" : "neu";
           const evIc = tone === "pos" ? "✦" : tone === "neg" ? "⚡" : "🔎";
           return safe.replace(/\(([^()]{4,360})\)/g, (m, inner) => {
-            if (!/(ดาว|ฐาน|ภพ|วัยจร|ปีจร|ศรีจร|กาลีจร|เดชจร|มนตรีจร|รังสี|พับดวง|คู่|อัตตะ|ตนุ|ปิตา|พันธุ|ลาภะ|กัมมะ|ปัตนิ|ธนัง|กดุมภะ|หลังคา|นักษัตร|อินทภาส|บาทจันทร์|ทักษา|แนวโน้มสามปีข้างหน้า|พ\.ศ\.\s*[๐-๙0-9]{4}|เดือน(?:จังหวะดี|ที่ควรระวัง|ควรระวัง|เด่น|จร)|(?:มกราคม|กุมภาพันธ์|มีนาคม|เมษายน|พฤษภาคม|มิถุนายน|กรกฎาคม|สิงหาคม|กันยายน|ตุลาคม|พฤศจิกายน|ธันวาคม)\s*[๐-๙0-9]{4})/.test(inner)) return m;
+            if (!/(โหราไทย|เจ้าเรือน|ลัคนา|ราศี|นวางค์|ตรียางค์|อุจจ์|เกษตร|นิจ|ประ|โยค|ตรีโกณ|มหาจักร|ราชาโชค|พินทุบาทว์|ลูกพิษ|ดาว|ฐาน|ภพ|วัยจร|ปีจร|ศรีจร|กาลีจร|เดชจร|มนตรีจร|รังสี|พับดวง|คู่|อัตตะ|ตนุ|ปิตา|พันธุ|ลาภะ|กัมมะ|ปัตนิ|ธนัง|กดุมภะ|หลังคา|นักษัตร|อินทภาส|บาทจันทร์|ทักษา|แนวโน้มสามปีข้างหน้า|พ\.ศ\.\s*[๐-๙0-9]{4}|เดือน(?:จังหวะดี|ที่ควรระวัง|ควรระวัง|เด่น|จร)|(?:มกราคม|กุมภาพันธ์|มีนาคม|เมษายน|พฤษภาคม|มิถุนายน|กรกฎาคม|สิงหาคม|กันยายน|ตุลาคม|พฤศจิกายน|ธันวาคม)\s*[๐-๙0-9]{4})/.test(inner)) return m;
             const cTone = /(กาลี|เสีย|คู่ศัตรู|พลัดพราก|หัก|ทอน|รั่ว|เดือน(?:ที่)?ควรระวัง)/.test(inner) ? "neg"
               : /(ศรี|เดช|มนตรี|คู่มิตร|คู่สมพล|จักรพรรดิ|โสฬส|อุปถัมภ์|หนุน|เดือน(?:จังหวะดี|เด่น))/.test(inner) ? "pos" : tone;
             return `<span class="v6-ev ${cTone}" data-pro="1">(${inner})</span>`;
@@ -2851,7 +2875,17 @@ ${JSON.stringify(slim)}`;
 
         const bd = doc.createElement("div");
         const rawClean = String(htmlText || "").replace(/\*\*(.+?)\*\*/g, "$1").replace(/^#{1,3}\s*/gm, "").replace(/\*/g, "").trim();
-        const blocks = rawClean.split(/\n\s*\n+/).map(x => x.trim()).filter(Boolean);
+        const rawBlocks = rawClean.split(/\n\s*\n+/).map(x => x.trim()).filter(Boolean);
+        const blocks = [];
+        const SUB_MONTH_RX = /^(?:เดือนที่ควรใจเย็น|เดือนที่ควรระวัง|เดือนต้องระวัง|เดือนจังหวะดี)\s*[:：]/;
+        const TIME_HEAD_RX = /^[^:\n]{4,72}(?:จังหวะเวลา|เดือนสำคัญ|เดือนที่ควรจับตา)[^:\n]*:/;
+        rawBlocks.forEach(blk => {
+          if (blocks.length && SUB_MONTH_RX.test(blk) && TIME_HEAD_RX.test(blocks[blocks.length - 1])) {
+            blocks[blocks.length - 1] += "\n" + blk;
+          } else {
+            blocks.push(blk);
+          }
+        });
         if (blocks.length >= 2) {
           const parts = [];
           blocks.forEach((blk, idx) => {
@@ -2868,7 +2902,10 @@ ${JSON.stringify(slim)}`;
                   .replace(/(เดือนจังหวะดี\s*[:คือ]?)/g, '<span class="v6-m-g">$1</span>')
                   .replace(/(เดือนที่ควรระวัง\s*[:คือ]?|เดือนที่ควรใจเย็น\s*[:คือ]?|เดือนต้องระวัง\s*[:คือ]?)/g, '<span class="v6-m-w">$1</span>');
                 parts.push(`<div class="v6-pt${onlyWarnM ? " warn" : ""}"><div class="v6-pt-h"><span>${onlyWarnM ? "⚠️" : "🗓️"}</span><span>${escH(hTxt)}</span></div><div class="v6-pt-b">${bodyM}</div></div>`);
-              } else if (/(ระวัง|เสี่ยง|ข้อเสีย|ย้อนแย้ง|ติดขัด|จุดอ่อน|กดดัน|ปะทะ|รั่ว)/.test(hTxt)) {
+              } else if (/(มุมสอบยันโหราศาสตร์ไทย|โหราศาสตร์ไทย)/.test(hTxt)) {
+                const isDiffTa = /(⚖️|ต่างศาสตร์|ขัดกัน|สวนทาง)/.test(b2);
+                parts.push(`<div class="v6-ta${isDiffTa ? " diff" : ""}"><div class="v6-pt-h"><span>${isDiffTa ? "⚖️" : "🪐"}</span><span>${escH(hTxt)}</span></div><div class="v6-pt-b">${fmtBody(b2, isDiffTa ? "warn" : "info")}</div></div>`);
+              } else if (/(ระวัง|ใจเย็น|หลีกเลี่ยง|ชะลอ|เสี่ยง|ข้อเสีย|ย้อนแย้ง|ติดขัด|จุดอ่อน|กดดัน|ปะทะ|รั่ว)/.test(hTxt)) {
                 parts.push(`<div class="v6-pt warn"><div class="v6-pt-h"><span>⚠️</span><span>${escH(hTxt)}</span></div><div class="v6-pt-b">${fmtBody(b2, "warn")}</div></div>`);
               } else {
                 parts.push(`<div class="v6-pt good"><div class="v6-pt-h"><span>✦</span><span>${escH(hTxt)}</span></div><div class="v6-pt-b">${fmtBody(b2, "good")}</div></div>`);
@@ -2937,6 +2974,7 @@ ${JSON.stringify(slim)}`;
         const bCopy = doc.createElement("button"); bCopy.type = "button"; bCopy.className = "v6-ai-btn"; bCopy.textContent = "คัดลอก";
         bCopy.onclick = () => copySafe(plain, bCopy);
         const stripProEvidence = txt => String(txt || "")
+          .replace(/(?:^|\n\s*\n)(?:🪐|⚖️)?\s*มุมสอบยันโหราศาสตร์ไทย\s*[:：][\s\S]*?(?=\n\s*\n|$)/g, "")
           .replace(/\s*\([^)]*(?:โหราไทย|ภพ|ดาว|ฐาน|วัยจร|ปีจร|ทักษา|กาลี|ศรี|เดช|มนตรี|มูละ|อุตสาหะ|บริวาร|อายุ|รังสี|คู่ชิ่ง|คู่ล็อก|คู่แท้|คู่ผ่าน|สายชิ่ง|อินทภาส|บาทจันทร์|ลัคนา|ราศี|นวางค์|ตรียางค์|ลูกพิษ|พินทุบาทว์|ธนโยค|กมุทเกณฑ์|องค์เกณฑ์|อุดมเกณฑ์|วรโคตม|มหาจักร|ราชาโชค|ปริวรรต|สลับเรือน|ศูนย์พาหะ|เกษตร|อุจจ์|นิจ|ประ|เจ้าเรือน|ดาวย้าย|ตนุลัคน์|กดุมภะ|สหัชชะ|วินาศ|ปัตนิ|กัมมะ|ธนัง|ลาภะ|มรณะ|อริ|พยายะ|หินะ|ศุภะ|สุภะ|ปุตตะ|โภคา|พันธุ|เคหัง|อัตตะ|ตนุ|ปิตา|มาตา|ไส้ชะตา|แนวโน้มสามปี|เส้นแบ่งเวลา|เกณฑ์รูปลักษณ์|เดือนจังหวะดี|เดือนที่ควรระวัง)[^)]*\)/g, "")
           .replace(/⚖️\s*มุมมองต่างศาสตร์(?:\s*\([^)]*\))?\s*[:：]?\s*/g, "อีกมุมหนึ่งที่ควรเผื่อใจไว้คือ ")
           .replace(/(^|[\n•\-–]\s*)(?:โหราไทย|เลข\s*[๗7]\s*ตัว|เวลาเกิด)\s*[:：]\s*/g, "$1")
@@ -3008,11 +3046,11 @@ ${JSON.stringify(slim)}`;
     const pageMoved = !!(opts._doc && (!pageWin || pageWin.document !== opts._doc));
     if (!inlinedLoading && !pageMoved) {
       ov = el("div", { style: "position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;" });
-      const box = el("div", { style: "background:#fff;color:#111;max-width:600px;width:100%;max-height:85vh;overflow:auto;border-radius:16px;padding:18px;font-family:system-ui,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.35);" });
-      modalBody = el("div", { style: "white-space:pre-wrap;font-size:.92rem;line-height:1.6;margin:10px 0;" }, [`กำลังเรียก AI (${spec.label}) สรุปคำทำนายเรื่อง ${dom}...`]);
+      const box = el("div", { style: "background:#fff;color:#111;max-width:600px;width:100%;max-height:85vh;overflow:auto;border-radius:16px;padding:18px;font-family:-apple-system,'Thonburi','Sarabun',sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.35);" });
+      modalBody = el("div", { style: "white-space:pre-wrap;font-size:var(--fs5,14px);line-height:1.6;margin:10px 0;" }, [`กำลังเรียก AI (${spec.label}) สรุปคำทำนายเรื่อง ${dom}...`]);
       const btnClose = el("button", { style: "padding:8px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;cursor:pointer;", onclick: () => ov.remove() }, ["ปิด"]);
       const btnCopy = el("button", { style: "padding:8px 14px;border:0;border-radius:8px;background:#2563eb;color:#fff;font-weight:600;cursor:pointer;", onclick: () => { share(modalBody.textContent); } }, ["📋 คัดลอกคำทำนาย"]);
-      box.append(el("h3", { style: "margin:0;font-size:1.05rem;" }, [`คำตอบจาก AI — ${dom}`]), modalBody, el("div", { style: "display:flex;gap:8px;justify-content:flex-end;" }, [btnCopy, btnClose]));
+      box.append(el("h3", { style: "margin:0;font-size:var(--fs3,16.5px);" }, [`คำตอบจาก AI — ${dom}`]), modalBody, el("div", { style: "display:flex;gap:8px;justify-content:flex-end;" }, [btnCopy, btnClose]));
       ov.appendChild(box); D.body.appendChild(ov);
     }
 
