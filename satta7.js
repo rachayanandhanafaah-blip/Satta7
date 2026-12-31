@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.3";
 const VERSION = "5.6.3";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-30T13:00:00+07:00";
+const BUILD_AT = "2026-12-31T12:30:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -16078,8 +16078,15 @@ function computeDomainMonths(chart, taksa, domKey, mt, inthaByMonth) {   // v5.6
     scored.push({ thai_month: m, col_index: col, house: hitGoodH[0] || hs[1], houses: hs, star: st, base4: bases.base4[col], base4_grade: b4G, taksa_role: role, intha_tag: (ibM && ibM.tag) || "", intha_veto: !!(ibM && ibM.veto), pt });
   }
   const sorted = [...scored].sort((a, b) => b.pt - a.pt || a.thai_month - b.thai_month);
-  const golden = sorted.filter(x => x.pt >= 3 && !x.intha_veto).slice(0, 3);
-  const avoid = [...scored].sort((a, b) => a.pt - b.pt || a.thai_month - b.thai_month).filter(x => x.pt <= -2 || x.intha_veto).slice(0, 3);
+  let golden = sorted.filter(x => x.pt >= 3 && !x.intha_veto).slice(0, 3);
+  let avoid = [...scored].sort((a, b) => a.pt - b.pt || a.thai_month - b.thai_month).filter(x => x.pt <= -2 || x.intha_veto).slice(0, 3);
+  if (Array.isArray(mt) && mt.length) {
+    const mtOrd = {};
+    mt.forEach((x, i) => { mtOrd[Number(x.thai_month)] = i; });
+    const byCal = (a, b) => (mtOrd[Number(a.thai_month)] ?? 99) - (mtOrd[Number(b.thai_month)] ?? 99);
+    golden = [...golden].sort(byCal);
+    avoid = [...avoid].sort(byCal);
+  }
   return { golden, avoid, all: scored };
 }
 
@@ -19975,14 +19982,15 @@ ${TONE_ANCHOR_USER}`;
           const out = {};
           for (const dk of Object.keys(DOM_MONTH_SPEC)) {
             const dm = computeDomainMonths(base.chart, base.taksa, dk, base.month_transits, inthaByMonth);
-            const qN = {}; (base.month_transits || []).forEach(m => { qN[Number(m.thai_month)] = m.quality; });
+            const qN = {}, ordM = {}; (base.month_transits || []).forEach((m, i) => { qN[Number(m.thai_month)] = m.quality; ordM[Number(m.thai_month)] = i; });
+            const byCalM = (a, b) => (ordM[Number(a.thai_month)] ?? 99) - (ordM[Number(b.thai_month)] ?? 99);
             const fmtOne = m => isPro
               ? `${aiMonth(m.thai_month, base.month_transits, true)} (เลข ๗ ตัว: ภพ${m.house} · ${m.taksa_role || "จร"} · ฐาน ${TH(m.base4)}${m.intha_tag ? " · เวลาเกิด: " + m.intha_tag : ""})`
               : aiMonth(m.thai_month, base.month_transits, false);
             const monKey = m => aiMonth(m.thai_month, base.month_transits, false).replace(/\s*\([^)]*\)/g, "").trim();
-            const avList = dm.avoid.filter(m => qN[Number(m.thai_month)] !== "golden");
+            const avList = dm.avoid.filter(m => qN[Number(m.thai_month)] !== "golden").sort(byCalM);
             const avKeys = new Set(avList.map(monKey));
-            const gdList = dm.golden.filter(m => qN[Number(m.thai_month)] !== "avoid" && !avKeys.has(monKey(m)));
+            const gdList = dm.golden.filter(m => qN[Number(m.thai_month)] !== "avoid" && !avKeys.has(monKey(m))).sort(byCalM);
             out[dk] = {
               "เดือนจังหวะดีเฉพาะเรื่อง": gdList.map(fmtOne),
               "เดือนที่ควรระวังเฉพาะเรื่อง": avList.map(fmtOne)
@@ -20082,6 +20090,73 @@ ${TONE_ANCHOR_USER}`;
             return item;
           }).filter(Boolean);
         } catch (e) { return []; }
+      })(),
+      multi_year_timeline: (() => {
+        try {
+          const curAge = (base.input_normalized && base.input_normalized.age_ying) || base.age || 1;
+          const curBE = nowD.getFullYear() + 543;
+          const ib5 = (ch && !ch.synth && ch.hasTime && typeof inthaBatjanOf === "function") ? inthaBatjanOf(ch) : null;
+          const exactAge0 = (ch && ch.born && typeof ageExactY === "function") ? ageExactY(ch.born, nowD) : curAge;
+          const GOOD_B4 = new Set([11, 13, 14, 16, 18, 19]);
+          const BAD_B4  = new Set([3, 4, 6, 7, 8, 10, 12, 20]);
+          const BAD_H   = new Set(["หินะ", "อริ", "มรณะ", "พยายะ"]);
+          const OFF_TAG = ["ปีนี้", "ปีหน้า", "อีก ๒ ปี", "อีก ๓ ปี", "อีก ๔ ปี"];
+          const ZONE_TXT = {
+            green: "จังหวะเปิดเด่น เหมาะเดินหน้าและตัดสินใจสำคัญ",
+            yellow: "ทรงตัวค่อยๆ ขยับดีขึ้นเมื่อเดินตามแผนอย่างรอบคอบ",
+            red: "ตึงตัวและมีบททดสอบ ควรประคองตัวและลดความเสี่ยง"
+          };
+          const out = { "ภาพรวม": [] };
+          DOMAINS.forEach(dk => { out[dk] = []; });
+          for (let off = 0; off < 5; off++) {
+            const b = (off === 0) ? bundle : runAll(ch, curAge + off);
+            const r0 = b && b.byDom && b.byDom["การงาน–ธุรกิจ"] && b.byDom["การงาน–ธุรกิจ"].res;
+            if (!r0) continue;
+            const yt = r0.year_transit || {}, tk = r0.taksa || {};
+            const b4 = Number(yt.base4 || 0), hName = yt.house || "ตนุ", isBadH = BAD_H.has(hName);
+            const yrLabel = `พ.ศ. ${TH(curBE + off)} (${OFF_TAG[off]})`;
+            const ageLabel = `${TH(curAge + off)} ปี`;
+            const trIB = (ib5 && typeof inthaTransitAt === "function") ? inthaTransitAt(ib5, exactAge0 + off) : null;
+            const ibNoteUser = (trIB && trIB.intha && trIB.batjan)
+              ? (trIB.intha.isWathana && trIB.batjan.isWathana ? "จังหวะเวลาเกิดช่วยหนุนเปิดทางชัด" : (!trIB.intha.isWathana && !trIB.batjan.isWathana ? "จังหวะเวลาเกิดมีแรงต้านแฝง ควรเผื่อแผนสำรอง" : "จังหวะเวลาเกิดทรงตัว"))
+              : "";
+            const ibNotePro = (trIB && trIB.intha && trIB.batjan)
+              ? `อินทภาสจร ${trIB.intha.isWathana ? "ภพวัฒนะ" : "ภพเสื่อม"} · บาทจันทร์จร ${trIB.batjan.isWathana ? "ภพวัฒนะ" : "ภพเสื่อม"}`
+              : "";
+            const ovPace = (!isBadH && GOOD_B4.has(b4))
+              ? "จังหวะเปิดเด่นมาก เหมาะขยับขยายและลงมือทำเรื่องสำคัญ"
+              : (isBadH && BAD_B4.has(b4))
+                ? "ปีแห่งการประคองตัวและปรับแผน เน้นรอบคอบไม่เร่งเสี่ยง"
+                : (isBadH && GOOD_B4.has(b4))
+                  ? "มีโจทย์ท้าทายช่วงต้นแต่มีแรงส่งให้ฝ่าฟันจนคลี่คลายได้"
+                  : "ค่อยๆ เติบโตได้ดีเมื่อเดินตามแผนและคุมความเสี่ยง";
+            const ovItem = {
+              "ปีพศ": yrLabel,
+              "อายุย่าง": ageLabel,
+              "แนวโน้ม": ovPace + (!isPro && ibNoteUser ? ` (${ibNoteUser})` : "")
+            };
+            if (isPro) {
+              ovItem["หลักฐาน"] = `ปีจรภพ${hName} ดาว ${TH_NUM[yt.star] || yt.star || ""} ฐาน ${TH(b4)} · ทักษาจร ศรี ${STAR_TH8[tk.sri] || tk.sri || ""} / กาลี ${STAR_TH8[tk.kali] || tk.kali || ""}${ibNotePro ? " · " + ibNotePro : ""}`;
+            }
+            out["ภาพรวม"].push(ovItem);
+            DOMAINS.forEach(dk => {
+              const dr = b.byDom && b.byDom[dk] && b.byDom[dk].res;
+              if (!dr) return;
+              const s100 = computeScore100(dr, null);
+              const zTxt = ZONE_TXT[s100.zone] || ZONE_TXT.yellow;
+              const dItem = {
+                "ปีพศ": yrLabel,
+                "อายุย่าง": ageLabel,
+                "ทิศทาง": zTxt + (!isPro && ibNoteUser ? ` (${ibNoteUser})` : "")
+              };
+              if (isPro) {
+                dItem["หลักฐาน"] = `คะแนนแนวโน้ม ${TH(Math.round(s100.score))}/๑๐๐ · ปีจรภพ${hName} ดาว ${TH_NUM[yt.star] || yt.star || ""} ฐาน ${TH(b4)} · ศรี ${STAR_TH8[tk.sri] || tk.sri || ""} / กาลี ${STAR_TH8[tk.kali] || tk.kali || ""}${ibNotePro ? " · " + ibNotePro : ""}`;
+              }
+              out[dk].push(dItem);
+            });
+          }
+          return out;
+        } catch (e) { return {}; }
       })(),
       past_2y_calibration: (() => {
         try {
@@ -25487,6 +25562,14 @@ function aiHubHTML(ch) {
           if (o && o.avoidRx) {
             var rx = new RegExp(o.avoidRx);
             pool = pool.filter(function(x){ return !rx.test(x.q); });
+          }
+          if (o && Array.isArray(o.customQs) && o.customQs.length) {
+            for (var qi = o.customQs.length - 1; qi >= 0; qi--) {
+              var cq = o.customQs[qi];
+              if (cq && !hasUsed(cq) && !pool.some(function(x){ return x.q === cq; })) {
+                pool.unshift({ cat: cid, tag: (c && c.label) || "แนะนำ", q: cq });
+              }
+            }
           }
           if (o && o.devQ && !hasUsed(o.devQ) && !pool.some(function(x){ return x.q === o.devQ; })) {
             pool.unshift({ cat: cid, tag: (c && c.label) || "แนะนำ", q: o.devQ });
